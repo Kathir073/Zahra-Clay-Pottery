@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from flask import Flask
 
 from app.config import get_config
-from app.extensions import cors
+from app.extensions import cors, db, migrate
 from app.middleware import register_middleware
 from app.routes.health import api_v1_bp, health_bp
 
@@ -31,6 +31,12 @@ def create_app(env_name: str | None = None) -> Flask:
         resources={r"/api/*": {"origins": app.config["CORS_ALLOWED_ORIGINS"]}},
         expose_headers=["X-Request-ID"],
     )
+
+    # Initialize SQLAlchemy & Flask-Migrate only when DATABASE_URL is configured.
+    # No silent SQLite fallback is permitted in production.
+    if app.config.get("SQLALCHEMY_DATABASE_URI"):
+        db.init_app(app)
+        migrate.init_app(app, db)
 
     register_middleware(app)
     app.register_blueprint(health_bp)

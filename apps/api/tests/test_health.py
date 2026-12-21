@@ -1,4 +1,4 @@
-"""Foundation tests for the ZAHRA Flask API."""
+"""Foundation and database readiness tests for the ZAHRA Flask API."""
 
 from __future__ import annotations
 
@@ -46,6 +46,12 @@ def test_api_v1_version(client: FlaskClient) -> None:
     payload = response.get_json()
     assert payload["service"] == "zahra-api"
     assert "version" in payload
+
+
+def test_db_health_returns_503_when_unconfigured(client: FlaskClient) -> None:
+    response = client.get("/api/v1/health/db")
+    assert response.status_code == 503
+    assert response.get_json() == {"status": "unconfigured", "database": "not_configured"}
 
 
 def test_structured_404_error(client: FlaskClient) -> None:

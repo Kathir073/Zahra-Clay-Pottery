@@ -9,6 +9,20 @@ def _parse_origins(raw: str) -> list[str]:
     return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 
+def _normalize_database_url(raw: str | None) -> str | None:
+    """Normalize PostgreSQL URLs to use psycopg v3 driver."""
+    if not raw:
+        return None
+    url = raw.strip()
+    if not url:
+        return None
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg://", 1)
+    if url.startswith("postgresql://") and "+psycopg" not in url:
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
+
+
 class BaseConfig:
     """Shared base configuration."""
 
@@ -19,6 +33,12 @@ class BaseConfig:
     CORS_ALLOWED_ORIGINS: list[str] = _parse_origins(
         os.getenv("CORS_ALLOWED_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000")
     )
+    SQLALCHEMY_DATABASE_URI: str | None = _normalize_database_url(os.getenv("DATABASE_URL"))
+    SQLALCHEMY_TRACK_MODIFICATIONS: bool = False
+    SQLALCHEMY_ENGINE_OPTIONS: dict[str, object] = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
     TESTING: bool = False
     DEBUG: bool = False
 

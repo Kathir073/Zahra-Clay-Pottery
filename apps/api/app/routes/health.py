@@ -1,8 +1,15 @@
-"""Operational health and version endpoints."""
+"""Operational health, database readiness, and version endpoints."""
 
 from __future__ import annotations
 
+import logging
+
 from flask import Blueprint, Response, current_app, jsonify
+from sqlalchemy import text
+
+from app.extensions import db
+
+logger = logging.getLogger("zahra.api.health")
 
 health_bp = Blueprint("health", __name__)
 api_v1_bp = Blueprint("api_v1", __name__, url_prefix="/api/v1")
@@ -27,6 +34,21 @@ def api_health() -> tuple[Response, int]:
         ),
         200,
     )
+
+
+@api_v1_bp.get("/health/db")
+def api_db_health() -> tuple[Response, int]:
+    """Database readiness probe (does not expose connection strings or credentials)."""
+    if not current_app.config.get("SQLALCHEMY_DATABASE_URI"):
+        return jsonify({"status": "unconfigured", "database": "not_configured"}), 503
+
+    try:
+        db.session.execute(text("SELECT 1"))
+    except Exception:
+        logger.exception("Database readiness check failed")
+        return jsonify({"status": "error", "database": "unreachable"}), 503
+
+    return jsonify({"status": "ok", "database": "connected"}), 200
 
 
 @api_v1_bp.get("/version")
