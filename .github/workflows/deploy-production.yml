@@ -1,8 +1,8 @@
-name: Deploy Production (Inactive Template)
+name: Deploy Production
 
-# This workflow is intentionally INACTIVE until Render and Cloudflare
-# infrastructure provisioning and GitHub Actions Secrets are explicitly approved.
-# It will fail cleanly if triggered without required secrets — never reporting false success.
+# Controlled production deployment pipeline.
+# Triggered manually via workflow_dispatch with an exact commit SHA from main.
+# Fails cleanly if required GitHub Actions Secrets are not yet configured.
 
 on:
   workflow_dispatch:
@@ -10,6 +10,10 @@ on:
       release_sha:
         description: "Exact commit SHA from main to deploy"
         required: true
+        type: string
+      api_base_url:
+        description: "Production Flask API URL (e.g. https://zahra-api.onrender.com)"
+        required: false
         type: string
 
 permissions:
@@ -21,11 +25,106 @@ concurrency:
 
 jobs:
   precheck:
-    name: Verify Release Readiness & Secrets
+    name: Verify Secrets & Release Commit
+    runs-on: ubuntu-latest
+    outputs:
+      deploy_sha: ${{ steps.check.outputs.deploy_sha }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Verify required secrets and commit SHA
+        id: check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          missing=""
+          [ -z "$CLOUDFLARE_API_TOKEN" ] && missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -z "$RENDER_API_KEY" ] && missing="$missing RENDER_API_KEY"
+          [ -z "$RENDER_SERVICE_ID" ] && missing="$missing RENDER_SERVICE_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required GitHub Secrets:$missing. See infrastructure/README.md."
+            exit 1
+          fi
+          git merge-base --is-ancestor "$RELEASE_SHA" origin/main || {
+            echo "::error::Commit $RELEASE_SHA is not on origin/main."
+            exit 1
+          }
+          echo "deploy_sha=$RELEASE_SHA" >> "$GITHUB_OUTPUT"
+
+  deploy-backend:
+    name: Deploy Backend (Render)
+    needs: precheck
     runs-on: ubuntu-latest
     steps:
-      - name: Verify deployment secrets are configured
+      - name: Trigger Render deployment for exact commit SHA
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          DEPLOY_SHA: ${{ needs.precheck.outputs.deploy_sha }}
         run: |
-          echo "Production deployment is currently INACTIVE during foundation setup."
-          echo "Required secrets before activation: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, RENDER_API_KEY, RENDER_SERVICE_ID."
+          curl --fail-with-body -sS -X POST \
+            "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
+            -H "Authorization: Bearer ${RENDER_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"commitId\":\"${DEPLOY_SHA}\"}"
+
+      - name: Verify backend health endpoint (if URL provided)
+        if: ${{ inputs.api_base_url != '' }}
+        env:
+          API_BASE_URL: ${{ inputs.api_base_url }}
+        run: |
+          echo "Waiting for backend at ${API_BASE_URL}/health ..."
+          for i in $(seq 1 12); do
+            if curl -fsS "${API_BASE_URL%/}/health"; then
+              echo ""
+              echo "Backend health check passed."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Backend health check did not pass in time."
           exit 1
+
+  deploy-frontend:
+    name: Deploy Frontend (Cloudflare Workers)
+    needs: [precheck, deploy-backend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.precheck.outputs.deploy_sha }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build OpenNext Cloudflare bundle
+        run: pnpm --filter @zahra/web build:cf
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ inputs.api_base_url }}
+
+      - name: Deploy to Cloudflare Workers
+        run: pnpm --filter @zahra/web exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
