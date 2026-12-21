@@ -55,7 +55,7 @@ jobs:
 
       - name: Export requirements and run pip-audit
         run: |
-          uv export --frozen --no-dev --output-file /tmp/requirements.txt
+          uv export --frozen --no-dev --no-hashes --output-file /tmp/requirements.txt
           uvx pip-audit -r /tmp/requirements.txt
 
   secret-scan:
