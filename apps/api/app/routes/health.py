@@ -8,6 +8,7 @@ from flask import Blueprint, Response, current_app, jsonify
 from sqlalchemy import text
 
 from app.extensions import db
+from app.services.storage import R2StorageConfig
 
 logger = logging.getLogger("zahra.api.health")
 
@@ -49,6 +50,14 @@ def api_db_health() -> tuple[Response, int]:
         return jsonify({"status": "error", "database": "unreachable"}), 503
 
     return jsonify({"status": "ok", "database": "connected"}), 200
+
+
+@api_v1_bp.get("/health/storage")
+def api_storage_health() -> tuple[Response, int]:
+    """Object storage readiness probe (does not expose R2 credentials)."""
+    if not R2StorageConfig().is_configured():
+        return jsonify({"status": "unconfigured", "storage": "not_configured"}), 503
+    return jsonify({"status": "ok", "storage": "configured"}), 200
 
 
 @api_v1_bp.get("/version")

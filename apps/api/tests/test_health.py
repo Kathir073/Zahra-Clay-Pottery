@@ -48,8 +48,11 @@ def test_api_v1_version(client: FlaskClient) -> None:
     assert "version" in payload
 
 
-def test_db_health_returns_503_when_unconfigured(client: FlaskClient) -> None:
-    response = client.get("/api/v1/health/db")
+def test_db_health_returns_503_when_unconfigured(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    isolated_app = create_app("testing")
+    isolated_app.config["SQLALCHEMY_DATABASE_URI"] = None
+    response = isolated_app.test_client().get("/api/v1/health/db")
     assert response.status_code == 503
     assert response.get_json() == {"status": "unconfigured", "database": "not_configured"}
 
