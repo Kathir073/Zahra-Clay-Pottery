@@ -1,0 +1,31 @@
+name: Deploy Production (Inactive Template)
+
+# This workflow is intentionally INACTIVE until Render and Cloudflare
+# infrastructure provisioning and GitHub Actions Secrets are explicitly approved.
+# It will fail cleanly if triggered without required secrets — never reporting false success.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: "Exact commit SHA from main to deploy"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  precheck:
+    name: Verify Release Readiness & Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify deployment secrets are configured
+        run: |
+          echo "Production deployment is currently INACTIVE during foundation setup."
+          echo "Required secrets before activation: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, RENDER_API_KEY, RENDER_SERVICE_ID."
+          exit 1

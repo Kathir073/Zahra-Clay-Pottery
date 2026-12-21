@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "feat/**", "fix/**", "chore/**", "docs/**", "test/**", "hotfix/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (Lint, Typecheck, Test, Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run ESLint
+        run: pnpm lint:web
+
+      - name: Check Prettier formatting
+        run: pnpm format:web
+
+      - name: Run TypeScript type checking
+        run: pnpm typecheck:web
+
+      - name: Run Vitest unit tests
+        run: pnpm test:web
+
+      - name: Build Next.js production bundle
+        run: pnpm build:web
+        env:
+          NEXT_PUBLIC_API_BASE_URL: "http://127.0.0.1:5000"
+
+      - name: Validate OpenNext Cloudflare build
+        run: pnpm --filter @zahra/web build:cf
+        env:
+          NEXT_PUBLIC_API_BASE_URL: "http://127.0.0.1:5000"
+
+  backend:
+    name: Backend (Lint, Format, Test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync dependencies (frozen lockfile)
+        run: uv sync --frozen
+
+      - name: Run Ruff lint
+        run: uv run ruff check .
+
+      - name: Check Ruff formatting
+        run: uv run ruff format --check .
+
+      - name: Run Pytest suite
+        run: uv run pytest
+        env:
+          APP_ENV: "testing"

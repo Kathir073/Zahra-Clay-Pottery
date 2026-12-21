@@ -1,0 +1,24 @@
+{
+  "name": "zahra-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=22.0.0 <23.0.0",
+    "pnpm": ">=10.0.0 <11.0.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @zahra/web dev",
+    "build:web": "pnpm --filter @zahra/web build",
+    "lint:web": "pnpm --filter @zahra/web lint",
+    "format:web": "pnpm --filter @zahra/web format:check",
+    "typecheck:web": "pnpm --filter @zahra/web typecheck",
+    "test:web": "pnpm --filter @zahra/web test",
+    "dev:api": "uv run --directory apps/api flask --app wsgi:app run --debug --port 5000",
+    "lint:api": "uv run --directory apps/api ruff check .",
+    "format:api": "uv run --directory apps/api ruff format --check .",
+    "test:api": "uv run --directory apps/api pytest",
+    "test:e2e": "playwright test",
+    "check": "pnpm lint:web && pnpm format:web && pnpm typecheck:web && pnpm test:web && pnpm lint:api && pnpm format:api && pnpm test:api"
+  }
+}
