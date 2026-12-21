@@ -9,8 +9,8 @@
 | Phase 4 | Cloudflare & Render deployment config (live) | Done |
 | Phase 5 | Neon PostgreSQL integration and migrations | Done |
 | Phase 6 | Cloudflare R2 integration and media management | Done |
-| Phase 7 | Customer and administrator authentication | In Progress |
-| Phase 8 | Luxury brand design system | Planned |
+| Phase 7 | Customer and administrator authentication | Done |
+| Phase 8 | Luxury brand design system | In Progress |
 | Phase 9 | Cinematic 3D homepage and scroll animations | Planned |
 | Phase 10 | Product catalogue and interactive 3D product viewer | Planned |
 | Phase 11 | Shopping cart and wishlist | Planned |
