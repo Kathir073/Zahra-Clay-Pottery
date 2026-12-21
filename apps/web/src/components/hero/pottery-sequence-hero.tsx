@@ -158,13 +158,9 @@ export function PotterySequenceHero() {
       if (!img) return;
       ctx.fillStyle = manifest.backgroundColor || FALLBACK_POSTER_BG;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawImageFitted(
-        ctx,
-        img,
-        canvas.width,
-        canvas.height,
-        isMobileRef.current ? "contain" : "cover"
-      );
+      // Always use "contain" with safe breathing room so the top of the pot
+      // and the full wheel remain completely visible beneath the sticky header.
+      drawImageFitted(ctx, img, canvas.width, canvas.height, "contain");
       lastDrawnFrameRef.current = index;
     };
 
@@ -324,23 +320,31 @@ export function PotterySequenceHero() {
       style={{ backgroundColor: posterBg }}
     >
       <div className="sticky top-0 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
-        {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
-        {manifest && (
-          <img
-            src={`${baseUrl}/${manifest.posters.first}`}
-            alt="Empty stainless steel pottery wheel ready for clay"
-            className={`pointer-events-none absolute inset-0 h-full w-full ${
-              isMobile ? "object-contain" : "object-cover"
-            }`}
-          />
-        )}
-
-        {/* Live HTML5 Canvas renderer */}
-        <canvas
-          ref={canvasRef}
-          className="pointer-events-none absolute inset-0 h-full w-full"
+        {/* Framed visual stage with generous top/bottom breathing room */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-16 top-12 sm:bottom-12 sm:top-14"
           aria-hidden="true"
-        />
+        >
+          {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
+          {manifest && (
+            <img
+              src={`${baseUrl}/${manifest.posters.first}`}
+              alt="Empty stainless steel pottery wheel ready for clay"
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          )}
+
+          {/* Live HTML5 Canvas renderer */}
+          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+
+          {/* Soft edge feathering so the frame blends seamlessly into #2B261C */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(ellipse 88% 84% at 50% 50%, transparent 62%, ${posterBg} 100%)`,
+            }}
+          />
+        </div>
 
         {/* Subtle bottom scrim for crisp ivory editorial typography */}
         <div
