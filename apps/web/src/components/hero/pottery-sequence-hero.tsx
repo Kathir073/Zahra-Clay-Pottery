@@ -340,6 +340,20 @@ export function PotterySequenceHero() {
 
           {/* Live HTML5 Canvas renderer */}
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+
+          {/* Subtle seamless edge blending so the frame melts into the studio background */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(to bottom, ${posterBg} 0%, transparent 14%, transparent 78%, ${posterBg} 100%)`,
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(ellipse 92% 90% at 50% 48%, transparent 58%, ${posterBg} 100%)`,
+            }}
+          />
         </div>
 
         {/* Subtle bottom scrim for crisp ivory editorial typography */}
