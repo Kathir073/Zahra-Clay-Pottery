@@ -1,0 +1,25 @@
+# Render Blueprint for ZAHRA Flask API (Free Tier)
+# Docs: https://render.com/docs/blueprint-spec
+# NOTE: autoDeploy is disabled so GitHub Actions remains the sole deployment controller.
+
+services:
+  - type: web
+    name: zahra-api
+    runtime: python
+    plan: free
+    rootDir: apps/api
+    autoDeploy: false
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: APP_ENV
+        value: production
+      - key: APP_VERSION
+        value: 0.1.0
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
