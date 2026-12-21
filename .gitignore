@@ -69,3 +69,10 @@ Desktop.ini
 *.psd
 *.mp4
 *.mov
+
+# Source animation archives & generated frame sequences (store CDN assets in R2)
+animations/*.zip
+animations/*.png
+apps/web/public/animations/pottery/desktop/
+apps/web/public/animations/pottery/mobile/
+apps/web/public/animations/pottery/fallback/

@@ -1,0 +1,48 @@
+{
+  "id": "zahra-pottery-formation",
+  "frameCount": 360,
+  "framePattern": "frame_{index}.webp",
+  "padLength": 4,
+  "startIndex": 1,
+  "fpsEstimate": 24,
+  "durationSeconds": 15.0,
+  "backgroundColor": "#2B261C",
+  "assetBaseUrl": "/animations/pottery",
+  "variants": {
+    "desktop": {
+      "path": "desktop",
+      "width": 1600,
+      "height": 900,
+      "totalBytes": 9175892
+    },
+    "mobile": {
+      "path": "mobile",
+      "width": 960,
+      "height": 540,
+      "totalBytes": 4047686
+    }
+  },
+  "posters": {
+    "first": "posters/first.webp",
+    "final": "posters/final.webp"
+  },
+  "sources": [
+    {
+      "filename": "Making_frames_1to12.zip",
+      "frameCount": 288,
+      "archiveBytes": 68026208,
+      "uncompressedBytes": 67993354
+    },
+    {
+      "filename": "Makingframes_12to15.zip",
+      "frameCount": 72,
+      "archiveBytes": 18119323,
+      "uncompressedBytes": 18111093
+    }
+  ],
+  "boundary": {
+    "exactHashMatch": false,
+    "meanPixelDiff": 0.856,
+    "duplicatesRemoved": 0
+  }
+}
