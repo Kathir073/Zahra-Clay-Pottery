@@ -38,7 +38,8 @@ function drawImageFitted(
   const dw = iw * scale;
   const dh = ih * scale;
   const dx = (canvasWidth - dw) / 2;
-  const dy = (canvasHeight - dh) / 2;
+  // Bias cover slightly toward the top so the rim of the tall vase is never clipped
+  const dy = mode === "cover" ? (canvasHeight - dh) * 0.15 : (canvasHeight - dh) / 2;
 
   ctx.drawImage(img, dx, dy, dw, dh);
 }
@@ -325,8 +326,8 @@ export function PotterySequenceHero() {
       style={{ backgroundColor: posterBg }}
     >
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
-        {/* Full-bleed visual stage below the sticky header */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {/* Full-bleed visual stage with extra top clearance for the vase rim */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-10" aria-hidden="true">
           {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
           {manifest && (
             <img
