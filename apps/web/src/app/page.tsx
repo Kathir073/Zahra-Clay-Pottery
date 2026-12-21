@@ -1,5 +1,5 @@
 import { BackendStatus } from "@/components/backend-status";
-import { Button } from "@/components/ui/button";
+import { PotteryHeroLoader } from "@/components/hero/pottery-hero-loader";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -14,41 +14,7 @@ const BRAND_SWATCHES = [
 export default function HomePage() {
   return (
     <main>
-      <section className="py-24 sm:py-32">
-        <Container className="flex flex-col items-center text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.35em] text-terracotta">
-            Handcrafted Clay &amp; Ceramics
-          </p>
-
-          <h1 className="mt-4 font-serif text-6xl font-medium tracking-[0.18em] text-earth sm:text-7xl md:text-8xl">
-            ZAHRA
-          </h1>
-
-          <p className="mt-4 font-serif text-xl italic tracking-wide text-earth/80 sm:text-2xl">
-            Earth. Art. Elegance.
-          </p>
-
-          <div className="mt-10 h-px w-24 bg-gold/70" aria-hidden="true" />
-
-          <p className="mt-8 max-w-lg text-sm leading-relaxed text-earth/75 sm:text-base">
-            Luxury handcrafted clay pottery shaped by heritage and calm minimalism. Our cinematic 3D
-            storefront and collection catalogue are coming in upcoming phases.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a href="#craft">
-              <Button variant="primary" size="lg">
-                Explore Craft
-              </Button>
-            </a>
-            <a href="#palette">
-              <Button variant="outline" size="lg">
-                Design System
-              </Button>
-            </a>
-          </div>
-        </Container>
-      </section>
+      <PotteryHeroLoader />
 
       <section id="craft" className="border-t border-sand/60 py-20 sm:py-24">
         <Container>
