@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import logging
+import os
 
 from dotenv import load_dotenv
 from flask import Flask
 
-from app.config import get_config
+from app.config import _normalize_database_url, get_config
 from app.extensions import cors, db, migrate
 from app.middleware import register_middleware
 from app.routes.health import api_v1_bp, health_bp
@@ -20,6 +21,7 @@ def create_app(env_name: str | None = None) -> Flask:
     app = Flask(__name__)
     config_cls = get_config(env_name)
     app.config.from_object(config_cls)
+    app.config["SQLALCHEMY_DATABASE_URI"] = _normalize_database_url(os.getenv("DATABASE_URL"))
 
     logging.basicConfig(
         level=logging.INFO,
