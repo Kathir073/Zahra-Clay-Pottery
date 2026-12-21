@@ -9,8 +9,9 @@ from dotenv import load_dotenv
 from flask import Flask
 
 from app.config import _normalize_database_url, get_config
-from app.extensions import cors, db, migrate
+from app.extensions import cors, db, jwt, migrate
 from app.middleware import register_middleware
+from app.routes.auth import auth_bp
 from app.routes.health import api_v1_bp, health_bp
 
 
@@ -22,6 +23,7 @@ def create_app(env_name: str | None = None) -> Flask:
     config_cls = get_config(env_name)
     app.config.from_object(config_cls)
     app.config["SQLALCHEMY_DATABASE_URI"] = _normalize_database_url(os.getenv("DATABASE_URL"))
+    app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "dev-insecure-change-me")
 
     logging.basicConfig(
         level=logging.INFO,
@@ -33,6 +35,7 @@ def create_app(env_name: str | None = None) -> Flask:
         resources={r"/api/*": {"origins": app.config["CORS_ALLOWED_ORIGINS"]}},
         expose_headers=["X-Request-ID"],
     )
+    jwt.init_app(app)
 
     # Initialize SQLAlchemy & Flask-Migrate only when DATABASE_URL is configured.
     # No silent SQLite fallback is permitted in production.
@@ -43,5 +46,6 @@ def create_app(env_name: str | None = None) -> Flask:
     register_middleware(app)
     app.register_blueprint(health_bp)
     app.register_blueprint(api_v1_bp)
+    app.register_blueprint(auth_bp)
 
     return app
