@@ -5,14 +5,16 @@ name: Deploy Production
 # Fails cleanly if required GitHub Actions Secrets are not yet configured.
 
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
     inputs:
       release_sha:
-        description: "Exact commit SHA from main to deploy"
-        required: true
+        description: "Exact commit SHA from main to deploy (defaults to HEAD)"
+        required: false
         type: string
       api_base_url:
-        description: "Production Flask API URL (e.g. https://zahra-api.onrender.com)"
+        description: "Production Flask API URL (defaults to NEXT_PUBLIC_API_BASE_URL repo variable)"
         required: false
         type: string
 
@@ -43,7 +45,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
-          RELEASE_SHA: ${{ inputs.release_sha }}
+          RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
         run: |
           missing=""
           [ -z "$CLOUDFLARE_API_TOKEN" ] && missing="$missing CLOUDFLARE_API_TOKEN"
@@ -78,9 +80,9 @@ jobs:
             -d "{\"commitId\":\"${DEPLOY_SHA}\"}"
 
       - name: Verify backend health endpoint (if URL provided)
-        if: ${{ inputs.api_base_url != '' }}
+        if: ${{ (inputs.api_base_url || vars.NEXT_PUBLIC_API_BASE_URL) != '' }}
         env:
-          API_BASE_URL: ${{ inputs.api_base_url }}
+          API_BASE_URL: ${{ inputs.api_base_url || vars.NEXT_PUBLIC_API_BASE_URL }}
         run: |
           echo "Waiting for backend at ${API_BASE_URL}/health ..."
           for i in $(seq 1 12); do
@@ -121,7 +123,7 @@ jobs:
       - name: Build OpenNext Cloudflare bundle
         run: pnpm --filter @zahra/web build:cf
         env:
-          NEXT_PUBLIC_API_BASE_URL: ${{ inputs.api_base_url }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ inputs.api_base_url || vars.NEXT_PUBLIC_API_BASE_URL }}
 
       - name: Deploy to Cloudflare Workers
         run: pnpm --filter @zahra/web exec opennextjs-cloudflare deploy
