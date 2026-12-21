@@ -3,10 +3,19 @@ import { Container } from "@/components/ui/container";
 export function SiteFooter() {
   return (
     <footer className="border-t border-sand/60 bg-ivory py-12">
-      <Container className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-        <div>
-          <p className="font-serif text-lg font-medium tracking-[0.2em] text-earth">ZAHRA</p>
-          <p className="mt-1 font-serif text-sm italic text-earth/70">Earth. Art. Elegance.</p>
+      <Container className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+        <div className="flex items-center gap-4">
+          <img
+            src="/branding/zahra-logo-badge.jpg"
+            alt="ZAHRA Clay Pottery emblem"
+            className="h-12 w-12 rounded-full object-cover"
+          />
+          <div>
+            <p className="font-serif text-lg font-medium tracking-[0.2em] text-earth">ZAHRA</p>
+            <p className="mt-0.5 font-serif text-sm italic text-earth/70">
+              Shaped by Earth. Crafted with Soul.
+            </p>
+          </div>
         </div>
 
         <p className="text-xs tracking-wider text-earth/60">

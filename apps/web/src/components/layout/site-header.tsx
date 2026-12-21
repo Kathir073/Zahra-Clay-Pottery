@@ -5,11 +5,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-sand/60 bg-ivory/95 backdrop-blur-sm">
       <Container className="flex h-16 items-center justify-between">
-        <Link
-          href="/"
-          className="font-serif text-2xl font-medium tracking-[0.22em] text-earth transition-colors hover:text-terracotta"
-        >
-          ZAHRA
+        <Link href="/" className="flex items-center gap-3" aria-label="ZAHRA Home">
+          <img
+            src="/branding/zahra-logo-horizontal.jpg"
+            alt="ZAHRA — Shaped by Earth. Crafted with Soul."
+            className="h-11 w-auto rounded-sm object-contain mix-blend-multiply"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 sm:flex">

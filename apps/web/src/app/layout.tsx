@@ -4,9 +4,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ZAHRA — Earth. Art. Elegance.",
+  title: "ZAHRA — Shaped by Earth. Crafted with Soul.",
   description:
     "Handcrafted luxury clay pottery, ceramic vessels, and timeless home decor. Platform foundation in active development.",
+  icons: {
+    icon: "/branding/zahra-logo-badge.jpg",
+  },
 };
 
 export default function RootLayout({
