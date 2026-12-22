@@ -26,12 +26,12 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          <a
-            href="#collection"
+          <Link
+            href="/shop"
             className="text-xs font-medium uppercase tracking-[0.2em] text-earth/75 transition-colors hover:text-clay"
           >
             Shop
-          </a>
+          </Link>
           <a
             href="#wholesale"
             className="text-xs font-medium uppercase tracking-[0.2em] text-earth/75 transition-colors hover:text-clay"

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SHOP_COPY } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
 import { Container } from "@/components/ui/container";
@@ -25,11 +26,11 @@ export function WholesaleBanner() {
           {copy.wholesaleBody}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="#collection">
+          <Link href="/shop">
             <Button variant="primary" size="lg">
               {copy.wholesaleCta}
             </Button>
-          </a>
+          </Link>
           <a href="#footer">
             <Button
               variant="outline"
