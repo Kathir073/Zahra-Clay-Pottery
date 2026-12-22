@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/container";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-sand/60 bg-ivory py-12">
+    <footer id="footer" className="border-t border-sand/60 bg-ivory py-12">
       <Container className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
         <div className="flex items-center gap-4">
           <img
