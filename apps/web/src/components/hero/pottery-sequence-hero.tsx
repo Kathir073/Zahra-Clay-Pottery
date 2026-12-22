@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import {
   SEQUENCE_STAGES,
   buildFrameUrl,
@@ -10,10 +13,9 @@ import {
   type AnimationManifest,
   type SequenceStage,
 } from "@/animations/pottery-sequence";
-import manifestData from "../../../public/animations/pottery/manifest.json";
 import { Button } from "@/components/ui/button";
 
-const DEFAULT_MANIFEST = manifestData as AnimationManifest;
+gsap.registerPlugin(ScrollTrigger);
 
 const FALLBACK_POSTER_BG = "#211B17";
 
@@ -66,17 +68,17 @@ export function PotterySequenceHero() {
   const inFlightRef = useRef<Set<number>>(new Set());
   const targetFrameRef = useRef<number>(0);
   const lastDrawnFrameRef = useRef<number>(-1);
-  const manifestRef = useRef<AnimationManifest | null>(DEFAULT_MANIFEST);
+  const manifestRef = useRef<AnimationManifest | null>(null);
   const variantRef = useRef<"desktop" | "mobile">("desktop");
   const isMobileRef = useRef<boolean>(false);
 
-  const [manifest] = useState<AnimationManifest>(DEFAULT_MANIFEST);
+  const [manifest, setManifest] = useState<AnimationManifest | null>(null);
   const [activeStage, setActiveStage] = useState<SequenceStage>(SEQUENCE_STAGES[0]!);
   const [progressPct, setProgressPct] = useState<number>(0);
   const [loadedCount, setLoadedCount] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [loadFailed] = useState<boolean>(false);
+  const [loadFailed, setLoadFailed] = useState<boolean>(false);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -98,6 +100,32 @@ export function PotterySequenceHero() {
     return () => {
       mobileQuery.removeEventListener("change", onMobileChange);
       motionQuery.removeEventListener("change", onMotionChange);
+    };
+  }, []);
+
+  // Load manifest.json
+  useEffect(() => {
+    let cancelled = false;
+    const base =
+      process.env.NEXT_PUBLIC_ANIMATION_ASSET_BASE_URL?.trim().replace(/\/+$/, "") ||
+      "/animations/pottery";
+
+    fetch(`${base}/manifest.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Manifest fetch failed (${res.status})`);
+        return res.json() as Promise<AnimationManifest>;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        manifestRef.current = data;
+        setManifest(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
     };
   }, []);
 
@@ -199,57 +227,52 @@ export function PotterySequenceHero() {
       }
     }, 120);
 
-    // Rock-solid, zero-lag native scroll controller (works identically on desktop & mobile)
+    // Single authoritative scroll controller: Lenis + GSAP ScrollTrigger
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const rafLenis = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(rafLenis);
+    gsap.ticker.lagSmoothing(0);
+
     let lastStageId = SEQUENCE_STAGES[0]!.id;
-    let lastPct = -1;
-    let rafId: number | null = null;
+    let lastPct = 0;
 
-    const updateFromScroll = () => {
-      rafId = null;
-      const el = sectionRef.current;
-      if (!el || disposed) return;
+    const trigger = ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 0.35,
+      onUpdate: (self) => {
+        const p = self.progress;
+        const idx = getFrameIndex(p, manifest.frameCount);
+        targetFrameRef.current = idx;
 
-      const headerOffset = isMobileRef.current ? 64 : 72;
-      const rect = el.getBoundingClientRect();
-      const scrollable = Math.max(1, el.offsetHeight - (window.innerHeight - headerOffset));
-      const p = Math.max(0, Math.min(1, (headerOffset - rect.top) / scrollable));
+        if (idx !== lastDrawnFrameRef.current) {
+          drawFrame(idx);
+          prefetchAround(idx);
+        }
 
-      const idx = getFrameIndex(p, manifest.frameCount);
-      targetFrameRef.current = idx;
+        const nextStage = getSequenceStage(p);
+        if (nextStage.id !== lastStageId) {
+          lastStageId = nextStage.id;
+          setActiveStage(nextStage);
+        }
 
-      if (idx !== lastDrawnFrameRef.current) {
-        drawFrame(idx);
-        prefetchAround(idx);
-      }
-
-      const nextStage = getSequenceStage(p);
-      if (nextStage.id !== lastStageId) {
-        lastStageId = nextStage.id;
-        setActiveStage(nextStage);
-      }
-
-      const pct = Math.round(p * 100);
-      if (pct !== lastPct) {
-        lastPct = pct;
-        setProgressPct(pct);
-      }
-    };
-
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateFromScroll);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    updateFromScroll();
+        const pct = Math.round(p * 100);
+        if (Math.abs(pct - lastPct) >= 1) {
+          lastPct = pct;
+          setProgressPct(pct);
+        }
+      },
+    });
 
     return () => {
       disposed = true;
       window.clearInterval(bgTimer);
       ro.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      trigger.kill();
+      gsap.ticker.remove(rafLenis);
+      lenis.destroy();
     };
   }, [manifest, reducedMotion]);
 
