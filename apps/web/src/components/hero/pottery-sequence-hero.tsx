@@ -1,9 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import {
   SEQUENCE_STAGES,
   buildFrameUrl,
@@ -17,8 +14,6 @@ import manifestData from "../../../public/animations/pottery/manifest.json";
 import { Button } from "@/components/ui/button";
 
 const DEFAULT_MANIFEST = manifestData as AnimationManifest;
-
-gsap.registerPlugin(ScrollTrigger);
 
 const FALLBACK_POSTER_BG = "#211B17";
 
@@ -204,52 +199,57 @@ export function PotterySequenceHero() {
       }
     }, 120);
 
-    // Single authoritative scroll controller: Lenis + GSAP ScrollTrigger
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const rafLenis = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(rafLenis);
-    gsap.ticker.lagSmoothing(0);
-
+    // Rock-solid, zero-lag native scroll controller (works identically on desktop & mobile)
     let lastStageId = SEQUENCE_STAGES[0]!.id;
-    let lastPct = 0;
+    let lastPct = -1;
+    let rafId: number | null = null;
 
-    const trigger = ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 0.35,
-      onUpdate: (self) => {
-        const p = self.progress;
-        const idx = getFrameIndex(p, manifest.frameCount);
-        targetFrameRef.current = idx;
+    const updateFromScroll = () => {
+      rafId = null;
+      const el = sectionRef.current;
+      if (!el || disposed) return;
 
-        if (idx !== lastDrawnFrameRef.current) {
-          drawFrame(idx);
-          prefetchAround(idx);
-        }
+      const headerOffset = isMobileRef.current ? 64 : 72;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, el.offsetHeight - (window.innerHeight - headerOffset));
+      const p = Math.max(0, Math.min(1, (headerOffset - rect.top) / scrollable));
 
-        const nextStage = getSequenceStage(p);
-        if (nextStage.id !== lastStageId) {
-          lastStageId = nextStage.id;
-          setActiveStage(nextStage);
-        }
+      const idx = getFrameIndex(p, manifest.frameCount);
+      targetFrameRef.current = idx;
 
-        const pct = Math.round(p * 100);
-        if (Math.abs(pct - lastPct) >= 1) {
-          lastPct = pct;
-          setProgressPct(pct);
-        }
-      },
-    });
+      if (idx !== lastDrawnFrameRef.current) {
+        drawFrame(idx);
+        prefetchAround(idx);
+      }
+
+      const nextStage = getSequenceStage(p);
+      if (nextStage.id !== lastStageId) {
+        lastStageId = nextStage.id;
+        setActiveStage(nextStage);
+      }
+
+      const pct = Math.round(p * 100);
+      if (pct !== lastPct) {
+        lastPct = pct;
+        setProgressPct(pct);
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateFromScroll();
 
     return () => {
       disposed = true;
       window.clearInterval(bgTimer);
       ro.disconnect();
-      trigger.kill();
-      gsap.ticker.remove(rafLenis);
-      lenis.destroy();
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [manifest, reducedMotion]);
 
