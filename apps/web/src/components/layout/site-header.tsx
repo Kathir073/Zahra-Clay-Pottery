@@ -7,9 +7,9 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-3" aria-label="ZAHRA Home">
           <img
-            src="/branding/zahra-logo-horizontal.jpg"
+            src="/branding/zahra-logo.png"
             alt="ZAHRA — Shaped by Earth. Crafted with Soul."
-            className="h-11 w-auto rounded-sm object-contain mix-blend-multiply"
+            className="h-12 w-auto object-contain"
           />
         </Link>
 
