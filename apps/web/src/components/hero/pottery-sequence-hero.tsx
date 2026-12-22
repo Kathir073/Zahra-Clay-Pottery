@@ -38,8 +38,9 @@ function drawImageFitted(
   const dw = iw * scale;
   const dh = ih * scale;
   const dx = (canvasWidth - dw) / 2;
-  // Bias cover slightly toward the top so the rim of the tall vase is never clipped
-  const dy = mode === "cover" ? (canvasHeight - dh) * 0.15 : (canvasHeight - dh) / 2;
+  // Fill the entire viewport on BOTH desktop and mobile for an immersive full-screen feel.
+  // On portrait mobile, bias slightly lower horizontally centered so the wheel + tall vase stay framed.
+  const dy = mode === "cover" ? (canvasHeight - dh) * 0.14 : (canvasHeight - dh) / 2;
 
   ctx.drawImage(img, dx, dy, dw, dh);
 }
@@ -159,14 +160,8 @@ export function PotterySequenceHero() {
       if (!img) return;
       ctx.fillStyle = manifest.backgroundColor || FALLBACK_POSTER_BG;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      // Fill the full viewport below the header on desktop, contain on narrow mobile
-      drawImageFitted(
-        ctx,
-        img,
-        canvas.width,
-        canvas.height,
-        isMobileRef.current ? "contain" : "cover"
-      );
+      // Full-screen immersive cover on both desktop and mobile
+      drawImageFitted(ctx, img, canvas.width, canvas.height, "cover");
       lastDrawnFrameRef.current = index;
     };
 
@@ -316,7 +311,7 @@ export function PotterySequenceHero() {
     );
   }
 
-  const heightClass = isMobile ? "h-[300vh]" : "h-[460vh]";
+  const heightClass = isMobile ? "h-[240vh]" : "h-[460vh]";
 
   return (
     <section
@@ -327,15 +322,16 @@ export function PotterySequenceHero() {
     >
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
         {/* Full-bleed visual stage with extra top clearance for the vase rim */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-10" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-6 sm:top-10"
+          aria-hidden="true"
+        >
           {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
           {manifest && (
             <img
               src={`${baseUrl}/${manifest.posters.first}`}
               alt="Empty stainless steel pottery wheel ready for clay"
-              className={`absolute inset-0 h-full w-full ${
-                isMobile ? "object-contain" : "object-cover"
-              }`}
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
           )}
 
