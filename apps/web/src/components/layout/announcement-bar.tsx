@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useLocaleStore } from "@/stores/locale-store";
 
-const DISMISS_KEY = "zahra-announcement-dismissed-v1";
+const ANNOUNCEMENT_STORAGE_ID = "zahra-announcement-dismissed-v1";
 
 export function AnnouncementBar() {
   const locale = useLocaleStore((s) => s.locale);
@@ -12,7 +12,7 @@ export function AnnouncementBar() {
 
   useEffect(() => {
     try {
-      setVisible(localStorage.getItem(DISMISS_KEY) !== "1");
+      setVisible(localStorage.getItem(ANNOUNCEMENT_STORAGE_ID) !== "1");
     } catch {
       setVisible(true);
     }
@@ -23,7 +23,7 @@ export function AnnouncementBar() {
   const dismiss = () => {
     setVisible(false);
     try {
-      localStorage.setItem(DISMISS_KEY, "1");
+      localStorage.setItem(ANNOUNCEMENT_STORAGE_ID, "1");
     } catch {
       // Ignore storage errors in private browsing
     }
