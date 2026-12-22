@@ -13,7 +13,10 @@ import {
   type AnimationManifest,
   type SequenceStage,
 } from "@/animations/pottery-sequence";
+import manifestData from "../../../public/animations/pottery/manifest.json";
 import { Button } from "@/components/ui/button";
+
+const DEFAULT_MANIFEST = manifestData as AnimationManifest;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,17 +71,17 @@ export function PotterySequenceHero() {
   const inFlightRef = useRef<Set<number>>(new Set());
   const targetFrameRef = useRef<number>(0);
   const lastDrawnFrameRef = useRef<number>(-1);
-  const manifestRef = useRef<AnimationManifest | null>(null);
+  const manifestRef = useRef<AnimationManifest | null>(DEFAULT_MANIFEST);
   const variantRef = useRef<"desktop" | "mobile">("desktop");
   const isMobileRef = useRef<boolean>(false);
 
-  const [manifest, setManifest] = useState<AnimationManifest | null>(null);
+  const [manifest] = useState<AnimationManifest>(DEFAULT_MANIFEST);
   const [activeStage, setActiveStage] = useState<SequenceStage>(SEQUENCE_STAGES[0]!);
   const [progressPct, setProgressPct] = useState<number>(0);
   const [loadedCount, setLoadedCount] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [loadFailed, setLoadFailed] = useState<boolean>(false);
+  const [loadFailed] = useState<boolean>(false);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -100,32 +103,6 @@ export function PotterySequenceHero() {
     return () => {
       mobileQuery.removeEventListener("change", onMobileChange);
       motionQuery.removeEventListener("change", onMotionChange);
-    };
-  }, []);
-
-  // Load manifest.json
-  useEffect(() => {
-    let cancelled = false;
-    const base =
-      process.env.NEXT_PUBLIC_ANIMATION_ASSET_BASE_URL?.trim().replace(/\/+$/, "") ||
-      "/animations/pottery";
-
-    fetch(`${base}/manifest.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Manifest fetch failed (${res.status})`);
-        return res.json() as Promise<AnimationManifest>;
-      })
-      .then((data) => {
-        if (cancelled) return;
-        manifestRef.current = data;
-        setManifest(data);
-      })
-      .catch(() => {
-        if (!cancelled) setLoadFailed(true);
-      });
-
-    return () => {
-      cancelled = true;
     };
   }, []);
 
