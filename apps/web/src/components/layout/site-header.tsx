@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { Container } from "@/components/ui/container";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-sand/60 bg-ivory/95 backdrop-blur-sm">
-      <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-3" aria-label="ZAHRA Home">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="ZAHRA Home">
           <img
             src="/branding/zahra-logo.png"
             alt="ZAHRA — Shaped by Earth. Crafted with Soul."
-            className="h-12 w-auto object-contain"
+            className="h-12 w-auto object-contain sm:h-14"
           />
         </Link>
 
@@ -33,7 +32,7 @@ export function SiteHeader() {
             Status
           </a>
         </nav>
-      </Container>
+      </div>
     </header>
   );
 }
