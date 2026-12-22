@@ -75,35 +75,6 @@
   }
 }
 
-@keyframes zahra-logo-breathe {
-  0%,
-  100% {
-    opacity: 0.8;
-    transform: scale(0.985);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.025);
-  }
-}
-
-@keyframes zahra-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-.animate-zahra-breathe {
-  animation: zahra-logo-breathe 2.4s ease-in-out infinite;
-}
-
-.animate-zahra-shimmer {
-  animation: zahra-shimmer 1.8s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
