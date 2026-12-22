@@ -9,6 +9,7 @@
   },
   "pnpm": {
     "overrides": {
+      "parse5": "^8.1.1",
       "postcss": "^8.5.18",
       "tinypool": "^2.1.2"
     }
