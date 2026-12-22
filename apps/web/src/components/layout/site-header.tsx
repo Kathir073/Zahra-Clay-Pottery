@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Heart, ShoppingBag } from "lucide-react";
 import { getCartCount, useCartStore } from "@/stores/cart-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const items = useCartStore((s) => s.items);
   const openCart = useCartStore((s) => s.openCart);
   const wishlistCount = useWishlistStore((s) => s.productIds.length);
@@ -27,17 +29,27 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           <Link
+            href="/"
+            className={`text-xs font-medium uppercase tracking-[0.2em] transition-colors hover:text-clay ${
+              pathname === "/" ? "text-clay" : "text-earth/75"
+            }`}
+          >
+            Home
+          </Link>
+          <Link
             href="/shop"
-            className="text-xs font-medium uppercase tracking-[0.2em] text-earth/75 transition-colors hover:text-clay"
+            className={`text-xs font-medium uppercase tracking-[0.2em] transition-colors hover:text-clay ${
+              pathname === "/shop" ? "text-clay" : "text-earth/75"
+            }`}
           >
             Shop
           </Link>
-          <a
-            href="#wholesale"
+          <Link
+            href="/#wholesale"
             className="text-xs font-medium uppercase tracking-[0.2em] text-earth/75 transition-colors hover:text-clay"
           >
             Wholesale
-          </a>
+          </Link>
           <a
             href="#footer"
             className="text-xs font-medium uppercase tracking-[0.2em] text-earth/75 transition-colors hover:text-clay"

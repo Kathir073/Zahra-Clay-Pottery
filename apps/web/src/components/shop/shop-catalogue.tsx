@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIES, DEV_PRODUCTS, type Product, type SortOption } from "@/lib/catalogue";
 import { SHOP_COPY } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -167,6 +168,20 @@ export function ShopCatalogue() {
   return (
     <div className="min-h-screen bg-ivory py-10 sm:py-14">
       <Container>
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex items-center justify-between gap-4 text-xs"
+        >
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 font-medium uppercase tracking-[0.16em] text-earth transition-colors hover:text-clay"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Home</span>
+          </Link>
+          <span className="text-muted">Home / Shop</span>
+        </nav>
+
         <div className="border-b border-sand/60 pb-8">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-clay">
             {copy.collectionEyebrow}
