@@ -4,11 +4,15 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const BRAND_SWATCHES = [
-  { name: "Ivory", hex: "#F5EFE6", className: "bg-ivory border border-sand" },
-  { name: "Sand", hex: "#D2BCA3", className: "bg-sand" },
-  { name: "Terracotta", hex: "#B66D48", className: "bg-terracotta" },
-  { name: "Muted Gold", hex: "#B89A60", className: "bg-gold" },
-  { name: "Earth Brown", hex: "#38271F", className: "bg-earth" },
+  { name: "Dark Espresso", hex: "#211D16", className: "bg-espresso" },
+  { name: "Deep Earth", hex: "#38271F", className: "bg-earth" },
+  { name: "Natural Clay", hex: "#794823", className: "bg-clay" },
+  { name: "Antique Gold", hex: "#B89A60", className: "bg-gold" },
+  { name: "Warm Sand", hex: "#D2BCA3", className: "bg-sand" },
+  { name: "Warm Ivory", hex: "#F5EFE6", className: "bg-ivory border border-sand" },
+  { name: "Soft Limestone", hex: "#E8DFD2", className: "bg-limestone border border-sand/60" },
+  { name: "Porcelain White", hex: "#FAF7F2", className: "bg-porcelain border border-sand/60" },
+  { name: "Muted Text", hex: "#75685D", className: "bg-muted" },
 ];
 
 export default function HomePage() {

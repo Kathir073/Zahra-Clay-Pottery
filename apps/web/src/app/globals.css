@@ -3,18 +3,75 @@
 @tailwind utilities;
 
 :root {
+  /* Typography */
   --font-cormorant: "Cormorant Garamond", Georgia, serif;
   --font-manrope: "Manrope", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", system-ui, sans-serif;
+
+  /* Brand Palette */
+  --color-espresso: #211d16;
+  --color-earth: #38271f;
+  --color-clay: #794823;
+  --color-clay-hover: #613819;
+  --color-gold: #b89a60;
+  --color-sand: #d2bca3;
+  --color-ivory: #f5efe6;
+  --color-limestone: #e8dfd2;
+  --color-porcelain: #faf7f2;
+  --color-muted: #75685d;
+
+  /* Semantic Light Surface Tokens (Storefront, Checkout, Admin) */
+  --bg-page: var(--color-ivory);
+  --bg-surface: var(--color-porcelain);
+  --bg-subtle: var(--color-limestone);
+  --fg-primary: var(--color-earth);
+  --fg-secondary: var(--color-muted);
+  --border-subtle: var(--color-sand);
+
+  /* Actions */
+  --action-primary: var(--color-clay);
+  --action-primary-hover: var(--color-clay-hover);
+  --action-primary-fg: var(--color-porcelain);
+  --action-secondary: var(--color-earth);
+  --action-secondary-hover: var(--color-espresso);
+  --action-secondary-fg: var(--color-ivory);
+  --focus-ring: var(--color-clay);
+
+  /* Status Tokens (WCAG AA on light surfaces) */
+  --status-success: #3e5c3e;
+  --status-warning: #8a6421;
+  --status-error: #8f3428;
+
+  /* Dark Cinematic Section Tokens (Hero, Clay World, Journey) */
+  --bg-cinematic: #2b261c;
+  --bg-cinematic-deep: var(--color-espresso);
+  --fg-cinematic: var(--color-ivory);
+  --fg-cinematic-muted: var(--color-sand);
+
+  /* Elevation & Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-subtle: 0 1px 2px rgba(33, 29, 22, 0.06);
+  --shadow-soft: 0 8px 24px -12px rgba(33, 29, 22, 0.14);
 }
 
 @layer base {
   html {
-    background-color: #f5efe6;
-    color: #38271f;
+    background-color: var(--bg-page);
+    color: var(--fg-primary);
   }
 
   body {
-    @apply bg-ivory text-earth font-sans antialiased;
+    @apply bg-ivory font-sans text-earth antialiased;
+  }
+
+  :lang(ta) {
+    font-family: var(--font-tamil);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
