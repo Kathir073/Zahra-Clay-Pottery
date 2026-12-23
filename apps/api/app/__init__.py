@@ -11,6 +11,7 @@ from flask import Flask
 from app.config import _normalize_database_url, get_config
 from app.extensions import cors, db, jwt, migrate
 from app.middleware import register_middleware
+from app.routes.admin import admin_bp
 from app.routes.auth import auth_bp
 from app.routes.health import api_v1_bp, health_bp
 
@@ -47,5 +48,6 @@ def create_app(env_name: str | None = None) -> Flask:
     app.register_blueprint(health_bp)
     app.register_blueprint(api_v1_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp)
 
     return app
