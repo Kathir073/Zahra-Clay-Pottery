@@ -1,6 +1,12 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === "/login" || pathname.startsWith("/admin")) return null;
+
   return (
     <footer id="footer" className="border-t border-sand/60 bg-ivory py-12">
       <Container className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
