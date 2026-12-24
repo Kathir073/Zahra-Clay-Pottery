@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { Heart, Menu, Search, ShoppingCart, User } from "lucide-react";
 import { getCartCount, useCartStore } from "@/stores/cart-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
@@ -106,22 +106,23 @@ export function SiteHeader() {
             </a>
           </nav>
 
-          {/* Right utility actions */}
-          <div className="flex items-center gap-1 sm:gap-2.5">
+          {/* Right utility actions (icon stacked above label) */}
+          <div className="flex items-center gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="flex h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75"
+              className="flex flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75"
             >
-              <Search className="h-4 w-4" strokeWidth={1.75} />
+              <Search className="h-5 w-5" strokeWidth={1.6} />
+              <span className="hidden sm:block">Search</span>
             </button>
 
             <button
               type="button"
               onClick={toggleLocale}
               aria-label="Switch language between English and Tamil"
-              className={`hidden rounded-sm border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors sm:inline-flex ${
+              className={`hidden rounded-sm border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:inline-flex ${
                 useDarkTone
                   ? "border-ivory/35 text-ivory hover:border-gold hover:text-gold"
                   : "border-sand text-earth hover:border-clay hover:text-clay"
@@ -132,37 +133,44 @@ export function SiteHeader() {
 
             <Link
               href="/login"
-              aria-label="Login or Profile"
-              className="hidden h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75 sm:flex"
+              aria-label="Log in"
+              className="hidden flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75 sm:flex"
             >
-              <User className="h-4 w-4" strokeWidth={1.75} />
+              <User className="h-5 w-5" strokeWidth={1.6} />
+              <span>Log in</span>
             </Link>
 
             <Link
               href="/shop"
               aria-label={`Wishlist (${wishlistCount} items)`}
-              className="relative hidden h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75 sm:flex"
+              className="relative hidden flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75 sm:flex"
             >
-              <Heart className="h-4 w-4" strokeWidth={1.75} />
-              {wishlistCount > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
-                  {wishlistCount}
-                </span>
-              )}
+              <span className="relative">
+                <Heart className="h-5 w-5" strokeWidth={1.6} />
+                {wishlistCount > 0 && (
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
+                    {wishlistCount}
+                  </span>
+                )}
+              </span>
+              <span>Wishlist</span>
             </Link>
 
             <button
               type="button"
               onClick={openCart}
-              aria-label={`Open shopping bag (${cartCount} items)`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75"
+              aria-label={`Open cart (${cartCount} items)`}
+              className="relative flex flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75"
             >
-              <ShoppingBag className="h-4 w-4" strokeWidth={1.75} />
-              {cartCount > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
-                  {cartCount}
-                </span>
-              )}
+              <span className="relative">
+                <ShoppingCart className="h-5 w-5" strokeWidth={1.6} />
+                {cartCount > 0 && (
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
+                    {cartCount}
+                  </span>
+                )}
+              </span>
+              <span className="hidden sm:block">Cart</span>
             </button>
           </div>
         </div>
