@@ -93,10 +93,15 @@ export function MobileBottomNavigation() {
           <span>Bag</span>
         </button>
 
-        <a href="#footer" className="flex flex-col items-center gap-1 text-earth/75">
+        <Link
+          href="/login"
+          className={`flex flex-col items-center gap-1 ${
+            pathname === "/login" ? "text-clay" : "text-earth/75"
+          }`}
+        >
           <User className="h-4 w-4" strokeWidth={1.75} />
           <span>Account</span>
-        </a>
+        </Link>
       </div>
     </nav>
   );

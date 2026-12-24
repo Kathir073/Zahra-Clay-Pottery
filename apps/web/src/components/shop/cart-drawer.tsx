@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatInr } from "@/lib/catalogue";
 import { SHOP_COPY } from "@/lib/i18n";
@@ -138,9 +139,11 @@ export function CartDrawer() {
               </span>
             </div>
             <div className="mt-4 flex flex-col gap-2">
-              <Button variant="primary" size="lg" className="w-full">
-                {copy.proceedToCheckout}
-              </Button>
+              <Link href="/login" onClick={closeCart} className="w-full">
+                <Button variant="primary" size="lg" className="w-full">
+                  {copy.proceedToCheckout}
+                </Button>
+              </Link>
               <Button variant="ghost" size="sm" onClick={closeCart} className="w-full">
                 {copy.continueShopping}
               </Button>
