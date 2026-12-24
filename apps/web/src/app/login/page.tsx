@@ -171,7 +171,7 @@ export default function LoginPage() {
   return (
     <main className="grid grid-cols-1 bg-ivory lg:h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:overflow-hidden">
       {/* Cinematic clay logo formation panel — plays once and stays on final full logo */}
-      <div className="relative h-56 w-full overflow-hidden bg-[#E5DAC7] sm:h-72 lg:h-full">
+      <div className="relative h-56 w-full overflow-hidden bg-[#F9EBCD] sm:h-72 lg:h-full">
         <video
           src="/branding/zahra-logo-intro.mp4"
           autoPlay
