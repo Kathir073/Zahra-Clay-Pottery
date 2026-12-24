@@ -168,9 +168,9 @@ export default function LoginPage() {
   const configured = isFirebaseWebConfigured();
 
   return (
-    <main className="grid min-h-[calc(100svh-4.5rem)] grid-cols-1 bg-ivory lg:grid-cols-[1.15fr_0.85fr]">
+    <main className="grid grid-cols-1 bg-ivory lg:h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:overflow-hidden">
       {/* Cinematic clay logo formation panel */}
-      <div className="relative h-64 w-full overflow-hidden bg-espresso sm:h-80 lg:h-auto lg:min-h-[calc(100svh-4.5rem)]">
+      <div className="relative h-56 w-full overflow-hidden bg-espresso sm:h-72 lg:h-full">
         <video
           src="/branding/zahra-logo-intro.mp4"
           autoPlay
@@ -182,37 +182,37 @@ export default function LoginPage() {
           className="h-full w-full object-cover"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-espresso/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-espresso/15"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute bottom-6 left-6 right-6 text-ivory lg:bottom-10 lg:left-10">
+        <div className="pointer-events-none absolute bottom-5 left-6 right-6 text-ivory lg:bottom-8 lg:left-8">
           <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-gold">
             ZAHRA Studio
           </p>
-          <p className="mt-1.5 font-serif text-2xl font-medium tracking-wide sm:text-3xl">
+          <p className="mt-1 font-serif text-xl font-medium tracking-wide sm:text-2xl lg:text-3xl">
             Shaped by Earth. Crafted with Soul.
           </p>
         </div>
       </div>
 
-      {/* Clean porcelain sign-in form panel */}
-      <div className="flex items-center justify-center bg-ivory px-4 py-10 sm:px-8 lg:py-14">
-        <div className="w-full max-w-md rounded-sm border border-sand/70 bg-porcelain p-7 shadow-soft sm:p-10">
+      {/* Clean porcelain sign-in form panel — fits completely in one viewport */}
+      <div className="flex items-center justify-center bg-ivory px-4 py-6 sm:px-6 lg:h-full lg:overflow-y-auto lg:py-4">
+        <div className="w-full max-w-sm rounded-sm border border-sand/70 bg-porcelain p-6 shadow-soft sm:p-7">
           <div className="flex flex-col items-center text-center">
             <img
               src="/branding/zahra-logo.png"
               alt="ZAHRA"
-              className="h-12 w-auto object-contain sm:h-14"
+              className="h-10 w-auto object-contain sm:h-11"
             />
-            <h1 className="mt-4 font-serif text-3xl font-medium text-earth">
+            <h1 className="mt-2.5 font-serif text-2xl font-medium text-earth sm:text-3xl">
               {mode === "signin" ? "Sign In" : "Create Account"}
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Sign in to complete your order, track deliveries, and manage your saved pieces.
+            <p className="mt-1 text-xs leading-snug text-muted">
+              Sign in to complete your order and manage your saved pieces.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
             <div>
               <label
                 htmlFor="login-email"
