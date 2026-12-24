@@ -327,11 +327,10 @@ export default function LoginPage() {
                 ? "New to ZAHRA? Create an account"
                 : "Already have an account? Sign in"}
             </button>
-            <div>
-              <Link href="/shop" className="text-clay hover:text-earth">
-                &larr; Continue Shopping as Guest
-              </Link>
-            </div>
+          <div>
+            <Link href="/shop" className="text-clay hover:text-earth">
+              &larr; Continue Shopping as Guest
+            </Link>
           </div>
         </div>
       </div>
