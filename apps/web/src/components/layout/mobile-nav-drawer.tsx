@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
-import { ChevronDown, X } from "lucide-react";
-import { CATEGORIES } from "@/lib/catalogue";
+import { User, X } from "lucide-react";
 import { useLocaleStore } from "@/stores/locale-store";
 
 interface MobileNavigationDrawerProps {
@@ -14,7 +13,6 @@ interface MobileNavigationDrawerProps {
 export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawerProps) {
   const locale = useLocaleStore((s) => s.locale);
   const toggleLocale = useLocaleStore((s) => s.toggleLocale);
-  const [collectionsOpen, setCollectionsOpen] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -68,30 +66,6 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
               </Link>
             </li>
             <li>
-              <button
-                type="button"
-                aria-expanded={collectionsOpen}
-                onClick={() => setCollectionsOpen((v) => !v)}
-                className="flex w-full items-center justify-between py-3 uppercase tracking-[0.18em] hover:text-clay"
-              >
-                <span>Collections</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${collectionsOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              {collectionsOpen && (
-                <ul className="mb-2 ml-3 space-y-1 border-l border-sand/70 pl-4 text-xs tracking-[0.12em] text-muted">
-                  {CATEGORIES.map((cat) => (
-                    <li key={cat.id}>
-                      <Link href="/shop" onClick={onClose} className="block py-2 hover:text-clay">
-                        {cat.name[locale]}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-            <li>
               <Link href="/#wholesale" onClick={onClose} className="block py-3 hover:text-clay">
                 Wholesale
               </Link>
@@ -100,6 +74,16 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
               <a href="#footer" onClick={onClose} className="block py-3 hover:text-clay">
                 Contact
               </a>
+            </li>
+            <li className="border-t border-sand/60 pt-3">
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="flex items-center gap-2.5 py-3 text-clay hover:text-earth"
+              >
+                <User className="h-4 w-4" />
+                <span>Login / Profile</span>
+              </Link>
             </li>
           </ul>
         </nav>

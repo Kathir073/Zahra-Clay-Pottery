@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag } from "lucide-react";
-import { CATEGORIES } from "@/lib/catalogue";
+import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { getCartCount, useCartStore } from "@/stores/cart-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
@@ -25,7 +24,6 @@ export function SiteHeader() {
   const [compact, setCompact] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
 
   const isHome = pathname === "/";
 
@@ -40,9 +38,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // State A: over homepage hero (subtle dark scrim with warm ivory text)
-  // State B: shopping/inner pages (warm ivory with deep earth text)
-  const useDarkTone = isHome && !scrolled && !megaOpen;
+  const useDarkTone = isHome && !scrolled;
 
   const headerSurface = useDarkTone
     ? "border-transparent bg-cinematic/90 text-ivory backdrop-blur-sm"
@@ -63,7 +59,6 @@ export function SiteHeader() {
 
       <header
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${headerSurface}`}
-        onMouseLeave={() => setMegaOpen(false)}
       >
         <div
           className={`flex w-full items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${
@@ -103,20 +98,6 @@ export function SiteHeader() {
             <Link href="/shop" className={linkClass(pathname === "/shop")}>
               Shop
             </Link>
-            <button
-              type="button"
-              aria-expanded={megaOpen}
-              onMouseEnter={() => setMegaOpen(true)}
-              onClick={() => setMegaOpen((v) => !v)}
-              className={`${linkClass(megaOpen)} inline-flex items-center gap-1`}
-            >
-              <span>Collections</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  megaOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
             <Link href="/#wholesale" className={linkClass(false)}>
               Wholesale
             </Link>
@@ -150,6 +131,14 @@ export function SiteHeader() {
             </button>
 
             <Link
+              href="/login"
+              aria-label="Login or Profile"
+              className="hidden h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75 sm:flex"
+            >
+              <User className="h-4 w-4" strokeWidth={1.75} />
+            </Link>
+
+            <Link
               href="/shop"
               aria-label={`Wishlist (${wishlistCount} items)`}
               className="relative hidden h-10 w-10 items-center justify-center rounded-sm transition-opacity hover:opacity-75 sm:flex"
@@ -177,53 +166,6 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-
-        {/* Desktop Mega Menu for Collections */}
-        {megaOpen && (
-          <div className="hidden border-t border-sand/60 bg-ivory text-earth shadow-soft md:block">
-            <div className="mx-auto grid max-w-6xl grid-cols-[1fr_280px] gap-10 px-8 py-8">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-muted">
-                  Explore by Category
-                </p>
-                <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2">
-                  {CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.id}
-                      href="/shop"
-                      onClick={() => setMegaOpen(false)}
-                      className="py-1.5 font-serif text-lg text-earth transition-colors hover:text-clay"
-                    >
-                      {cat.name[locale]}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <Link
-                href="/shop"
-                onClick={() => setMegaOpen(false)}
-                className="group overflow-hidden rounded-sm border border-sand/60 bg-porcelain"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-limestone">
-                  <img
-                    src="/animations/pottery/posters/final.webp"
-                    alt="ZAHRA Signature Collection"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <p className="font-serif text-base font-medium text-earth">
-                    Signature Amphora Collection
-                  </p>
-                  <p className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-clay">
-                    View All Products &rarr;
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
-        )}
       </header>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
