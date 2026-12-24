@@ -1,29 +1,180 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Lock } from "lucide-react";
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  type User,
+} from "firebase/auth";
+import { Eye, EyeOff, Lock, LogOut, ShieldCheck } from "lucide-react";
+import { getApiBaseUrl } from "@/lib/api";
+import { getFirebaseAuth, googleProvider, isFirebaseWebConfigured } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 
 export default function LoginPage() {
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [isVerifiedAdmin, setIsVerifiedAdmin] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  useEffect(() => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setUser(currentUser);
+      setIsVerifiedAdmin(false);
+      if (!currentUser) return;
+
+      try {
+        const token = await currentUser.getIdToken();
+        const res = await fetch(`${getApiBaseUrl()}/api/v1/admin/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setIsVerifiedAdmin(res.ok);
+      } catch {
+        setIsVerifiedAdmin(false);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setStatusMessage(
-      "Firebase client SDK wiring is next. Once connected, signing in will unlock checkout — and show the Admin Dashboard exclusively for the verified owner account."
-    );
+    setErrorMessage(null);
+    setStatusMessage(null);
+
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      setErrorMessage("Firebase web configuration is missing in this environment.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      if (mode === "signin") {
+        await signInWithEmailAndPassword(auth, email.trim(), password);
+      } else {
+        await createUserWithEmailAndPassword(auth, email.trim(), password);
+      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "Authentication failed.");
+    } finally {
+      setBusy(false);
+    }
   };
+
+  const handleGoogleSignIn = async () => {
+    setErrorMessage(null);
+    setStatusMessage(null);
+
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      setErrorMessage("Firebase web configuration is missing in this environment.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "Google Sign-In failed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setErrorMessage(null);
+    setStatusMessage(null);
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      setErrorMessage("Firebase web configuration is missing.");
+      return;
+    }
+    if (!email.trim()) {
+      setErrorMessage("Please enter your email address first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setStatusMessage("Password reset email sent. Check your inbox.");
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "Could not send reset email.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    const auth = getFirebaseAuth();
+    if (auth) await signOut(auth);
+  };
+
+  if (user) {
+    return (
+      <main className="flex min-h-[calc(100svh-4.5rem)] items-center justify-center bg-ivory px-4 py-14">
+        <div className="w-full max-w-md rounded-sm border border-sand/70 bg-porcelain p-8 text-center shadow-soft sm:p-10">
+          <img
+            src="/branding/zahra-logo.png"
+            alt="ZAHRA"
+            className="mx-auto h-14 w-auto object-contain"
+          />
+          <h1 className="mt-4 font-serif text-3xl font-medium text-earth">Welcome Back</h1>
+          <p className="mt-2 text-sm text-muted">{user.email}</p>
+
+          <div className="mt-8 flex flex-col gap-3">
+            {isVerifiedAdmin && (
+              <Link href="/admin/dashboard">
+                <Button variant="primary" size="lg" className="w-full gap-2">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Open Admin Dashboard</span>
+                </Button>
+              </Link>
+            )}
+
+            <Link href="/shop">
+              <Button
+                variant={isVerifiedAdmin ? "outline" : "primary"}
+                size="lg"
+                className="w-full"
+              >
+                Continue Shopping
+              </Button>
+            </Link>
+
+            <Button variant="ghost" size="sm" onClick={handleSignOut} className="w-full gap-2">
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Sign Out</span>
+            </Button>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const configured = isFirebaseWebConfigured();
 
   return (
     <main className="flex min-h-[calc(100svh-4.5rem)] items-center justify-center bg-ivory px-4 py-14">
       <div className="w-full max-w-md rounded-sm border border-sand/70 bg-porcelain p-8 shadow-soft sm:p-10">
         <div className="flex flex-col items-center text-center">
           <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-14 w-auto object-contain" />
-          <h1 className="mt-4 font-serif text-3xl font-medium text-earth">Sign In</h1>
+          <h1 className="mt-4 font-serif text-3xl font-medium text-earth">
+            {mode === "signin" ? "Sign In" : "Create Account"}
+          </h1>
           <p className="mt-2 text-xs leading-relaxed text-muted">
             Sign in to complete your order, track deliveries, and manage your saved pieces.
           </p>
@@ -61,7 +212,8 @@ export default function LoginPage() {
                 id="login-password"
                 type={showPassword ? "text" : "password"}
                 required
-                autoComplete="current-password"
+                minLength={6}
+                autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-sm border border-sand bg-ivory/60 py-2.5 pl-3.5 pr-10 text-sm text-earth focus:border-clay focus:outline-none"
@@ -77,49 +229,88 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() =>
-                setStatusMessage("Password reset emails will be enabled once Firebase is linked.")
-              }
-              className="text-xs text-muted underline-offset-2 hover:text-clay hover:underline"
+          {mode === "signin" && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleForgotPassword}
+                className="text-xs text-muted underline-offset-2 hover:text-clay hover:underline"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
+
+          {!configured && (
+            <div
+              role="status"
+              className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs leading-relaxed text-earth"
             >
-              Forgot password?
-            </button>
-          </div>
+              Add <code>NEXT_PUBLIC_FIREBASE_*</code> variables to activate live sign-in.
+            </div>
+          )}
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-sm border border-error/40 bg-error/5 px-3.5 py-3 text-xs text-error"
+            >
+              {errorMessage}
+            </div>
+          )}
 
           {statusMessage && (
             <div
               role="status"
-              className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs leading-relaxed text-earth"
+              className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs text-earth"
             >
               {statusMessage}
             </div>
           )}
 
-          <Button type="submit" variant="primary" size="lg" className="w-full gap-2">
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            disabled={busy}
+            className="w-full gap-2"
+          >
             <Lock className="h-3.5 w-3.5" />
-            <span>Sign In</span>
+            <span>{mode === "signin" ? "Sign In" : "Create Account"}</span>
           </Button>
 
           <Button
             type="button"
             variant="outline"
             size="md"
-            onClick={() =>
-              setStatusMessage("Google Sign-In will activate once the Firebase web config is added.")
-            }
+            disabled={busy}
+            onClick={handleGoogleSignIn}
             className="w-full"
           >
             Continue with Google
           </Button>
         </form>
 
-        <div className="mt-6 border-t border-sand/60 pt-5 text-center text-xs text-muted">
-          <Link href="/shop" className="font-medium text-clay hover:text-earth">
-            &larr; Continue Shopping as Guest
-          </Link>
+        <div className="mt-6 space-y-2 border-t border-sand/60 pt-5 text-center text-xs text-muted">
+          <button
+            type="button"
+            onClick={() => {
+              setMode((m) => (m === "signin" ? "signup" : "signin"));
+              setErrorMessage(null);
+              setStatusMessage(null);
+            }}
+            className="font-medium text-earth hover:text-clay"
+          >
+            {mode === "signin"
+              ? "New to ZAHRA? Create an account"
+              : "Already have an account? Sign in"}
+          </button>
+          <div>
+            <Link href="/shop" className="text-clay hover:text-earth">
+              &larr; Continue Shopping as Guest
+            </Link>
+          </div>
         </div>
       </div>
     </main>
