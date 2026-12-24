@@ -26,6 +26,7 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isVerifiedAdmin, setIsVerifiedAdmin] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
 
   useEffect(() => {
     const auth = getFirebaseAuth();
@@ -169,7 +170,7 @@ export default function LoginPage() {
 
   return (
     <main className="grid grid-cols-1 bg-ivory lg:h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:overflow-hidden">
-      {/* Cinematic clay logo formation panel — no text overlay, full logo visible */}
+      {/* Cinematic clay logo formation panel — plays once and stays on final full logo */}
       <div className="relative h-56 w-full overflow-hidden bg-[#E5DAC7] sm:h-72 lg:h-full">
         <video
           src="/branding/zahra-logo-intro.mp4"
@@ -177,9 +178,19 @@ export default function LoginPage() {
           muted
           playsInline
           preload="auto"
+          onEnded={() => setVideoEnded(true)}
           aria-label="ZAHRA clay logo formation animation"
-          className="h-full w-full object-contain"
+          className={`h-full w-full object-contain transition-opacity duration-500 ${
+            videoEnded ? "opacity-0" : "opacity-100"
+          }`}
         />
+        {videoEnded && (
+          <img
+            src="/branding/zahra-logo-horizontal.jpg"
+            alt="ZAHRA — Shaped by Earth. Crafted with Soul."
+            className="absolute inset-0 h-full w-full object-contain p-6"
+          />
+        )}
       </div>
 
       {/* Clean porcelain sign-in form panel — fits completely in one viewport */}
