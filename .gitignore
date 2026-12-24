@@ -68,6 +68,7 @@ Desktop.ini
 *.blend1
 *.psd
 *.mp4
+!apps/web/public/branding/zahra-logo-intro.mp4
 *.mov
 
 # Source animation archives (keep original ZIPs & raw PNGs out of Git)

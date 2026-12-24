@@ -168,148 +168,181 @@ export default function LoginPage() {
   const configured = isFirebaseWebConfigured();
 
   return (
-    <main className="flex min-h-[calc(100svh-4.5rem)] items-center justify-center bg-ivory px-4 py-14">
-      <div className="w-full max-w-md rounded-sm border border-sand/70 bg-porcelain p-8 shadow-soft sm:p-10">
-        <div className="flex flex-col items-center text-center">
-          <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-14 w-auto object-contain" />
-          <h1 className="mt-4 font-serif text-3xl font-medium text-earth">
-            {mode === "signin" ? "Sign In" : "Create Account"}
-          </h1>
-          <p className="mt-2 text-xs leading-relaxed text-muted">
-            Sign in to complete your order, track deliveries, and manage your saved pieces.
+    <main className="grid min-h-[calc(100svh-4.5rem)] grid-cols-1 bg-ivory lg:grid-cols-[1.15fr_0.85fr]">
+      {/* Cinematic clay logo formation panel */}
+      <div className="relative h-64 w-full overflow-hidden bg-espresso sm:h-80 lg:h-auto lg:min-h-[calc(100svh-4.5rem)]">
+        <video
+          src="/branding/zahra-logo-intro.mp4"
+          autoPlay
+          muted
+          playsInline
+          loop
+          preload="auto"
+          aria-label="ZAHRA clay logo formation animation"
+          className="h-full w-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-espresso/20"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute bottom-6 left-6 right-6 text-ivory lg:bottom-10 lg:left-10">
+          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-gold">
+            ZAHRA Studio
+          </p>
+          <p className="mt-1.5 font-serif text-2xl font-medium tracking-wide sm:text-3xl">
+            Shaped by Earth. Crafted with Soul.
           </p>
         </div>
+      </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="block text-xs font-medium uppercase tracking-[0.16em] text-earth"
-            >
-              Email Address
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-sm border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm text-earth placeholder:text-muted/70 focus:border-clay focus:outline-none"
+      {/* Clean porcelain sign-in form panel */}
+      <div className="flex items-center justify-center bg-ivory px-4 py-10 sm:px-8 lg:py-14">
+        <div className="w-full max-w-md rounded-sm border border-sand/70 bg-porcelain p-7 shadow-soft sm:p-10">
+          <div className="flex flex-col items-center text-center">
+            <img
+              src="/branding/zahra-logo.png"
+              alt="ZAHRA"
+              className="h-12 w-auto object-contain sm:h-14"
             />
+            <h1 className="mt-4 font-serif text-3xl font-medium text-earth">
+              {mode === "signin" ? "Sign In" : "Create Account"}
+            </h1>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Sign in to complete your order, track deliveries, and manage your saved pieces.
+            </p>
           </div>
 
-          <div>
-            <label
-              htmlFor="login-password"
-              className="block text-xs font-medium uppercase tracking-[0.16em] text-earth"
-            >
-              Password
-            </label>
-            <div className="relative mt-1.5">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label
+                htmlFor="login-email"
+                className="block text-xs font-medium uppercase tracking-[0.16em] text-earth"
+              >
+                Email Address
+              </label>
               <input
-                id="login-password"
-                type={showPassword ? "text" : "password"}
+                id="login-email"
+                type="email"
                 required
-                minLength={6}
-                autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-sm border border-sand bg-ivory/60 py-2.5 pl-3.5 pr-10 text-sm text-earth focus:border-clay focus:outline-none"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="mt-1.5 w-full rounded-sm border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm text-earth placeholder:text-muted/70 focus:border-clay focus:outline-none"
               />
-              <button
-                type="button"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-earth"
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password"
+                className="block text-xs font-medium uppercase tracking-[0.16em] text-earth"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={6}
+                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-sm border border-sand bg-ivory/60 py-2.5 pl-3.5 pr-10 text-sm text-earth focus:border-clay focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-earth"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {mode === "signin" && (
-            <div className="flex justify-end">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleForgotPassword}
-                className="text-xs text-muted underline-offset-2 hover:text-clay hover:underline"
+            {mode === "signin" && (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleForgotPassword}
+                  className="text-xs text-muted underline-offset-2 hover:text-clay hover:underline"
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
+
+            {!configured && (
+              <div
+                role="status"
+                className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs leading-relaxed text-earth"
               >
-                Forgot password?
-              </button>
-            </div>
-          )}
+                Add <code>NEXT_PUBLIC_FIREBASE_*</code> variables to activate live sign-in.
+              </div>
+            )}
 
-          {!configured && (
-            <div
-              role="status"
-              className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs leading-relaxed text-earth"
+            {errorMessage && (
+              <div
+                role="alert"
+                className="rounded-sm border border-error/40 bg-error/5 px-3.5 py-3 text-xs text-error"
+              >
+                {errorMessage}
+              </div>
+            )}
+
+            {statusMessage && (
+              <div
+                role="status"
+                className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs text-earth"
+              >
+                {statusMessage}
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={busy}
+              className="w-full gap-2"
             >
-              Add <code>NEXT_PUBLIC_FIREBASE_*</code> variables to activate live sign-in.
-            </div>
-          )}
+              <Lock className="h-3.5 w-3.5" />
+              <span>{mode === "signin" ? "Sign In" : "Create Account"}</span>
+            </Button>
 
-          {errorMessage && (
-            <div
-              role="alert"
-              className="rounded-sm border border-error/40 bg-error/5 px-3.5 py-3 text-xs text-error"
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              disabled={busy}
+              onClick={handleGoogleSignIn}
+              className="w-full"
             >
-              {errorMessage}
-            </div>
-          )}
+              Continue with Google
+            </Button>
+          </form>
 
-          {statusMessage && (
-            <div
-              role="status"
-              className="rounded-sm border border-gold/50 bg-ivory px-3.5 py-3 text-xs text-earth"
+          <div className="mt-6 space-y-2 border-t border-sand/60 pt-5 text-center text-xs text-muted">
+            <button
+              type="button"
+              onClick={() => {
+                setMode((m) => (m === "signin" ? "signup" : "signin"));
+                setErrorMessage(null);
+                setStatusMessage(null);
+              }}
+              className="font-medium text-earth hover:text-clay"
             >
-              {statusMessage}
+              {mode === "signin"
+                ? "New to ZAHRA? Create an account"
+                : "Already have an account? Sign in"}
+            </button>
+            <div>
+              <Link href="/shop" className="text-clay hover:text-earth">
+                &larr; Continue Shopping as Guest
+              </Link>
             </div>
-          )}
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            disabled={busy}
-            className="w-full gap-2"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            <span>{mode === "signin" ? "Sign In" : "Create Account"}</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            disabled={busy}
-            onClick={handleGoogleSignIn}
-            className="w-full"
-          >
-            Continue with Google
-          </Button>
-        </form>
-
-        <div className="mt-6 space-y-2 border-t border-sand/60 pt-5 text-center text-xs text-muted">
-          <button
-            type="button"
-            onClick={() => {
-              setMode((m) => (m === "signin" ? "signup" : "signin"));
-              setErrorMessage(null);
-              setStatusMessage(null);
-            }}
-            className="font-medium text-earth hover:text-clay"
-          >
-            {mode === "signin"
-              ? "New to ZAHRA? Create an account"
-              : "Already have an account? Sign in"}
-          </button>
-          <div>
-            <Link href="/shop" className="text-clay hover:text-earth">
-              &larr; Continue Shopping as Guest
-            </Link>
           </div>
         </div>
       </div>
