@@ -176,7 +176,6 @@ export default function LoginPage() {
           autoPlay
           muted
           playsInline
-          loop
           preload="auto"
           aria-label="ZAHRA clay logo formation animation"
           className="h-full w-full object-contain"
