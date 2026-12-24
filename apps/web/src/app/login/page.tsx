@@ -168,51 +168,40 @@ export default function LoginPage() {
   const configured = isFirebaseWebConfigured();
 
   return (
-    <main className="grid grid-cols-1 bg-ivory lg:h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:overflow-hidden">
-      {/* Cinematic clay logo formation panel */}
-      <div className="relative h-56 w-full overflow-hidden bg-espresso sm:h-72 lg:h-full">
-        <video
-          src="/branding/zahra-logo-intro.mp4"
-          autoPlay
-          muted
-          playsInline
-          loop
-          preload="auto"
-          aria-label="ZAHRA clay logo formation animation"
-          className="h-full w-full object-cover"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-espresso/15"
-          aria-hidden="true"
-        />
-        <div className="pointer-events-none absolute bottom-5 left-6 right-6 text-ivory lg:bottom-8 lg:left-8">
-          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-gold">
-            ZAHRA Studio
-          </p>
-          <p className="mt-1 font-serif text-xl font-medium tracking-wide sm:text-2xl lg:text-3xl">
-            Shaped by Earth. Crafted with Soul.
+    <main className="relative flex h-[calc(100svh-4.5rem)] w-full items-center justify-center overflow-hidden bg-espresso px-4">
+      {/* Full-screen clay logo formation video background */}
+      <video
+        src="/branding/zahra-logo-intro.mp4"
+        autoPlay
+        muted
+        playsInline
+        loop
+        preload="auto"
+        aria-label="ZAHRA clay logo formation animation"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-espresso/30"
+        aria-hidden="true"
+      />
+
+      {/* Centered frosted porcelain glass card */}
+      <div className="relative z-10 w-full max-w-sm rounded-md border border-ivory/40 bg-porcelain/70 p-6 shadow-soft backdrop-blur-md sm:p-7">
+        <div className="flex flex-col items-center text-center">
+          <img
+            src="/branding/zahra-logo.png"
+            alt="ZAHRA"
+            className="h-10 w-auto object-contain sm:h-11"
+          />
+          <h1 className="mt-2.5 font-serif text-2xl font-medium text-earth sm:text-3xl">
+            {mode === "signin" ? "Sign In" : "Create Account"}
+          </h1>
+          <p className="mt-1 text-xs leading-snug text-earth/80">
+            Sign in to complete your order and manage your saved pieces.
           </p>
         </div>
-      </div>
 
-      {/* Clean porcelain sign-in form panel — fits completely in one viewport */}
-      <div className="flex items-center justify-center bg-ivory px-4 py-6 sm:px-6 lg:h-full lg:overflow-y-auto lg:py-4">
-        <div className="w-full max-w-sm rounded-sm border border-sand/70 bg-porcelain p-6 shadow-soft sm:p-7">
-          <div className="flex flex-col items-center text-center">
-            <img
-              src="/branding/zahra-logo.png"
-              alt="ZAHRA"
-              className="h-10 w-auto object-contain sm:h-11"
-            />
-            <h1 className="mt-2.5 font-serif text-2xl font-medium text-earth sm:text-3xl">
-              {mode === "signin" ? "Sign In" : "Create Account"}
-            </h1>
-            <p className="mt-1 text-xs leading-snug text-muted">
-              Sign in to complete your order and manage your saved pieces.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
             <div>
               <label
                 htmlFor="login-email"
