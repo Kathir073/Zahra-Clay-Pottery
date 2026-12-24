@@ -169,8 +169,8 @@ export default function LoginPage() {
 
   return (
     <main className="grid grid-cols-1 bg-ivory lg:h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:overflow-hidden">
-      {/* Cinematic clay logo formation panel */}
-      <div className="relative h-56 w-full overflow-hidden bg-espresso sm:h-72 lg:h-full">
+      {/* Cinematic clay logo formation panel — no text overlay, full logo visible */}
+      <div className="relative h-56 w-full overflow-hidden bg-[#E5DAC7] sm:h-72 lg:h-full">
         <video
           src="/branding/zahra-logo-intro.mp4"
           autoPlay
@@ -179,20 +179,8 @@ export default function LoginPage() {
           loop
           preload="auto"
           aria-label="ZAHRA clay logo formation animation"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-espresso/15"
-          aria-hidden="true"
-        />
-        <div className="pointer-events-none absolute bottom-5 left-6 right-6 text-ivory lg:bottom-8 lg:left-8">
-          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-gold">
-            ZAHRA Studio
-          </p>
-          <p className="mt-1 font-serif text-xl font-medium tracking-wide sm:text-2xl lg:text-3xl">
-            Shaped by Earth. Crafted with Soul.
-          </p>
-        </div>
       </div>
 
       {/* Clean porcelain sign-in form panel — fits completely in one viewport */}
