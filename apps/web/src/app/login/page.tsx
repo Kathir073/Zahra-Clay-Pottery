@@ -186,23 +186,23 @@ export default function LoginPage() {
         />
         {videoEnded && (
           <img
-            src="/branding/zahra-logo-horizontal.jpg"
+            src="/branding/zahra-logo.png"
             alt="ZAHRA — Shaped by Earth. Crafted with Soul."
-            className="absolute inset-0 h-full w-full object-contain p-6"
+            className="absolute inset-0 h-full w-full object-contain p-6 sm:p-10"
           />
         )}
       </div>
 
       {/* Clean porcelain sign-in form panel — fits completely in one viewport */}
-      <div className="flex items-center justify-center bg-ivory px-4 py-6 sm:px-6 lg:h-full lg:overflow-y-auto lg:py-4">
+      <div className="flex items-center justify-center bg-ivory px-4 py-6 pb-24 sm:px-6 lg:h-full lg:overflow-y-auto lg:py-4 lg:pb-4">
         <div className="w-full max-w-sm rounded-sm border border-sand/70 bg-porcelain p-6 shadow-soft sm:p-7">
           <div className="flex flex-col items-center text-center">
             <img
               src="/branding/zahra-logo.png"
               alt="ZAHRA"
-              className="h-10 w-auto object-contain sm:h-11"
+              className="hidden h-10 w-auto object-contain sm:h-11 lg:block"
             />
-            <h1 className="mt-2.5 font-serif text-2xl font-medium text-earth sm:text-3xl">
+            <h1 className="font-serif text-2xl font-medium text-earth sm:text-3xl lg:mt-2.5">
               {mode === "signin" ? "Sign In" : "Create Account"}
             </h1>
             <p className="mt-1 text-xs leading-snug text-muted">
