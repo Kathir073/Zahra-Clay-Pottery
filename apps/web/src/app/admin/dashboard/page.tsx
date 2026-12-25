@@ -512,7 +512,9 @@ export default function AdminDashboardPage() {
         <div className="flex items-center gap-2">
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as "all" | AdminProduct["stock_status"])}
+            onChange={(e) =>
+              setStatusFilter(e.target.value as "all" | AdminProduct["stock_status"])
+            }
             className="rounded-sm border border-sand bg-porcelain px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] text-earth focus:border-clay focus:outline-none"
           >
             <option value="all">All Stock</option>
@@ -868,14 +870,20 @@ export default function AdminDashboardPage() {
           )}
 
           {activeTab === "categories" && (
-            <CategoriesModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
+            <CategoriesModule
+              getAuthHeaders={getAuthHeaders}
+              onDataChange={() => void loadAllData()}
+            />
           )}
 
           {activeTab === "orders" && (
             <OrdersModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
           )}
           {activeTab === "customers" && (
-            <CustomersModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
+            <CustomersModule
+              getAuthHeaders={getAuthHeaders}
+              onDataChange={() => void loadAllData()}
+            />
           )}
           {activeTab === "coupons" && <CouponsModule getAuthHeaders={getAuthHeaders} />}
           {activeTab === "banners" && <BannersModule getAuthHeaders={getAuthHeaders} />}

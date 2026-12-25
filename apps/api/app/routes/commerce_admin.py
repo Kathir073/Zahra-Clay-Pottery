@@ -103,9 +103,9 @@ def dashboard_summary() -> tuple[Response, int]:
             product_stats[key]["revenue"] = round(
                 float(product_stats[key]["revenue"]) + float(item.line_total_inr), 2
             )
-    best_sellers = sorted(
-        product_stats.values(), key=lambda x: float(x["revenue"]), reverse=True
-    )[:6]
+    best_sellers = sorted(product_stats.values(), key=lambda x: float(x["revenue"]), reverse=True)[
+        :6
+    ]
 
     return (
         jsonify(

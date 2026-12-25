@@ -53,11 +53,9 @@ function normalizePhone(raw: string): string {
 function validate(d: DeliveryDetails): Partial<Record<keyof DeliveryDetails, string>> {
   const errs: Partial<Record<keyof DeliveryDetails, string>> = {};
   if (d.name.trim().length < 2) errs.name = "Enter your full name.";
-  if (!PHONE_RE.test(normalizePhone(d.phone)))
-    errs.phone = "Enter a valid 10-digit mobile number.";
+  if (!PHONE_RE.test(normalizePhone(d.phone))) errs.phone = "Enter a valid 10-digit mobile number.";
   if (!EMAIL_RE.test(d.email.trim())) errs.email = "Enter a valid email address.";
-  if (d.address.trim().length < 10)
-    errs.address = "Enter your complete street address.";
+  if (d.address.trim().length < 10) errs.address = "Enter your complete street address.";
   if (d.city.trim().length < 2) errs.city = "Enter your city or district.";
   if (!PINCODE_RE.test(d.pincode.replace(/\D+/g, "")))
     errs.pincode = "Enter a valid 6-digit PIN code.";
@@ -193,7 +191,10 @@ export function DeliveryDetailsForm({
     }`;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 border border-border bg-porcelain p-5 sm:p-6">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 border border-border bg-porcelain p-5 sm:p-6"
+    >
       <div className="flex items-center gap-2 border-b border-border/70 pb-3">
         <MapPin className="h-4 w-4 text-clay" />
         <h2 className="font-serif text-xl text-earth">Delivery Details</h2>

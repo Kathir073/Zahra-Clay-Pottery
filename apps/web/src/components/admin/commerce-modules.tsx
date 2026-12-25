@@ -1070,7 +1070,10 @@ export function SettingsModule({ getAuthHeaders }: ModuleProps) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map((f) => (
-            <label key={f.key} className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
+            <label
+              key={f.key}
+              className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted"
+            >
               {f.label}
               <input
                 value={settings[f.key] || ""}
