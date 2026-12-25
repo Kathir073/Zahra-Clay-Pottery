@@ -16,6 +16,40 @@ import { getApiBaseUrl } from "@/lib/api";
 import { getFirebaseAuth, googleProvider, isFirebaseWebConfigured } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 
+function getFriendlyAuthError(err: unknown, mode: "signin" | "signup"): string {
+  const code =
+    typeof err === "object" && err !== null && "code" in err
+      ? String((err as { code?: unknown }).code)
+      : "";
+
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+      return mode === "signin"
+        ? "We couldn't sign you in with those details. If you're new to ZAHRA, please click 'Create an account' below to register first — or try 'Continue with Google' or 'Forgot password?'."
+        : "Please check your email and password and try again.";
+    case "auth/email-already-in-use":
+      return "An account with this email already exists. Please switch to 'Sign In' instead (or click 'Forgot password?' if needed).";
+    case "auth/weak-password":
+      return "Please choose a stronger password with at least 6 characters.";
+    case "auth/invalid-email":
+      return "Please enter a valid email address (for example, name@example.com).";
+    case "auth/too-many-requests":
+      return "Too many attempts right now. Please wait a few minutes and try again, or reset your password.";
+    case "auth/network-request-failed":
+      return "Unable to connect right now. Please check your internet connection and try again.";
+    case "auth/popup-closed-by-user":
+      return "Google sign-in was cancelled. Click 'Continue with Google' whenever you're ready.";
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in window. Please allow pop-ups for this site and try again.";
+    case "auth/operation-not-allowed":
+      return "This sign-in method is currently unavailable. Please try another option.";
+    default:
+      return "Something went wrong while signing in. Please try again in a moment.";
+  }
+}
+
 export default function LoginPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -70,7 +104,7 @@ export default function LoginPage() {
         await createUserWithEmailAndPassword(auth, email.trim(), password);
       }
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Authentication failed.");
+      setErrorMessage(getFriendlyAuthError(err, mode));
     } finally {
       setBusy(false);
     }
@@ -90,7 +124,7 @@ export default function LoginPage() {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Google Sign-In failed.");
+      setErrorMessage(getFriendlyAuthError(err, "signin"));
     } finally {
       setBusy(false);
     }
@@ -101,19 +135,19 @@ export default function LoginPage() {
     setStatusMessage(null);
     const auth = getFirebaseAuth();
     if (!auth) {
-      setErrorMessage("Firebase web configuration is missing.");
+      setErrorMessage("Sign-in is temporarily unavailable. Please try again later.");
       return;
     }
     if (!email.trim()) {
-      setErrorMessage("Please enter your email address first.");
+      setErrorMessage("Please enter your email address first, then click 'Forgot password?'.");
       return;
     }
     setBusy(true);
     try {
       await sendPasswordResetEmail(auth, email.trim());
-      setStatusMessage("Password reset email sent. Check your inbox.");
+      setStatusMessage("Password reset link sent! Please check your inbox (and spam folder).");
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Could not send reset email.");
+      setErrorMessage(getFriendlyAuthError(err, "signin"));
     } finally {
       setBusy(false);
     }
