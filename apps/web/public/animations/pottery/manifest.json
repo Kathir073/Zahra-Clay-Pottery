@@ -1,11 +1,11 @@
 {
   "id": "zahra-pottery-formation",
-  "frameCount": 192,
+  "frameCount": 187,
   "framePattern": "frame_{index}.webp",
   "padLength": 4,
-  "startIndex": 1,
+  "startIndex": 6,
   "fpsEstimate": 24,
-  "durationSeconds": 8.0,
+  "durationSeconds": 7.79,
   "backgroundColor": "#DECDBC",
   "assetBaseUrl": "/animations/pottery",
   "variants": {
