@@ -4,26 +4,35 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import Link from "next/link";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import {
-  AlertTriangle,
   ArrowUpDown,
   BarChart3,
   Box,
-  History,
+  CreditCard,
+  FolderTree,
+  Home,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Menu,
   Package,
   Pencil,
   Plus,
+  Receipt,
+  RotateCcw,
   Search,
+  Settings,
   ShieldCheck,
+  ShoppingBag,
+  Tag,
   Trash2,
+  Users,
   X,
 } from "lucide-react";
 import { getApiBaseUrl } from "@/lib/api";
 import { CATEGORIES, formatInr } from "@/lib/catalogue";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
+import { RevenueChart } from "@/components/admin/revenue-chart";
 
 interface AdminProduct {
   id: number;
@@ -32,7 +41,6 @@ interface AdminProduct {
   name_en: string;
   name_ta: string;
   description_en: string;
-  description_ta: string;
   category: string;
   material: string;
   dimensions: string;
@@ -68,7 +76,36 @@ interface OverviewMetrics {
   total_inventory_value_inr: number;
 }
 
-type TabId = "overview" | "products" | "movements";
+type TabId =
+  | "dashboard"
+  | "pos"
+  | "products"
+  | "categories"
+  | "inventory"
+  | "orders"
+  | "customers"
+  | "coupons"
+  | "banners"
+  | "payments"
+  | "returns"
+  | "analytics"
+  | "settings";
+
+const SIDEBAR_ITEMS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "pos", label: "Counter Billing (POS)", icon: Receipt },
+  { id: "products", label: "Products", icon: Package },
+  { id: "categories", label: "Categories", icon: FolderTree },
+  { id: "inventory", label: "Inventory", icon: Box },
+  { id: "orders", label: "Orders", icon: ShoppingBag },
+  { id: "customers", label: "Customers", icon: Users },
+  { id: "coupons", label: "Coupons", icon: Tag },
+  { id: "banners", label: "Banners & Popups", icon: ImageIcon },
+  { id: "payments", label: "Payments", icon: CreditCard },
+  { id: "returns", label: "Returns", icon: RotateCcw },
+  { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "settings", label: "Settings", icon: Settings },
+];
 
 const EMPTY_FORM = {
   sku: "",
@@ -114,7 +151,7 @@ export default function AdminDashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [activeTab, setActiveTab] = useState<TabId>("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const [metrics, setMetrics] = useState<OverviewMetrics | null>(null);
@@ -127,19 +164,18 @@ export default function AdminDashboardPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | AdminProduct["stock_status"]>("all");
 
-  // Product modal state
+  // POS cart state
+  const [posItems, setPosItems] = useState<{ product: AdminProduct; qty: number }[]>([]);
+
+  // Modals
   const [productModalOpen, setProductModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<AdminProduct | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
-
-  // Stock adjust modal state
   const [stockTarget, setStockTarget] = useState<AdminProduct | null>(null);
   const [stockMode, setStockMode] = useState<"add" | "remove" | "set">("add");
   const [stockQty, setStockQty] = useState("1");
   const [stockReason, setStockReason] = useState("Restock");
-
-  // Delete confirm
   const [deleteTarget, setDeleteTarget] = useState<AdminProduct | null>(null);
 
   const showToast = (msg: string) => {
@@ -160,9 +196,7 @@ export default function AdminDashboardPage() {
         },
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(json?.error?.message || `Request failed (${res.status})`);
-      }
+      if (!res.ok) throw new Error(json?.error?.message || `Request failed (${res.status})`);
       return json;
     },
     [user]
@@ -182,7 +216,7 @@ export default function AdminDashboardPage() {
       setProducts(pr.products ?? []);
       setMovements(mv.movements ?? []);
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to load inventory data.");
+      setErrorMsg(err instanceof Error ? err.message : "Failed to load admin data.");
     } finally {
       setLoadingData(false);
     }
@@ -194,7 +228,6 @@ export default function AdminDashboardPage() {
       setAuthChecked(true);
       return;
     }
-
     const unsub = onAuthStateChanged(auth, async (current) => {
       setUser(current);
       if (!current) {
@@ -214,7 +247,6 @@ export default function AdminDashboardPage() {
         setAuthChecked(true);
       }
     });
-
     return () => unsub();
   }, []);
 
@@ -235,6 +267,17 @@ export default function AdminDashboardPage() {
       );
     });
   }, [products, search, statusFilter]);
+
+  const categoryCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const p of products) map.set(p.category, (map.get(p.category) ?? 0) + 1);
+    return map;
+  }, [products]);
+
+  const posTotal = useMemo(
+    () => posItems.reduce((sum, i) => sum + i.product.price_inr * i.qty, 0),
+    [posItems]
+  );
 
   const openCreateModal = () => {
     setEditingProduct(null);
@@ -277,7 +320,6 @@ export default function AdminDashboardPage() {
         stock_qty: Number(form.stock_qty || 0),
         low_stock_threshold: Number(form.low_stock_threshold || 5),
       };
-
       if (editingProduct) {
         await apiFetch(`/api/v1/admin/products/${editingProduct.id}`, {
           method: "PUT",
@@ -289,7 +331,7 @@ export default function AdminDashboardPage() {
           method: "POST",
           body: JSON.stringify(payload),
         });
-        showToast("Product added to inventory.");
+        showToast("Product added.");
       }
       setProductModalOpen(false);
       await loadAllData();
@@ -360,7 +402,7 @@ export default function AdminDashboardPage() {
           <ShieldCheck className="mx-auto h-10 w-10 text-clay" strokeWidth={1.5} />
           <h1 className="mt-4 font-serif text-3xl font-medium text-earth">Owner Access Required</h1>
           <p className="mt-2 text-sm text-muted">
-            Sign in with the authorized ZAHRA owner account to manage products and inventory.
+            Sign in with the authorized ZAHRA owner account to open the Admin Console.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Link href="/login">
@@ -379,16 +421,13 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const navItems: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
-    { id: "overview", label: "Overview", icon: LayoutDashboard },
-    { id: "products", label: "Products & Inventory", icon: Package },
-    { id: "movements", label: "Stock Movements", icon: History },
-  ];
-
   const sidebar = (
     <div className="flex h-full flex-col bg-espresso text-ivory">
       <div className="flex h-16 items-center justify-between border-b border-ivory/10 px-5">
-        <span className="font-serif text-xl tracking-[0.2em]">ZAHRA</span>
+        <div>
+          <p className="font-serif text-xl tracking-[0.2em]">ZAHRA</p>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/55">Admin Console</p>
+        </div>
         <button
           type="button"
           aria-label="Close menu"
@@ -398,8 +437,8 @@ export default function AdminDashboardPage() {
           <X className="h-5 w-5" />
         </button>
       </div>
-      <nav className="flex-1 space-y-1 px-3 py-4">
-        {navItems.map(({ id, label, icon: Icon }) => (
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
+        {SIDEBAR_ITEMS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -407,28 +446,159 @@ export default function AdminDashboardPage() {
               setActiveTab(id);
               setMobileOpen(false);
             }}
-            className={`flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-left text-xs uppercase tracking-[0.14em] transition-colors ${
+            className={`flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-xs font-medium tracking-wide transition-colors ${
               activeTab === id
                 ? "bg-clay text-porcelain"
                 : "text-ivory/75 hover:bg-ivory/10 hover:text-ivory"
             }`}
           >
-            <Icon className="h-4 w-4" strokeWidth={1.6} />
+            <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
             <span>{label}</span>
           </button>
         ))}
       </nav>
-      <div className="border-t border-ivory/10 p-3">
-        <p className="truncate px-3 pb-2 text-[11px] text-ivory/60">{user.email}</p>
+      <div className="space-y-1 border-t border-ivory/10 p-3">
+        <Link
+          href="/"
+          className="flex items-center gap-3 rounded-sm px-3 py-2 text-xs text-gold hover:bg-ivory/10"
+        >
+          <Home className="h-4 w-4" />
+          <span>Store Home</span>
+        </Link>
         <button
           type="button"
           onClick={handleSignOut}
-          className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-xs text-ivory/80 hover:bg-ivory/10"
+          className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-xs text-ivory/75 hover:bg-ivory/10"
         >
           <LogOut className="h-4 w-4" />
           <span>Sign Out</span>
         </button>
       </div>
+    </div>
+  );
+
+  const renderProductTable = (showStockFocus = false) => (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search SKU, name, category…"
+            className="w-full rounded-sm border border-sand bg-porcelain py-2 pl-9 pr-3 text-sm text-earth focus:border-clay focus:outline-none"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as "all" | AdminProduct["stock_status"])}
+            className="rounded-sm border border-sand bg-porcelain px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] text-earth focus:border-clay focus:outline-none"
+          >
+            <option value="all">All Stock</option>
+            <option value="in_stock">In Stock</option>
+            <option value="low_stock">Low Stock</option>
+            <option value="out_of_stock">Out of Stock</option>
+          </select>
+          <Button variant="primary" size="sm" onClick={openCreateModal} className="gap-1.5">
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add Product</span>
+          </Button>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto rounded-sm border border-sand/70 bg-porcelain">
+        <table className="w-full min-w-[700px] text-left text-sm">
+          <thead className="border-b border-sand/70 bg-limestone/50 text-[10px] font-semibold uppercase tracking-[0.2em] text-earth">
+            <tr>
+              <th className="px-4 py-3">Product</th>
+              <th className="px-4 py-3">SKU</th>
+              <th className="px-4 py-3">Price</th>
+              <th className="px-4 py-3">{showStockFocus ? "Current Stock" : "Stock"}</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-sand/50">
+            {loadingData ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center text-muted">
+                  Loading products…
+                </td>
+              </tr>
+            ) : filteredProducts.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center text-muted">
+                  No products yet. Click <strong>Add Product</strong> to create your first SKU.
+                </td>
+              </tr>
+            ) : (
+              filteredProducts.map((p) => (
+                <tr key={p.id} className="hover:bg-ivory/60">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={p.image_url}
+                        alt={p.name_en}
+                        className="h-10 w-10 rounded-sm bg-limestone object-cover"
+                      />
+                      <div>
+                        <p className="font-medium text-earth">{p.name_en}</p>
+                        <p className="text-xs text-muted">{p.category}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-earth">{p.sku}</td>
+                  <td className="px-4 py-3 font-medium text-earth">{formatInr(p.price_inr)}</td>
+                  <td className="px-4 py-3 font-semibold text-earth">{p.stock_qty}</td>
+                  <td className="px-4 py-3">{stockBadge(p.stock_status)}</td>
+                  <td className="px-4 py-3 text-right">
+                    <div className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        title="Adjust stock"
+                        onClick={() => {
+                          setStockTarget(p);
+                          setStockMode("add");
+                          setStockQty("1");
+                          setStockReason("Restock");
+                        }}
+                        className="rounded-sm border border-sand px-2 py-1 text-earth hover:border-clay hover:text-clay"
+                      >
+                        <ArrowUpDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        title="Edit product"
+                        onClick={() => openEditModal(p)}
+                        className="rounded-sm border border-sand px-2 py-1 text-earth hover:border-clay hover:text-clay"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        title="Delete product"
+                        onClick={() => setDeleteTarget(p)}
+                        className="rounded-sm border border-sand px-2 py-1 text-error hover:border-error"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+
+  const renderPlaceholderModule = (title: string, description: string) => (
+    <div className="rounded-sm border border-sand/70 bg-porcelain p-10 text-center">
+      <h2 className="font-serif text-2xl font-medium text-earth">{title}</h2>
+      <p className="mx-auto mt-2 max-w-md text-sm text-muted">{description}</p>
     </div>
   );
 
@@ -447,8 +617,9 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      <main className="min-w-0 flex-1 p-5 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sand/70 pb-5">
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar */}
+        <header className="flex h-16 items-center justify-between border-b border-sand/70 bg-porcelain px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -458,309 +629,287 @@ export default function AdminDashboardPage() {
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-clay">
-                Single-Owner Admin Console
-              </p>
-              <h1 className="font-serif text-3xl font-medium text-earth">
-                {navItems.find((n) => n.id === activeTab)?.label}
-              </h1>
-            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-earth">
+              <span className="h-2 w-2 rounded-full bg-success" />
+              Live
+            </span>
           </div>
-
-          <div className="flex items-center gap-3">
-            <Button variant="primary" size="sm" onClick={openCreateModal} className="gap-1.5">
-              <Plus className="h-3.5 w-3.5" />
-              <span>Add Product</span>
-            </Button>
-            <Link
-              href="/shop"
-              className="hidden text-xs font-medium uppercase tracking-[0.14em] text-clay sm:inline"
-            >
-              Storefront &rarr;
+          <div className="flex items-center gap-4 text-xs">
+            <Link href="/" className="font-medium text-clay hover:text-earth">
+              View store &rarr;
             </Link>
+            <span className="hidden text-muted sm:inline">{user.email}</span>
           </div>
-        </div>
+        </header>
 
-        {toast && (
-          <div className="mt-4 rounded-sm border border-success/40 bg-success/10 px-4 py-2.5 text-xs font-medium text-success">
-            {toast}
+        <main className="flex-1 p-5 sm:p-8">
+          <div className="mb-6">
+            <h1 className="font-serif text-3xl font-medium text-earth">
+              {SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label}
+            </h1>
+            <p className="mt-1 text-xs text-muted">Store performance and operations at a glance</p>
           </div>
-        )}
-        {errorMsg && (
-          <div className="mt-4 rounded-sm border border-error/40 bg-error/5 px-4 py-2.5 text-xs text-error">
-            {errorMsg}
-          </div>
-        )}
 
-        {/* OVERVIEW TAB */}
-        {activeTab === "overview" && (
-          <div className="mt-6 space-y-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em]">
-                    Active Products
-                  </span>
-                  <Package className="h-4 w-4 text-clay" />
-                </div>
-                <p className="mt-2 font-serif text-3xl font-medium text-earth">
-                  {metrics?.active_products ?? 0}
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  {metrics?.total_products ?? 0} total SKUs
-                </p>
-              </div>
-
-              <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em]">
-                    Total Stock Units
-                  </span>
-                  <Box className="h-4 w-4 text-clay" />
-                </div>
-                <p className="mt-2 font-serif text-3xl font-medium text-earth">
-                  {metrics?.total_stock_units ?? 0}
-                </p>
-                <p className="mt-1 text-xs text-muted">Across all products</p>
-              </div>
-
-              <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em]">
-                    Low / Out of Stock
-                  </span>
-                  <AlertTriangle className="h-4 w-4 text-warning" />
-                </div>
-                <p className="mt-2 font-serif text-3xl font-medium text-earth">
-                  {(metrics?.low_stock_count ?? 0) + (metrics?.out_of_stock_count ?? 0)}
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  {metrics?.low_stock_count ?? 0} low &middot; {metrics?.out_of_stock_count ?? 0}{" "}
-                  out
-                </p>
-              </div>
-
-              <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em]">
-                    Inventory Value
-                  </span>
-                  <BarChart3 className="h-4 w-4 text-clay" />
-                </div>
-                <p className="mt-2 font-serif text-3xl font-medium text-earth">
-                  {formatInr(metrics?.total_inventory_value_inr ?? 0)}
-                </p>
-                <p className="mt-1 text-xs text-muted">Live retail valuation</p>
-              </div>
+          {toast && (
+            <div className="mb-4 rounded-sm border border-success/40 bg-success/10 px-4 py-2.5 text-xs font-medium text-success">
+              {toast}
             </div>
+          )}
+          {errorMsg && (
+            <div className="mb-4 rounded-sm border border-error/40 bg-error/5 px-4 py-2.5 text-xs text-error">
+              {errorMsg}
+            </div>
+          )}
 
-            <div className="rounded-sm border border-sand/70 bg-porcelain p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="font-serif text-xl font-medium text-earth">
-                  Recent Stock Movements
+          {/* DASHBOARD OVERVIEW */}
+          {activeTab === "dashboard" && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+                {[
+                  { label: "Total sales", value: "₹0", accent: "text-earth" },
+                  { label: "Orders", value: "0", accent: "text-earth" },
+                  {
+                    label: "Products",
+                    value: String(metrics?.total_products ?? 0),
+                    accent: "text-earth",
+                  },
+                  { label: "Customers", value: "0", accent: "text-earth" },
+                  { label: "Pending orders", value: "0", accent: "text-success" },
+                  {
+                    label: "Low stock",
+                    value: String(
+                      (metrics?.low_stock_count ?? 0) + (metrics?.out_of_stock_count ?? 0)
+                    ),
+                    accent: "text-error",
+                  },
+                ].map((kpi) => (
+                  <div
+                    key={kpi.label}
+                    className="rounded-sm border border-sand/70 bg-porcelain p-4 shadow-subtle"
+                  >
+                    <p className="text-[11px] font-medium text-muted">{kpi.label}</p>
+                    <p className={`mt-1.5 font-serif text-2xl font-semibold ${kpi.accent}`}>
+                      {kpi.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
+                <h2 className="mb-4 font-serif text-lg font-medium text-earth">
+                  Revenue (last 30 days)
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("movements")}
-                  className="text-xs font-medium uppercase tracking-[0.14em] text-clay"
-                >
-                  View All
-                </button>
-              </div>
-              {movements.length === 0 ? (
-                <p className="mt-4 text-sm text-muted">
-                  No stock movements yet. Add your first product to begin tracking inventory.
-                </p>
-              ) : (
-                <ul className="mt-4 divide-y divide-sand/50 text-sm">
-                  {movements.slice(0, 5).map((m) => (
-                    <li key={m.id} className="flex items-center justify-between py-2.5">
-                      <div>
-                        <p className="font-medium text-earth">
-                          {m.product_name} ({m.product_sku})
-                        </p>
-                        <p className="text-xs text-muted">{m.reason}</p>
-                      </div>
-                      <span
-                        className={`font-semibold ${m.delta >= 0 ? "text-success" : "text-error"}`}
-                      >
-                        {m.delta >= 0 ? `+${m.delta}` : m.delta} &rarr; {m.stock_after}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* PRODUCTS & INVENTORY TAB */}
-        {activeTab === "products" && (
-          <div className="mt-6 space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative w-full sm:max-w-sm">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search SKU, name, category…"
-                  className="w-full rounded-sm border border-sand bg-porcelain py-2 pl-9 pr-3 text-sm text-earth focus:border-clay focus:outline-none"
-                />
+                <RevenueChart />
               </div>
 
-              <select
-                value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(e.target.value as "all" | AdminProduct["stock_status"])
-                }
-                className="rounded-sm border border-sand bg-porcelain px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] text-earth focus:border-clay focus:outline-none"
-              >
-                <option value="all">All Stock</option>
-                <option value="in_stock">In Stock</option>
-                <option value="low_stock">Low Stock</option>
-                <option value="out_of_stock">Out of Stock</option>
-              </select>
-            </div>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
+                  <h2 className="font-serif text-lg font-medium text-earth">Recent orders</h2>
+                  <p className="mt-4 text-sm text-muted">
+                    No live orders yet. Orders will appear here once Cashfree checkout is connected.
+                  </p>
+                </div>
 
-            <div className="overflow-x-auto rounded-sm border border-sand/70 bg-porcelain">
-              <table className="w-full min-w-[700px] text-left text-sm">
-                <thead className="border-b border-sand/70 bg-limestone/50 text-[10px] font-semibold uppercase tracking-[0.2em] text-earth">
-                  <tr>
-                    <th className="px-4 py-3">Product</th>
-                    <th className="px-4 py-3">SKU</th>
-                    <th className="px-4 py-3">Price</th>
-                    <th className="px-4 py-3">Stock</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-sand/50">
-                  {loadingData ? (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-muted">
-                        Loading inventory…
-                      </td>
-                    </tr>
-                  ) : filteredProducts.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-muted">
-                        No products yet. Click <strong>Add Product</strong> to create your first
-                        SKU.
-                      </td>
-                    </tr>
+                <div className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle">
+                  <h2 className="font-serif text-lg font-medium text-earth">Best sellers</h2>
+                  {products.length === 0 ? (
+                    <p className="mt-4 text-sm text-muted">Add products to track top performers.</p>
                   ) : (
-                    filteredProducts.map((p) => (
-                      <tr key={p.id} className="hover:bg-ivory/60">
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={p.image_url}
-                              alt={p.name_en}
-                              className="h-10 w-10 rounded-sm bg-limestone object-cover"
-                            />
-                            <div>
-                              <p className="font-medium text-earth">{p.name_en}</p>
-                              <p className="text-xs text-muted">{p.category}</p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-earth">{p.sku}</td>
-                        <td className="px-4 py-3 font-medium text-earth">
-                          {formatInr(p.price_inr)}
-                        </td>
-                        <td className="px-4 py-3 font-semibold text-earth">{p.stock_qty}</td>
-                        <td className="px-4 py-3">{stockBadge(p.stock_status)}</td>
-                        <td className="px-4 py-3 text-right">
-                          <div className="inline-flex items-center gap-1">
-                            <button
-                              type="button"
-                              title="Adjust stock"
-                              onClick={() => {
-                                setStockTarget(p);
-                                setStockMode("add");
-                                setStockQty("1");
-                                setStockReason("Restock");
-                              }}
-                              className="rounded-sm border border-sand px-2 py-1 text-[11px] font-medium text-earth hover:border-clay hover:text-clay"
-                            >
-                              <ArrowUpDown className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              title="Edit product"
-                              onClick={() => openEditModal(p)}
-                              className="rounded-sm border border-sand px-2 py-1 text-earth hover:border-clay hover:text-clay"
-                            >
-                              <Pencil className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              title="Delete product"
-                              onClick={() => setDeleteTarget(p)}
-                              className="rounded-sm border border-sand px-2 py-1 text-error hover:border-error"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
+                    <ul className="mt-3 divide-y divide-sand/50 text-sm">
+                      {products.slice(0, 5).map((p) => (
+                        <li key={p.id} className="flex items-center justify-between py-2.5">
+                          <span className="truncate font-medium text-earth">{p.name_en}</span>
+                          <span className="text-muted">{p.stock_qty} in stock</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </tbody>
-              </table>
+                </div>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* STOCK MOVEMENTS TAB */}
-        {activeTab === "movements" && (
-          <div className="mt-6 overflow-x-auto rounded-sm border border-sand/70 bg-porcelain">
-            <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="border-b border-sand/70 bg-limestone/50 text-[10px] font-semibold uppercase tracking-[0.2em] text-earth">
-                <tr>
-                  <th className="px-4 py-3">Product</th>
-                  <th className="px-4 py-3">Change</th>
-                  <th className="px-4 py-3">Before &rarr; After</th>
-                  <th className="px-4 py-3">Reason</th>
-                  <th className="px-4 py-3">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sand/50">
-                {movements.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-muted">
-                      No stock movement history yet.
-                    </td>
-                  </tr>
+          {/* COUNTER BILLING (POS) */}
+          {activeTab === "pos" && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
+              <div className="rounded-sm border border-sand/70 bg-porcelain p-5">
+                <h2 className="font-serif text-xl font-medium text-earth">Select Products</h2>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {products.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() =>
+                        setPosItems((prev) => {
+                          const found = prev.find((x) => x.product.id === p.id);
+                          if (found) {
+                            return prev.map((x) =>
+                              x.product.id === p.id ? { ...x, qty: x.qty + 1 } : x
+                            );
+                          }
+                          return [...prev, { product: p, qty: 1 }];
+                        })
+                      }
+                      className="flex items-center justify-between rounded-sm border border-sand p-3 text-left hover:border-clay"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-earth">{p.name_en}</p>
+                        <p className="text-xs text-muted">{p.sku}</p>
+                      </div>
+                      <span className="text-sm font-semibold text-clay">
+                        {formatInr(p.price_inr)}
+                      </span>
+                    </button>
+                  ))}
+                  {products.length === 0 && (
+                    <p className="text-sm text-muted">Add products first to use Counter Billing.</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded-sm border border-sand/70 bg-porcelain p-5">
+                <h2 className="font-serif text-xl font-medium text-earth">Current Bill</h2>
+                {posItems.length === 0 ? (
+                  <p className="mt-4 text-sm text-muted">Tap products to add to the bill.</p>
                 ) : (
-                  movements.map((m) => (
-                    <tr key={m.id}>
-                      <td className="px-4 py-3 font-medium text-earth">
-                        {m.product_name}{" "}
-                        <span className="font-mono text-xs text-muted">({m.product_sku})</span>
-                      </td>
-                      <td
-                        className={`px-4 py-3 font-semibold ${m.delta >= 0 ? "text-success" : "text-error"}`}
-                      >
-                        {m.delta >= 0 ? `+${m.delta}` : m.delta}
-                      </td>
-                      <td className="px-4 py-3 text-muted">
-                        {m.stock_before} &rarr; {m.stock_after}
-                      </td>
-                      <td className="px-4 py-3 text-earth">{m.reason}</td>
-                      <td className="px-4 py-3 text-xs text-muted">
-                        {m.created_at ? new Date(m.created_at).toLocaleString() : "—"}
-                      </td>
-                    </tr>
-                  ))
+                  <ul className="mt-4 divide-y divide-sand/50 text-sm">
+                    {posItems.map((i) => (
+                      <li key={i.product.id} className="flex justify-between py-2">
+                        <span>
+                          {i.product.name_en} &times; {i.qty}
+                        </span>
+                        <span className="font-semibold">
+                          {formatInr(i.product.price_inr * i.qty)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </main>
+                <div className="mt-6 flex items-center justify-between border-t border-sand/60 pt-4">
+                  <span className="text-sm text-muted">Total</span>
+                  <span className="font-serif text-2xl font-semibold text-earth">
+                    {formatInr(posTotal)}
+                  </span>
+                </div>
+                <div className="mt-4 flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPosItems([])}
+                    className="flex-1"
+                  >
+                    Clear
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => window.print()}
+                    className="flex-1"
+                  >
+                    Print Bill
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "products" && renderProductTable(false)}
+
+          {activeTab === "inventory" && (
+            <div className="space-y-6">
+              {renderProductTable(true)}
+              <div className="rounded-sm border border-sand/70 bg-porcelain p-5">
+                <h2 className="font-serif text-xl font-medium text-earth">
+                  Stock Movement Audit Log
+                </h2>
+                {movements.length === 0 ? (
+                  <p className="mt-3 text-sm text-muted">No stock movements recorded yet.</p>
+                ) : (
+                  <ul className="mt-3 divide-y divide-sand/50 text-sm">
+                    {movements.map((m) => (
+                      <li key={m.id} className="flex items-center justify-between py-2.5">
+                        <div>
+                          <p className="font-medium text-earth">
+                            {m.product_name} ({m.product_sku})
+                          </p>
+                          <p className="text-xs text-muted">{m.reason}</p>
+                        </div>
+                        <span
+                          className={`font-semibold ${m.delta >= 0 ? "text-success" : "text-error"}`}
+                        >
+                          {m.delta >= 0 ? `+${m.delta}` : m.delta} ({m.stock_before} &rarr;{" "}
+                          {m.stock_after})
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "categories" && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {CATEGORIES.filter((c) => c.slug !== "all").map((c) => (
+                <div
+                  key={c.slug}
+                  className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle"
+                >
+                  <p className="font-serif text-xl font-medium text-earth">{c.name.en}</p>
+                  <p className="text-xs text-muted">{c.name.ta}</p>
+                  <p className="mt-3 text-sm font-semibold text-clay">
+                    {categoryCounts.get(c.slug) ?? 0} products
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === "orders" &&
+            renderPlaceholderModule(
+              "Orders",
+              "Customer orders, status tracking, and shipping labels will appear here once Cashfree checkout is connected."
+            )}
+          {activeTab === "customers" &&
+            renderPlaceholderModule(
+              "Customers",
+              "Registered Firebase customer profiles and purchase history will populate here automatically."
+            )}
+          {activeTab === "coupons" &&
+            renderPlaceholderModule(
+              "Coupons & Discounts",
+              "Create percentage and flat ₹ promotional codes with expiry dates and usage caps."
+            )}
+          {activeTab === "banners" &&
+            renderPlaceholderModule(
+              "Banners & Popups",
+              "Manage homepage announcement bar, hero promotions, and seasonal festival banners."
+            )}
+          {activeTab === "payments" &&
+            renderPlaceholderModule(
+              "Payments (Cashfree / UPI / COD)",
+              "Live payment ledger, webhook verification status, and settlement summaries."
+            )}
+          {activeTab === "returns" &&
+            renderPlaceholderModule(
+              "Returns & Refunds",
+              "Review return requests and issue verified refunds through Cashfree."
+            )}
+          {activeTab === "analytics" && (
+            <div className="rounded-sm border border-sand/70 bg-porcelain p-6">
+              <h2 className="mb-4 font-serif text-xl font-medium text-earth">
+                Revenue Trend (Last 30 Days)
+              </h2>
+              <RevenueChart />
+            </div>
+          )}
+          {activeTab === "settings" &&
+            renderPlaceholderModule(
+              "Business Settings",
+              "Configure store name, WhatsApp enquiry number, GST/invoice details, and shipping rules."
+            )}
+        </main>
+      </div>
 
       {/* CREATE / EDIT PRODUCT MODAL */}
       {productModalOpen && (
@@ -781,7 +930,6 @@ export default function AdminDashboardPage() {
                 <X className="h-5 w-5 text-earth" />
               </button>
             </div>
-
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
@@ -791,7 +939,6 @@ export default function AdminDashboardPage() {
                   required
                   value={form.sku}
                   onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                  placeholder="ZHR-VS-001"
                   className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
                 />
               </div>
@@ -846,19 +993,6 @@ export default function AdminDashboardPage() {
                   className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
                 />
               </div>
-              <div>
-                <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
-                  Compare-at Price (INR)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={form.compare_at_price_inr}
-                  onChange={(e) => setForm({ ...form, compare_at_price_inr: e.target.value })}
-                  className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
-                />
-              </div>
               {!editingProduct && (
                 <div>
                   <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
@@ -896,37 +1030,6 @@ export default function AdminDashboardPage() {
                 />
               </div>
             </div>
-
-            <div className="mt-4 flex flex-wrap gap-5 text-xs text-earth">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.is_active}
-                  onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
-                  className="accent-clay"
-                />
-                Active
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.is_featured}
-                  onChange={(e) => setForm({ ...form, is_featured: e.target.checked })}
-                  className="accent-clay"
-                />
-                Featured
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.is_new}
-                  onChange={(e) => setForm({ ...form, is_new: e.target.checked })}
-                  className="accent-clay"
-                />
-                New Arrival
-              </label>
-            </div>
-
             <div className="mt-6 flex justify-end gap-3">
               <Button variant="ghost" size="sm" onClick={() => setProductModalOpen(false)}>
                 Cancel
@@ -1012,8 +1115,7 @@ export default function AdminDashboardPage() {
           >
             <h2 className="font-serif text-2xl font-medium text-earth">Delete Product?</h2>
             <p className="mt-2 text-sm text-muted">
-              Remove <strong>{deleteTarget.name_en}</strong> ({deleteTarget.sku}) and its movement
-              history?
+              Remove <strong>{deleteTarget.name_en}</strong> ({deleteTarget.sku})?
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <Button variant="ghost" size="sm" onClick={() => setDeleteTarget(null)}>
