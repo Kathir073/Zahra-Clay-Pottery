@@ -31,8 +31,8 @@ def test_is_admin_uid_fails_closed_when_unset(monkeypatch: pytest.MonkeyPatch) -
 
 
 def test_admin_me_returns_503_when_admin_uid_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("ADMIN_FIREBASE_UID", raising=False)
     isolated = create_app("testing")
+    monkeypatch.setenv("ADMIN_FIREBASE_UID", "")
     response = isolated.test_client().get("/api/v1/admin/me")
     assert response.status_code == 503
 
