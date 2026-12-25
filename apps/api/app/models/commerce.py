@@ -47,10 +47,14 @@ class Customer(db.Model):
     __tablename__ = "customers"
 
     id = db.Column(db.Integer, primary_key=True)
+    firebase_uid = db.Column(db.String(128), unique=True, nullable=True, index=True)
     name = db.Column(db.String(140), nullable=False)
     email = db.Column(db.String(180), nullable=True, index=True)
     phone = db.Column(db.String(40), nullable=True, index=True)
     city = db.Column(db.String(100), nullable=True, default="")
+    state = db.Column(db.String(100), nullable=True, default="Tamil Nadu")
+    pincode = db.Column(db.String(10), nullable=True, default="")
+    landmark = db.Column(db.String(120), nullable=True, default="")
     address = db.Column(db.Text, nullable=True, default="")
     customer_type = db.Column(db.String(32), nullable=False, default="retail")
     notes = db.Column(db.Text, nullable=True, default="")
@@ -59,10 +63,14 @@ class Customer(db.Model):
     def to_dict(self, order_count: int = 0, total_spent: float = 0.0) -> dict[str, object]:
         return {
             "id": self.id,
+            "firebase_uid": self.firebase_uid or "",
             "name": self.name,
             "email": self.email or "",
             "phone": self.phone or "",
             "city": self.city or "",
+            "state": self.state or "",
+            "pincode": self.pincode or "",
+            "landmark": self.landmark or "",
             "address": self.address or "",
             "customer_type": self.customer_type,
             "notes": self.notes or "",

@@ -16,6 +16,7 @@ from app.routes.auth import auth_bp
 from app.routes.commerce_admin import commerce_admin_bp
 from app.routes.health import api_v1_bp, health_bp
 from app.routes.inventory import inventory_bp
+from app.routes.profile import profile_bp
 
 
 def create_app(env_name: str | None = None) -> Flask:
@@ -53,5 +54,6 @@ def create_app(env_name: str | None = None) -> Flask:
     app.register_blueprint(admin_bp)
     app.register_blueprint(inventory_bp)
     app.register_blueprint(commerce_admin_bp)
+    app.register_blueprint(profile_bp)
 
     return app
