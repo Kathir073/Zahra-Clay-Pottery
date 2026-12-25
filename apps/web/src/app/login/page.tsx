@@ -27,26 +27,26 @@ function getFriendlyAuthError(err: unknown, mode: "signin" | "signup"): string {
     case "auth/user-not-found":
     case "auth/wrong-password":
       return mode === "signin"
-        ? "We couldn't sign you in with those details. If you're new to ZAHRA, please click 'Create an account' below to register first — or try 'Continue with Google' or 'Forgot password?'."
-        : "Please check your email and password and try again.";
+        ? "Account not found or wrong password. New here? Create an account first."
+        : "Check your email and password and try again.";
     case "auth/email-already-in-use":
-      return "An account with this email already exists. Please switch to 'Sign In' instead (or click 'Forgot password?' if needed).";
+      return "Email already registered. Please sign in instead.";
     case "auth/weak-password":
-      return "Please choose a stronger password with at least 6 characters.";
+      return "Password must be at least 6 characters.";
     case "auth/invalid-email":
-      return "Please enter a valid email address (for example, name@example.com).";
+      return "Enter a valid email address.";
     case "auth/too-many-requests":
-      return "Too many attempts right now. Please wait a few minutes and try again, or reset your password.";
+      return "Too many attempts. Wait a minute and try again.";
     case "auth/network-request-failed":
-      return "Unable to connect right now. Please check your internet connection and try again.";
+      return "No connection. Check your internet and try again.";
     case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled. Click 'Continue with Google' whenever you're ready.";
+      return "Google sign-in cancelled.";
     case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in window. Please allow pop-ups for this site and try again.";
+      return "Pop-up blocked. Allow pop-ups and try again.";
     case "auth/operation-not-allowed":
-      return "This sign-in method is currently unavailable. Please try another option.";
+      return "This sign-in method is unavailable.";
     default:
-      return "Something went wrong while signing in. Please try again in a moment.";
+      return "Sign-in failed. Please try again.";
   }
 }
 
