@@ -33,6 +33,16 @@ import { CATEGORIES, formatInr } from "@/lib/catalogue";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { RevenueChart } from "@/components/admin/revenue-chart";
+import {
+  BannersModule,
+  CategoriesModule,
+  CouponsModule,
+  CustomersModule,
+  OrdersModule,
+  PaymentsModule,
+  ReturnsModule,
+  SettingsModule,
+} from "@/components/admin/commerce-modules";
 
 interface AdminProduct {
   id: number;
@@ -182,6 +192,15 @@ export default function AdminDashboardPage() {
     setToast(msg);
     window.setTimeout(() => setToast(null), 3500);
   };
+
+  const getAuthHeaders = useCallback(async (): Promise<Record<string, string>> => {
+    if (!user) return { "Content-Type": "application/json" };
+    const token = await user.getIdToken();
+    return {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    };
+  }, [user]);
 
   const apiFetch = useCallback(
     async (path: string, init: RequestInit = {}) => {
@@ -849,52 +868,19 @@ export default function AdminDashboardPage() {
           )}
 
           {activeTab === "categories" && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {CATEGORIES.filter((c) => c.slug !== "all").map((c) => (
-                <div
-                  key={c.slug}
-                  className="rounded-sm border border-sand/70 bg-porcelain p-5 shadow-subtle"
-                >
-                  <p className="font-serif text-xl font-medium text-earth">{c.name.en}</p>
-                  <p className="text-xs text-muted">{c.name.ta}</p>
-                  <p className="mt-3 text-sm font-semibold text-clay">
-                    {categoryCounts.get(c.slug) ?? 0} products
-                  </p>
-                </div>
-              ))}
-            </div>
+            <CategoriesModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
           )}
 
-          {activeTab === "orders" &&
-            renderPlaceholderModule(
-              "Orders",
-              "Customer orders, status tracking, and shipping labels will appear here once Cashfree checkout is connected."
-            )}
-          {activeTab === "customers" &&
-            renderPlaceholderModule(
-              "Customers",
-              "Registered Firebase customer profiles and purchase history will populate here automatically."
-            )}
-          {activeTab === "coupons" &&
-            renderPlaceholderModule(
-              "Coupons & Discounts",
-              "Create percentage and flat ₹ promotional codes with expiry dates and usage caps."
-            )}
-          {activeTab === "banners" &&
-            renderPlaceholderModule(
-              "Banners & Popups",
-              "Manage homepage announcement bar, hero promotions, and seasonal festival banners."
-            )}
-          {activeTab === "payments" &&
-            renderPlaceholderModule(
-              "Payments (Cashfree / UPI / COD)",
-              "Live payment ledger, webhook verification status, and settlement summaries."
-            )}
-          {activeTab === "returns" &&
-            renderPlaceholderModule(
-              "Returns & Refunds",
-              "Review return requests and issue verified refunds through Cashfree."
-            )}
+          {activeTab === "orders" && (
+            <OrdersModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
+          )}
+          {activeTab === "customers" && (
+            <CustomersModule getAuthHeaders={getAuthHeaders} onDataChange={() => void loadAllData()} />
+          )}
+          {activeTab === "coupons" && <CouponsModule getAuthHeaders={getAuthHeaders} />}
+          {activeTab === "banners" && <BannersModule getAuthHeaders={getAuthHeaders} />}
+          {activeTab === "payments" && <PaymentsModule getAuthHeaders={getAuthHeaders} />}
+          {activeTab === "returns" && <ReturnsModule getAuthHeaders={getAuthHeaders} />}
           {activeTab === "analytics" && (
             <div className="rounded-sm border border-sand/70 bg-porcelain p-6">
               <h2 className="mb-4 font-serif text-xl font-medium text-earth">
@@ -903,11 +889,7 @@ export default function AdminDashboardPage() {
               <RevenueChart />
             </div>
           )}
-          {activeTab === "settings" &&
-            renderPlaceholderModule(
-              "Business Settings",
-              "Configure store name, WhatsApp enquiry number, GST/invoice details, and shipping rules."
-            )}
+          {activeTab === "settings" && <SettingsModule getAuthHeaders={getAuthHeaders} />}
         </main>
       </div>
 
