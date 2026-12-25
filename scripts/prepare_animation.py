@@ -21,8 +21,7 @@ ANIMATIONS_DIR = REPO_ROOT / "animations"
 OUTPUT_DIR = REPO_ROOT / "apps" / "web" / "public" / "animations" / "pottery"
 
 SOURCE_ARCHIVES = [
-    "Making_frames_1to12.zip",
-    "Makingframes_12to15.zip",
+    "final-jpg-frames.zip",
 ]
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -104,19 +103,26 @@ def main() -> None:
                 digest = hashlib.sha256(data).hexdigest()
                 raw_frames.append((archive_name, data, digest))
 
-    # Inspect boundary between archive 1 and archive 2
-    first_arch_count = archive_stats[0]["frameCount"]
-    last_of_first = raw_frames[first_arch_count - 1]
-    first_of_second = raw_frames[first_arch_count]
-    img_last = Image.open(io.BytesIO(last_of_first[1]))
-    img_next = Image.open(io.BytesIO(first_of_second[1]))
-    boundary_diff = mean_abs_diff(img_last, img_next)
-    exact_hash_match = last_of_first[2] == first_of_second[2]
-    duplicates_removed = 0
+    # Clear old frames so no stale frames remain when switching source archives.
+    for old_file in (*desktop_dir.glob("*.webp"), *mobile_dir.glob("*.webp")):
+        old_file.unlink()
 
-    if exact_hash_match or boundary_diff < 0.75:
-        del raw_frames[first_arch_count]
-        duplicates_removed = 1
+    # Inspect boundary between archive 1 and archive 2 (if multiple archives)
+    boundary_diff = 0.0
+    exact_hash_match = False
+    duplicates_removed = 0
+    if len(archive_stats) > 1:
+        first_arch_count = archive_stats[0]["frameCount"]
+        last_of_first = raw_frames[first_arch_count - 1]
+        first_of_second = raw_frames[first_arch_count]
+        img_last = Image.open(io.BytesIO(last_of_first[1]))
+        img_next = Image.open(io.BytesIO(first_of_second[1]))
+        boundary_diff = mean_abs_diff(img_last, img_next)
+        exact_hash_match = last_of_first[2] == first_of_second[2]
+
+        if exact_hash_match or boundary_diff < 0.75:
+            del raw_frames[first_arch_count]
+            duplicates_removed = 1
 
     desktop_size = (1600, 900)
     mobile_size = (960, 540)
