@@ -139,7 +139,7 @@ export function CartDrawer() {
               </span>
             </div>
             <div className="mt-4 flex flex-col gap-2">
-              <Link href="/login" onClick={closeCart} className="w-full">
+              <Link href="/checkout" onClick={closeCart} className="w-full">
                 <Button variant="primary" size="lg" className="w-full">
                   {copy.proceedToCheckout}
                 </Button>
