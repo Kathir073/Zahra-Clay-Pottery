@@ -340,13 +340,13 @@ export function PotterySequenceHero() {
 
           {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-[56%] flex justify-center transition-opacity duration-500 sm:top-[28%]"
+            className="pointer-events-none absolute inset-x-0 top-[34%] flex justify-center transition-opacity duration-500 sm:top-[30%]"
             style={{ opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0 }}
           >
             <img
               src="/branding/zahra-logo.png"
               alt="ZAHRA Clay Pottery"
-              className="w-56 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-[440px] lg:w-[520px]"
+              className="w-52 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-80"
             />
           </div>
 
@@ -486,21 +486,7 @@ export function PotterySequenceHero() {
                     </a>
                   </div>
                 )}
-                <div className="flex items-center justify-center gap-2.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211D16]/85 drop-shadow-[0_1px_6px_rgba(255,248,231,0.95)]">
-                    {loadPct < 15
-                      ? `Preparing... ${loadPct}%`
-                      : progressPct === 0
-                        ? "Scroll to create"
-                        : `${progressPct}%`}
-                  </span>
-                  <div className="h-[3px] w-24 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-44">
-                    <div
-                      className="h-full transition-[width] duration-150"
-                      style={{ width: `${progressPct}%`, backgroundColor: darkAccent }}
-                    />
-                  </div>
-                </div>
+                <div className="flex items-center justify-center gap-2.5" />
               </div>
             </div>
           );
