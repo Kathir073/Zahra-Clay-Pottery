@@ -26,12 +26,12 @@ export function WholesaleBanner() {
           {copy.wholesaleBody}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link href="/shop">
+          <Link href="/wholesale">
             <Button variant="primary" size="lg">
               {copy.wholesaleCta}
             </Button>
           </Link>
-          <a href="#footer">
+          <Link href="/wholesale#quote-form">
             <Button
               variant="outline"
               size="lg"
@@ -39,7 +39,7 @@ export function WholesaleBanner() {
             >
               {copy.wholesaleQuoteCta}
             </Button>
-          </a>
+          </Link>
         </div>
       </Container>
     </section>
