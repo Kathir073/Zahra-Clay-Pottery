@@ -386,20 +386,28 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                Business Type
-                <select
-                  value={form.business_type}
-                  onChange={(e) => setForm({ ...form, business_type: e.target.value })}
-                  className={inputCls}
-                >
-                  {BUSINESS_TYPES.map((bt) => (
-                    <option key={bt.value} value={bt.value}>
-                      {bt.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="block space-y-2 text-xs font-medium uppercase tracking-wider text-muted sm:col-span-2">
+                <span>Business Type</span>
+                <div className="flex flex-wrap gap-2">
+                  {BUSINESS_TYPES.map((bt) => {
+                    const active = form.business_type === bt.value;
+                    return (
+                      <button
+                        key={bt.value}
+                        type="button"
+                        onClick={() => setForm({ ...form, business_type: bt.value })}
+                        className={`rounded-sm border px-3 py-2 text-xs font-medium normal-case tracking-normal transition-colors ${
+                          active
+                            ? "border-clay bg-clay text-porcelain"
+                            : "border-sand bg-porcelain text-earth hover:border-clay"
+                        }`}
+                      >
+                        {bt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
