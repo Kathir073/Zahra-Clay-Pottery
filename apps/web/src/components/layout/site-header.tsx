@@ -98,7 +98,7 @@ export function SiteHeader() {
             <Link href="/shop" className={linkClass(pathname === "/shop")}>
               Shop
             </Link>
-            <Link href="/#wholesale" className={linkClass(false)}>
+            <Link href="/wholesale" className={linkClass(pathname === "/wholesale")}>
               Wholesale
             </Link>
             <a href="#footer" className={linkClass(false)}>
