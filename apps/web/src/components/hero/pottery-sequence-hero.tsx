@@ -342,7 +342,9 @@ export function PotterySequenceHero() {
           {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
           <div
             className="pointer-events-none absolute inset-x-0 top-[26%] flex justify-center transition-opacity duration-500 sm:top-[12%]"
-            style={{ opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0 }}
+            style={{
+              opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0,
+            }}
           >
             <img
               src="/branding/zahra-logo.png"
@@ -415,7 +417,10 @@ export function PotterySequenceHero() {
                 className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${positionClass}`}
               >
                 {/* Kolam-inspired decorative motif (no numbers) */}
-                <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5 sm:gap-2.5" aria-hidden="true">
+                <div
+                  className="mb-1.5 flex items-center gap-2 sm:mb-2.5 sm:gap-2.5"
+                  aria-hidden="true"
+                >
                   <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
                   <svg
                     width="12"
@@ -447,10 +452,7 @@ export function PotterySequenceHero() {
                   activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
                       {activeStage.heading.split(activeStage.accentWord)[0]}
-                      <span
-                        className="italic"
-                        style={{ color: isCenter ? "#E8B85C" : darkAccent }}
-                      >
+                      <span className="italic" style={{ color: isCenter ? "#E8B85C" : darkAccent }}>
                         {activeStage.accentWord}
                       </span>
                       {activeStage.heading.split(activeStage.accentWord)[1]}

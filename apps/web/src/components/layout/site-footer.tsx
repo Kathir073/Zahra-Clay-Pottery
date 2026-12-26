@@ -10,10 +10,7 @@ export function SiteFooter() {
   if (pathname === "/login" || pathname.startsWith("/admin")) return null;
 
   return (
-    <footer
-      id="footer"
-      className="relative overflow-hidden bg-[#211D16] text-[#FAF7F2]"
-    >
+    <footer id="footer" className="relative overflow-hidden bg-[#211D16] text-[#FAF7F2]">
       {/* Animated cultural gold & terracotta accent rule */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#782D3C] via-[#E8B85C] to-[#526B39]" />
 
@@ -94,16 +91,10 @@ export function SiteFooter() {
                 <Phone className="h-3.5 w-3.5" />
               </span>
               <div className="flex flex-col gap-0.5">
-                <a
-                  href="tel:+919791508658"
-                  className="transition-colors hover:text-[#E8B85C]"
-                >
+                <a href="tel:+919791508658" className="transition-colors hover:text-[#E8B85C]">
                   +91 97915 08658
                 </a>
-                <a
-                  href="tel:+919791558658"
-                  className="transition-colors hover:text-[#E8B85C]"
-                >
+                <a href="tel:+919791558658" className="transition-colors hover:text-[#E8B85C]">
                   +91 97915 58658
                 </a>
               </div>

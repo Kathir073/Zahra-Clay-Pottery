@@ -59,11 +59,7 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
 
         {/* Drawer header */}
         <div className="flex h-16 items-center justify-between border-b border-[#D2BCA3]/70 px-5">
-          <img
-            src="/branding/zahra-logo.png"
-            alt="ZAHRA"
-            className="h-11 w-auto object-contain"
-          />
+          <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-11 w-auto object-contain" />
           <button
             type="button"
             aria-label="Close menu"

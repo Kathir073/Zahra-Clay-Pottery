@@ -519,11 +519,7 @@ export default function WholesalePage() {
               )}
             </div>
             <div className="border-t border-sand px-6 py-4">
-              <a
-                href="#quote-form"
-                onClick={() => setDrawerOpen(false)}
-                className="block w-full"
-              >
+              <a href="#quote-form" onClick={() => setDrawerOpen(false)} className="block w-full">
                 <Button variant="primary" size="lg" className="w-full">
                   Proceed to Quote Form ({totalUnits} pcs)
                 </Button>
