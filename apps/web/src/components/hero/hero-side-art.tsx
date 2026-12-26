@@ -42,35 +42,38 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
         </div>
       )}
 
-      {/* Stage 2: Editorial Purity Metrics Card (Banana Leaf Green) */}
+      {/* Stage 2: Colourful Pure Promise Card (Terracotta · Kumkum · Banana Leaf) */}
       {stageIndex === 2 && (
-        <div className="w-60 rounded-sm border border-[#526B39]/35 bg-[#FFF8E7]/80 p-5 shadow-[0_16px_44px_rgba(33,29,22,0.10)] backdrop-blur-md">
-          <div className="flex items-center justify-between border-b border-[#526B39]/25 pb-2.5">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#526B39]">
-              Pure Promise
-            </span>
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#526B39]" />
-          </div>
-          <div className="mt-4 space-y-3.5">
-            <div className="flex items-baseline justify-between">
-              <span className="font-serif text-3xl font-semibold text-[#211D16]">100%</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#526B39]">
-                Natural Clay
+        <div className="w-60 overflow-hidden rounded-sm border border-[#526B39]/30 bg-gradient-to-br from-[#FFF8E7]/95 via-[#F7EFE0]/90 to-[#E5EFE0]/85 shadow-[0_16px_44px_rgba(33,29,22,0.12)] backdrop-blur-md">
+          <div className="h-1 w-full bg-gradient-to-r from-[#E58B4B] via-[#E8B85C] to-[#526B39]" />
+          <div className="p-5">
+            <div className="flex items-center justify-between border-b border-[#526B39]/20 pb-2.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#526B39]">
+                Pure Promise
               </span>
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#526B39]" />
             </div>
-            <div className="h-[1px] w-full bg-[#526B39]/15" />
-            <div className="flex items-baseline justify-between">
-              <span className="font-serif text-3xl font-semibold text-[#211D16]">0%</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#526B39]">
-                Chemicals
-              </span>
-            </div>
-            <div className="h-[1px] w-full bg-[#526B39]/15" />
-            <div className="flex items-baseline justify-between">
-              <span className="font-serif text-3xl font-semibold text-[#211D16]">Eco</span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#526B39]">
-                Earth Safe
-              </span>
+            <div className="mt-4 space-y-3.5">
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-3xl font-semibold text-[#B65C2A]">100%</span>
+                <span className="rounded-full bg-[#E58B4B]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9A471A]">
+                  Natural Clay
+                </span>
+              </div>
+              <div className="h-[1px] w-full bg-[#B89A60]/25" />
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-3xl font-semibold text-[#A83232]">0%</span>
+                <span className="rounded-full bg-[#A83232]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A83232]">
+                  Chemicals
+                </span>
+              </div>
+              <div className="h-[1px] w-full bg-[#B89A60]/25" />
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-3xl font-semibold text-[#526B39]">Eco</span>
+                <span className="rounded-full bg-[#526B39]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3F552A]">
+                  Earth Safe
+                </span>
+              </div>
             </div>
           </div>
         </div>
