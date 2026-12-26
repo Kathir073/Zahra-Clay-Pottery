@@ -118,19 +118,6 @@ export function SiteHeader() {
               <span className="hidden sm:block">Search</span>
             </button>
 
-            <button
-              type="button"
-              onClick={toggleLocale}
-              aria-label="Switch language between English and Tamil"
-              className={`hidden rounded-sm border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:inline-flex ${
-                useDarkTone
-                  ? "border-ivory/35 text-ivory hover:border-gold hover:text-gold"
-                  : "border-sand text-earth hover:border-clay hover:text-clay"
-              }`}
-            >
-              {locale === "en" ? "தமிழ்" : "EN"}
-            </button>
-
             <Link
               href="/login"
               aria-label="Log in"
