@@ -1,8 +1,8 @@
 "use client";
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import type { Locale } from "@/lib/i18n";
+
+export type Locale = "en" | "ta";
 
 interface LocaleState {
   locale: Locale;
@@ -10,13 +10,9 @@ interface LocaleState {
   toggleLocale: () => void;
 }
 
-export const useLocaleStore = create<LocaleState>()(
-  persist(
-    (set) => ({
-      locale: "en",
-      setLocale: (locale) => set({ locale }),
-      toggleLocale: () => set((state) => ({ locale: state.locale === "en" ? "ta" : "en" })),
-    }),
-    { name: "zahra-locale" }
-  )
-);
+/** Language switching is disabled; storefront always uses English. */
+export const useLocaleStore = create<LocaleState>()(() => ({
+  locale: "en",
+  setLocale: () => undefined,
+  toggleLocale: () => undefined,
+}));
