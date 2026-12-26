@@ -79,37 +79,25 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
         </div>
       )}
 
-      {/* Stage 3: Authentic Rotating Manual Potter's Wheel (Deep Maroon & Terracotta) */}
+      {/* Stage 3: Realistic Manual Potter's Wheel Portrait Medallion (Deep Maroon) */}
       {stageIndex === 3 && (
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative flex h-48 w-48 items-center justify-center">
-            <svg
-              viewBox="0 0 200 200"
-              className="h-full w-full animate-[spin_10s_linear_infinite] drop-shadow-[0_10px_24px_rgba(120,45,60,0.18)]"
-            >
-              {/* Outer wooden/terracotta rim */}
-              <circle cx="100" cy="100" r="88" fill="#F5E5CF" stroke="#782D3C" strokeWidth="8" />
-              <circle cx="100" cy="100" r="78" fill="none" stroke="#B89A60" strokeWidth="2" />
-              {/* 6 hand-carved wooden spokes */}
-              <g stroke="#794823" strokeWidth="7" strokeLinecap="round">
-                <line x1="100" y1="22" x2="100" y2="178" />
-                <line x1="32" y1="61" x2="168" y2="139" />
-                <line x1="168" y1="61" x2="32" y2="139" />
-              </g>
-              {/* Inner ring + center terracotta clay hub */}
-              <circle cx="100" cy="100" r="30" fill="#B65C2A" stroke="#782D3C" strokeWidth="4" />
-              <circle cx="100" cy="100" r="14" fill="#E8B85C" stroke="#FFF8E7" strokeWidth="2" />
-              {/* Small rotational marker dot on rim */}
-              <circle cx="100" cy="12" r="4" fill="#FFF8E7" />
-            </svg>
-          </div>
-          <div className="text-center">
-            <p className="font-serif text-2xl font-semibold italic leading-none text-[#782D3C]">
-              Hand-Turned
-            </p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211D16]/75">
-              Traditional Wheel Craft
-            </p>
+        <div className="flex flex-col items-center">
+          <div className="relative overflow-hidden rounded-t-full border-2 border-[#782D3C]/50 bg-[#FFF8E7]/90 p-2 shadow-[0_20px_50px_rgba(120,45,60,0.22)] backdrop-blur-sm">
+            <div className="overflow-hidden rounded-t-full border border-[#B89A60]/60">
+              <img
+                src="/branding/manual-wheel.jpg"
+                alt="Traditional Tamil Nadu manual wooden potter's wheel"
+                className="h-52 w-44 object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <div className="bg-[#FFF8E7]/95 px-3 py-2.5 text-center">
+              <p className="font-serif text-xl font-semibold italic leading-none text-[#782D3C]">
+                Hand-Turned
+              </p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#211D16]/75">
+                Traditional Wheel Craft
+              </p>
+            </div>
           </div>
         </div>
       )}
