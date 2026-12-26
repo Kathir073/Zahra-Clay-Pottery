@@ -77,22 +77,22 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
           )}
         </div>
 
-        <div className="mt-auto flex items-center gap-1.5 pt-3 sm:gap-2 sm:pt-4">
+        <div className="mt-auto flex min-w-0 items-center gap-1.5 pt-3 sm:gap-2 sm:pt-4">
           <button
             type="button"
             disabled={!product.inStock}
             onClick={handleAdd}
-            className="flex h-9 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-sm bg-clay px-2 text-[10px] font-medium uppercase tracking-[0.06em] text-porcelain transition-colors hover:bg-clay-hover disabled:cursor-not-allowed disabled:bg-muted/50 sm:h-10 sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.14em]"
+            className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-sm bg-clay px-2 text-[9.5px] font-medium uppercase tracking-[0.04em] text-porcelain transition-colors hover:bg-clay-hover disabled:cursor-not-allowed disabled:bg-muted/50 sm:h-10 sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.14em]"
           >
-            <ShoppingBag className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-            <span>{product.inStock ? copy.addToCart : copy.outOfStock}</span>
+            <ShoppingBag className="hidden h-3 w-3 shrink-0 sm:block sm:h-3.5 sm:w-3.5" />
+            <span className="truncate">{product.inStock ? copy.addToCart : copy.outOfStock}</span>
           </button>
 
           <button
             type="button"
             aria-label={copy.quickView}
             onClick={() => onQuickView(product)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-sand text-earth transition-colors hover:border-clay hover:text-clay sm:h-10 sm:w-10"
+            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-sm border border-sand text-earth transition-colors hover:border-clay hover:text-clay sm:h-10 sm:w-10"
           >
             <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
