@@ -440,7 +440,7 @@ export function PotterySequenceHero() {
                 </h1>
 
                 <p
-                  className="mt-1 text-xs font-semibold drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)] sm:mt-2 sm:text-lg"
+                  className="mt-1.5 inline-block rounded-full bg-[#FFF8E7]/95 px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
                   style={{ color: darkAccent }}
                 >
                   {activeStage.tamil}
