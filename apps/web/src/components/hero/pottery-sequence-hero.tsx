@@ -507,9 +507,9 @@ export function PotterySequenceHero() {
                 </div>
               )}
 
-              {/* Mobile Stage 1-4 side design placed cleanly at bottom */}
+              {/* Mobile Stage 1-4 side design tucked cleanly at bottom edge */}
               {!isCenter && (
-                <div className="flex w-full justify-center sm:hidden">
+                <div className="absolute inset-x-0 bottom-1 flex w-full justify-center sm:hidden">
                   <HeroSideArt stageIndex={activeStage.index} />
                 </div>
               )}
