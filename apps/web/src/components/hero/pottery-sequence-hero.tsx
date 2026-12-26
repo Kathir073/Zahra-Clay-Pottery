@@ -432,12 +432,21 @@ export function PotterySequenceHero() {
                   <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
                 </div>
 
-                <h1 className="font-serif text-[26px] font-semibold leading-[1.12] tracking-wide text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)] sm:text-5xl">
+                <h1
+                  className={`font-serif text-[26px] font-semibold leading-[1.12] tracking-wide sm:text-5xl ${
+                    isCenter
+                      ? "text-[#FFF8E7] drop-shadow-[0_2px_14px_rgba(33,29,22,0.88)]"
+                      : "text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)]"
+                  }`}
+                >
                   {activeStage.accentWord &&
-                    activeStage.heading.includes(activeStage.accentWord) ? (
+                  activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
                       {activeStage.heading.split(activeStage.accentWord)[0]}
-                      <span className="italic" style={{ color: darkAccent }}>
+                      <span
+                        className="italic"
+                        style={{ color: isCenter ? "#E8B85C" : darkAccent }}
+                      >
                         {activeStage.accentWord}
                       </span>
                       {activeStage.heading.split(activeStage.accentWord)[1]}
@@ -448,13 +457,23 @@ export function PotterySequenceHero() {
                 </h1>
 
                 <p
-                  className="mt-1.5 inline-block rounded-full bg-[#FFF8E7]/95 px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
-                  style={{ color: darkAccent }}
+                  className={`mt-1.5 inline-block rounded-full px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none ${
+                    isCenter
+                      ? "bg-[#211D16]/70 text-[#FFE1B0] sm:drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
+                      : "bg-[#FFF8E7]/95 sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
+                  }`}
+                  style={isCenter ? undefined : { color: darkAccent }}
                 >
                   {activeStage.tamil}
                 </p>
 
-                <p className="mt-1 hidden text-xs font-medium leading-relaxed text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)] sm:mt-1.5 sm:block sm:text-sm">
+                <p
+                  className={`mt-1 hidden text-xs font-medium leading-relaxed sm:mt-1.5 sm:block sm:text-sm ${
+                    isCenter
+                      ? "text-[#FFF8E7]/95 drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
+                      : "text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
+                  }`}
+                >
                   {activeStage.description}
                 </p>
 
