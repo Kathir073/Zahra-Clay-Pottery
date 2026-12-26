@@ -359,23 +359,7 @@ export function PotterySequenceHero() {
           aria-hidden="true"
         />
 
-        {/* Top bar */}
-        <div className="relative z-10 flex items-center justify-between px-6 pt-5 sm:px-10">
-          <div className="flex items-center gap-2.5">
-            <span className="h-[2px] w-7 bg-[#782D3C]" aria-hidden="true" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#211D16] drop-shadow-[0_1px_6px_rgba(255,248,231,0.9)]">
-              {activeStage.label}
-            </span>
-          </div>
-          <a
-            href="#collection"
-            className="rounded-full border border-[#211D16]/35 bg-[#FFF8E7]/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#211D16] backdrop-blur-sm transition-colors hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
-          >
-            Skip to Collection
-          </a>
-        </div>
-
-        {/* Dynamic stage overlay: vertically centered on sides (desktop), crisp ivory card (mobile) */}
+        {/* Dynamic stage overlay: vertically centered on sides (desktop), top-anchored clean copy (mobile) */}
         {(() => {
           const isRight = activeStage.index === 2 || activeStage.index === 4;
           const isCenter = activeStage.index === 5;
