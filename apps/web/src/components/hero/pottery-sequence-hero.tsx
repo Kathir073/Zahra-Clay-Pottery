@@ -422,7 +422,7 @@ export function PotterySequenceHero() {
 
                 <h1 className="font-serif text-[26px] font-semibold leading-[1.12] tracking-wide text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)] sm:text-5xl">
                   {activeStage.accentWord &&
-                  activeStage.heading.includes(activeStage.accentWord) ? (
+                    activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
                       {activeStage.heading.split(activeStage.accentWord)[0]}
                       <span className="italic" style={{ color: darkAccent }}>
