@@ -59,13 +59,12 @@
   html {
     background-color: var(--bg-page);
     color: var(--fg-primary);
-    overflow-x: hidden;
-    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
-    max-width: 100%;
+    overflow-x: clip;
+    width: 100%;
     @apply bg-ivory font-sans text-earth antialiased;
   }
 

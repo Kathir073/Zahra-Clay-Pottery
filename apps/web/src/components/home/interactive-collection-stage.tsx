@@ -47,7 +47,7 @@ export function InteractiveCollectionStage() {
   return (
     <section
       aria-label="Interactive pottery collection stage"
-      className="border-y border-sand/60 bg-[#FAF7F2] py-16 sm:py-24"
+      className="w-full overflow-x-clip border-y border-sand/60 bg-[#FAF7F2] py-14 sm:py-24"
     >
       <Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -79,9 +79,9 @@ export function InteractiveCollectionStage() {
           </div>
         </div>
 
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_340px]">
+        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[1fr_340px] lg:gap-8">
           {/* Mobile: single crisp centered active piece with smooth transition */}
-          <div className="flex flex-col items-center">
+          <div className="flex min-w-0 flex-col items-center">
             <div className="relative flex w-full items-center justify-center sm:hidden">
               <div
                 key={active.id}
@@ -137,7 +137,7 @@ export function InteractiveCollectionStage() {
           </div>
 
           {/* Right-side "In This Piece" detail panel */}
-          <aside className="rounded-sm border border-sand bg-ivory p-6 shadow-subtle">
+          <aside className="w-full min-w-0 rounded-sm border border-sand bg-ivory p-5 shadow-subtle sm:p-6">
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-clay">
               Selected Piece
             </p>
