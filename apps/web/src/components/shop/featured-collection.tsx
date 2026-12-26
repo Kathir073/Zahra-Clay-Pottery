@@ -20,39 +20,97 @@ export function FeaturedCollection() {
 
   return (
     <>
-      {/* Calm champagne editorial band with balanced floating pottery visuals */}
-      <section className="relative overflow-x-clip bg-[radial-gradient(ellipse_at_50%_50%,#FAF4EA_0%,#EFE4D4_58%,#E5D4BD_100%)] py-16 sm:py-24">
-        {/* Ambient glossy spheres */}
+      {/* Calm champagne editorial band with floating clay balls, small pots & stars in space */}
+      <section className="relative overflow-x-clip bg-[radial-gradient(ellipse_at_50%_50%,#FAF4EA_0%,#EFE4D4_58%,#E5D4BD_100%)] py-20 sm:py-28">
+        {/* Left floating amber clay ball */}
         <div
-          className="pointer-events-none absolute left-[20%] top-10 hidden h-8 w-8 animate-pulse rounded-full shadow-[0_10px_22px_rgba(140,72,18,0.28)] lg:block"
+          className="animate-float-slow pointer-events-none absolute left-[6%] top-12 h-11 w-11 rounded-full shadow-[0_14px_28px_rgba(140,72,18,0.28)] sm:left-[10%] sm:h-16 sm:w-16"
           style={{
             background:
-              "radial-gradient(circle at 30% 28%, #FFF6D6 0%, #F5BA4B 30%, #C86E18 68%, #6E3209 100%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute bottom-10 right-[20%] hidden h-9 w-9 animate-pulse rounded-full shadow-[0_12px_24px_rgba(33,29,22,0.20)] lg:block"
-          style={{
-            background:
-              "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E3E3E5 25%, #96979A 60%, #4A4B4E 88%, #C4C4C6 100%)",
+              "radial-gradient(circle at 30% 28%, #FFF6D6 0%, #F5BA4B 28%, #C86E18 68%, #6E3209 100%)",
           }}
           aria-hidden="true"
         />
 
-        <Container className="relative z-10 flex items-center justify-center gap-8 lg:justify-between lg:gap-10">
-          {/* Left floating terracotta cookware medallion (desktop) */}
-          <div className="hidden shrink-0 flex-col items-center lg:flex">
-            <div className="overflow-hidden rounded-t-full border-[3px] border-white bg-[#FAF7F2] p-1.5 shadow-[0_24px_54px_rgba(58,36,18,0.20)] transition-transform duration-700 hover:-translate-y-2">
-              <img
-                src="/branding/heritage-pot.jpg"
-                alt="Handcrafted terracotta cookware"
-                className="h-52 w-40 rounded-t-full object-cover object-center"
-              />
-            </div>
-          </div>
+        {/* Left floating terracotta clay sphere */}
+        <div
+          className="animate-float-drift pointer-events-none absolute bottom-12 left-[16%] h-7 w-7 rounded-full shadow-[0_10px_20px_rgba(94,47,26,0.26)] sm:h-10 sm:w-10"
+          style={{
+            background:
+              "radial-gradient(circle at 32% 28%, #F0B693 0%, #B66D48 40%, #5E2F1A 95%)",
+          }}
+          aria-hidden="true"
+        />
 
-          {/* Center headline & CTA */}
+        {/* Left floating small clay pot silhouette */}
+        <svg
+          viewBox="0 0 64 64"
+          className="animate-float-drift pointer-events-none absolute left-[22%] top-[28%] hidden h-12 w-12 text-[#794823]/70 sm:block"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M23 12h18a2 2 0 0 1 0 4h-2v6l6 8c4 5 4 14 0 19-3 4-7 6-13 6s-10-2-13-6c-4-5-4-14 0-19l6-8v-6h-2a2 2 0 0 1 0-4Z" />
+          <path d="M18 35c7 3 21 3 28 0" stroke="#FAF4EA" strokeWidth="1.8" fill="none" />
+        </svg>
+
+        {/* Sparkling 4-point gold stars */}
+        <svg
+          viewBox="0 0 24 24"
+          className="animate-pulse pointer-events-none absolute left-[14%] top-[48%] h-5 w-5 text-[#B89A60] sm:h-6 sm:w-6"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8L12 1z" />
+        </svg>
+        <svg
+          viewBox="0 0 24 24"
+          className="animate-pulse pointer-events-none absolute right-[15%] top-[26%] h-4 w-4 text-[#794823] sm:h-6 sm:w-6"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8L12 1z" />
+        </svg>
+        <svg
+          viewBox="0 0 24 24"
+          className="animate-pulse pointer-events-none absolute bottom-16 right-[26%] hidden h-4 w-4 text-[#E8B85C] sm:block"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8L12 1z" />
+        </svg>
+
+        {/* Right floating chrome metallic sphere */}
+        <div
+          className="animate-float-drift pointer-events-none absolute right-[7%] top-14 h-10 w-10 rounded-full shadow-[0_14px_28px_rgba(33,29,22,0.22)] sm:right-[10%] sm:h-16 sm:w-16"
+          style={{
+            background:
+              "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E5E5E7 24%, #9A9B9E 58%, #4F5053 84%, #C8C8CA 100%)",
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Right floating amber clay ball */}
+        <div
+          className="animate-float-slow pointer-events-none absolute bottom-10 right-[14%] h-8 w-8 rounded-full shadow-[0_12px_24px_rgba(140,72,18,0.28)] sm:h-12 sm:w-12"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 28%, #FFF4CC 0%, #EFA733 32%, #B55B10 72%, #5C2805 100%)",
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Right floating small terracotta pot silhouette */}
+        <svg
+          viewBox="0 0 64 64"
+          className="animate-float-slow pointer-events-none absolute bottom-[34%] right-[22%] hidden h-11 w-11 text-[#B66D48]/75 sm:block"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M24 14h16a2 2 0 0 1 0 4h-1v4l8 11c3 5 3 13-1 18-3 4-8 5-14 5s-11-1-14-5c-4-5-4-13-1-18l8-11v-4h-1a2 2 0 0 1 0-4Z" />
+          <path d="M19 38c8 3 18 3 26 0" stroke="#FAF4EA" strokeWidth="1.8" fill="none" />
+        </svg>
+
+        <Container className="relative z-10 flex flex-col items-center text-center">
           <div className="flex max-w-2xl flex-col items-center text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#794823]">
               Handcrafted in Tamil Nadu
@@ -69,19 +127,6 @@ export function FeaturedCollection() {
                 Shop Now
               </Button>
             </Link>
-          </div>
-
-          {/* Right spinning realistic potter's wheel medallion (desktop) */}
-          <div className="hidden shrink-0 flex-col items-center lg:flex">
-            <div className="relative h-48 w-48 overflow-hidden rounded-full border-[3px] border-white bg-[#211D16] p-1 shadow-[0_24px_54px_rgba(58,36,18,0.22)]">
-              <div className="h-full w-full overflow-hidden rounded-full border border-[#B89A60]/70">
-                <img
-                  src="/branding/manual-wheel.jpg"
-                  alt="Traditional Tamil Nadu manual potter's wheel"
-                  className="h-full w-full animate-[spin_18s_linear_infinite] scale-[1.35] object-cover object-[50%_62%]"
-                />
-              </div>
-            </div>
           </div>
         </Container>
       </section>
