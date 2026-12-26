@@ -23,6 +23,14 @@ export function SiteFooter() {
         aria-hidden="true"
       />
 
+      {/* Monumental subtle editorial watermark layered behind content */}
+      <div
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden font-serif text-[22vw] font-bold leading-none tracking-[0.22em] text-[#E8B85C]/[0.05]"
+        aria-hidden="true"
+      >
+        ZAHRA
+      </div>
+
       <Container className="relative z-10 py-14 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]">
           {/* Brand identity with slow-rotating antique gold halo */}
@@ -139,14 +147,6 @@ export function SiteFooter() {
           <p className="font-serif italic text-[#FFE1B0]/70">Handcrafted in Tamil Nadu</p>
         </div>
       </Container>
-
-      {/* Monumental subtle editorial watermark */}
-      <div
-        className="pointer-events-none select-none overflow-hidden text-center font-serif text-[20vw] font-bold leading-[0.72] tracking-[0.22em] text-[#E8B85C]/[0.045]"
-        aria-hidden="true"
-      >
-        ZAHRA
-      </div>
     </footer>
   );
 }
