@@ -323,7 +323,7 @@ export function PotterySequenceHero() {
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
         {/* Full-bleed visual stage with extra top clearance for the vase rim */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-6 sm:top-10"
+          className="pointer-events-none absolute inset-x-0 -top-2 bottom-8 sm:-top-2 sm:bottom-12"
           aria-hidden="true"
         >
           {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
@@ -342,7 +342,7 @@ export function PotterySequenceHero() {
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(to bottom, ${posterBg} 0%, transparent 14%, transparent 78%, ${posterBg} 100%)`,
+              background: `linear-gradient(to bottom, ${posterBg} 0%, transparent 10%, transparent 92%, ${posterBg} 100%)`,
             }}
           />
           <div
@@ -355,7 +355,7 @@ export function PotterySequenceHero() {
 
         {/* Subtle bottom scrim for crisp ivory editorial typography */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/60 via-black/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
           aria-hidden="true"
         />
 
