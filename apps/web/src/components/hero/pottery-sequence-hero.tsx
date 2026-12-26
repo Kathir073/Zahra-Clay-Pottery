@@ -507,13 +507,6 @@ export function PotterySequenceHero() {
                 </div>
               )}
 
-              {/* Mobile Stage 1-4 side design tucked cleanly at bottom edge */}
-              {!isCenter && (
-                <div className="absolute inset-x-0 bottom-10 flex w-full justify-center sm:hidden">
-                  <HeroSideArt stageIndex={activeStage.index} />
-                </div>
-              )}
-
               {/* Mobile Stage 5 CTAs + minimal progress bar anchored cleanly at bottom */}
               <div className="flex w-full flex-col items-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:w-auto sm:flex-row sm:justify-end">
                 {isCenter && (
