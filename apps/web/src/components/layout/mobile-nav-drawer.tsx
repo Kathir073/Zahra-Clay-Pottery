@@ -22,7 +22,7 @@ interface MobileNavigationDrawerProps {
 const NAV_ITEMS = [
   { href: "/", label: "Home", subtitle: "Studio & story", icon: Home },
   { href: "/shop", label: "Shop All Pottery", subtitle: "Browse full collection", icon: Store },
-  { href: "/#wholesale", label: "Wholesale", subtitle: "Bulk & trade orders", icon: Warehouse },
+  { href: "/wholesale", label: "Wholesale", subtitle: "Bulk & trade orders", icon: Warehouse },
   { href: "#footer", label: "Contact", subtitle: "Reach our studio", icon: Mail, isAnchor: true },
 ];
 

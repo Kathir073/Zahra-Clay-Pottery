@@ -297,3 +297,44 @@ class StoreSetting(db.Model):
     updated_at = db.Column(
         db.DateTime(timezone=True), nullable=False, default=_utcnow, onupdate=_utcnow
     )
+
+
+class WholesaleLead(db.Model):
+    """B2B wholesale quote request submitted from /wholesale."""
+
+    __tablename__ = "wholesale_leads"
+
+    id = db.Column(db.Integer, primary_key=True)
+    contact_name = db.Column(db.String(140), nullable=False)
+    company_name = db.Column(db.String(160), nullable=False)
+    phone = db.Column(db.String(32), nullable=False)
+    email = db.Column(db.String(180), nullable=False)
+    city = db.Column(db.String(120), nullable=False)
+    business_type = db.Column(db.String(60), nullable=False, default="retail")
+    items_json = db.Column(db.Text, nullable=False, default="[]")
+    notes = db.Column(db.Text, nullable=True, default="")
+    status = db.Column(
+        db.String(32), nullable=False, default="new", index=True
+    )  # new | quoted | confirmed | closed
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
+
+    def to_dict(self) -> dict[str, object]:
+        import json
+
+        try:
+            items = json.loads(self.items_json or "[]")
+        except ValueError:
+            items = []
+        return {
+            "id": self.id,
+            "contact_name": self.contact_name,
+            "company_name": self.company_name,
+            "phone": self.phone,
+            "email": self.email,
+            "city": self.city,
+            "business_type": self.business_type,
+            "items": items,
+            "notes": self.notes or "",
+            "status": self.status,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+        }

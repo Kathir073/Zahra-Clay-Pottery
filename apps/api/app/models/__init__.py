@@ -10,6 +10,7 @@ from app.models.commerce import (
     PaymentRecord,
     ReturnRequest,
     StoreSetting,
+    WholesaleLead,
 )
 from app.models.product import InventoryMovement, Product
 from app.models.user import User
@@ -27,4 +28,5 @@ __all__ = [
     "ReturnRequest",
     "StoreSetting",
     "User",
+    "WholesaleLead",
 ]

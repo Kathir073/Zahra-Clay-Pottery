@@ -68,7 +68,7 @@ export function SiteFooter() {
               {[
                 { href: "/", label: "Home" },
                 { href: "/shop", label: "Shop All Pottery" },
-                { href: "/#wholesale", label: "Wholesale" },
+                { href: "/wholesale", label: "Wholesale" },
                 { href: "/checkout", label: "Checkout" },
               ].map((link) => (
                 <li key={link.href}>
