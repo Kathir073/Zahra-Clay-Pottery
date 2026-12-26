@@ -412,11 +412,7 @@ export function PotterySequenceHero() {
 
               <div
                 key={activeStage.id}
-                className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${
-                  isCenter
-                    ? "max-w-md rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(20,14,10,0.62)_0%,rgba(20,14,10,0.28)_55%,transparent_82%)] px-6 py-6 sm:max-w-lg sm:px-10 sm:py-8"
-                    : ""
-                } ${positionClass}`}
+                className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${positionClass}`}
               >
                 {/* Kolam-inspired decorative motif (no numbers) */}
                 <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5 sm:gap-2.5" aria-hidden="true">
@@ -443,7 +439,7 @@ export function PotterySequenceHero() {
                 <h1
                   className={`font-serif text-[26px] font-semibold leading-[1.12] tracking-wide sm:text-5xl ${
                     isCenter
-                      ? "text-[#FFF8E7] drop-shadow-[0_2px_14px_rgba(33,29,22,0.88)]"
+                      ? "text-[#FFF8E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.95)]"
                       : "text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)]"
                   }`}
                 >
