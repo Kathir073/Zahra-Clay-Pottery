@@ -201,27 +201,6 @@ export default function WholesalePage() {
         </Container>
       </section>
 
-      {/* Who We Supply */}
-      <section className="border-b border-sand/60 bg-porcelain py-12 sm:py-16">
-        <Container>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SECTORS.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.title}
-                  className="rounded-sm border border-sand/70 bg-ivory p-5 transition-colors hover:border-clay"
-                >
-                  <Icon className="h-5 w-5 text-clay" />
-                  <h2 className="mt-3 font-serif text-xl font-medium text-earth">{s.title}</h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{s.text}</p>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
       {/* Price-Free Wholesale Catalogue */}
       <section id="wholesale-catalogue" className="py-14 sm:py-20">
         <Container>
