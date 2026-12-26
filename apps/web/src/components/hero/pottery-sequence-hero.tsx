@@ -340,13 +340,13 @@ export function PotterySequenceHero() {
 
           {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-[34%] flex justify-center transition-opacity duration-500 sm:top-[30%]"
+            className="pointer-events-none absolute inset-x-0 top-[56%] flex justify-center transition-opacity duration-500 sm:top-[26%]"
             style={{ opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0 }}
           >
             <img
               src="/branding/zahra-logo.png"
               alt="ZAHRA Clay Pottery"
-              className="w-52 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-80"
+              className="w-72 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-[540px] lg:w-[640px]"
             />
           </div>
 
