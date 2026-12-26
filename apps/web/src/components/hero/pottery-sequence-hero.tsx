@@ -375,44 +375,56 @@ export function PotterySequenceHero() {
           </a>
         </div>
 
-        {/* Dynamic alternating stage overlay (left -> right -> left -> right -> center) */}
+        {/* Dynamic stage overlay: vertically centered on sides (desktop), crisp ivory card (mobile) */}
         {(() => {
           const isRight = activeStage.index === 2 || activeStage.index === 4;
           const isCenter = activeStage.index === 5;
-          const alignClass = isCenter
-            ? "items-center text-center mx-auto"
-            : isRight
-              ? "items-end text-right ml-auto"
-              : "items-start text-left mr-auto";
           const darkAccent =
             activeStage.index === 1
-              ? "#A83232" // Kumkum Red
+              ? "#A83232"
               : activeStage.index === 2
-                ? "#526B39" // Banana Leaf Green
+                ? "#526B39"
                 : activeStage.index === 3
-                  ? "#782D3C" // Deep Maroon
+                  ? "#782D3C"
                   : activeStage.index === 4
-                    ? "#176B87" // Peacock Blue
-                    : "#782D3C"; // Deep Maroon
+                    ? "#176B87"
+                    : "#782D3C";
+
+          const positionClass = isCenter
+            ? "sm:items-center sm:text-center sm:mx-auto"
+            : isRight
+              ? "sm:items-end sm:text-right sm:ml-auto"
+              : "sm:items-start sm:text-left sm:mr-auto";
 
           return (
-            <div className="relative z-10 flex w-full flex-col gap-5 px-6 pb-8 sm:px-12 sm:pb-12">
+            <div className="relative z-10 flex w-full flex-1 flex-col justify-end px-4 pb-6 sm:justify-center sm:px-12 sm:pb-0">
               <div
                 key={activeStage.id}
-                className={`animate-hero-stage flex max-w-xl flex-col ${alignClass}`}
+                className={`animate-hero-stage mx-auto flex w-full max-w-md flex-col items-center rounded-sm border border-[#B89A60]/40 bg-[#FFF8E7]/90 px-5 py-4 text-center shadow-sm backdrop-blur-md sm:mx-0 sm:max-w-sm sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none ${positionClass}`}
               >
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="h-[2px] w-6" style={{ backgroundColor: darkAccent }} />
-                  <span
-                    className="text-xs font-semibold tracking-[0.18em] uppercase"
+                {/* Kolam-inspired decorative motif (no numbers) */}
+                <div className="mb-2.5 flex items-center gap-2.5" aria-hidden="true">
+                  <span className="h-[1.5px] w-7" style={{ backgroundColor: darkAccent }} />
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="shrink-0"
                     style={{ color: darkAccent }}
                   >
-                    0{activeStage.index} / 05
-                  </span>
-                  <span className="h-[2px] w-6" style={{ backgroundColor: darkAccent }} />
+                    <path
+                      d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      fill="currentColor"
+                      fillOpacity="0.18"
+                    />
+                  </svg>
+                  <span className="h-[1.5px] w-7" style={{ backgroundColor: darkAccent }} />
                 </div>
 
-                <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-wide text-[#211D16] drop-shadow-[0_2px_12px_rgba(255,248,231,0.9)] sm:text-6xl">
+                <h1 className="font-serif text-3xl font-semibold leading-[1.1] tracking-wide text-[#211D16] sm:text-5xl sm:drop-shadow-[0_2px_12px_rgba(255,248,231,0.95)]">
                   {activeStage.accentWord &&
                   activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
@@ -428,28 +440,28 @@ export function PotterySequenceHero() {
                 </h1>
 
                 <p
-                  className="mt-2.5 text-base font-semibold drop-shadow-[0_1px_8px_rgba(255,248,231,0.9)] sm:text-lg"
+                  className="mt-2 text-sm font-semibold sm:text-lg sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
                   style={{ color: darkAccent }}
                 >
                   {activeStage.tamil}
                 </p>
 
-                <p className="mt-2 max-w-md text-sm font-medium leading-relaxed text-[#211D16]/90 drop-shadow-[0_1px_8px_rgba(255,248,231,0.9)] sm:text-base">
+                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#211D16]/85 sm:text-sm sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]">
                   {activeStage.description}
                 </p>
 
                 {isCenter && (
-                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                  <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
                     <a href="#collection">
-                      <Button variant="primary" size="lg">
+                      <Button variant="primary" size="md">
                         Explore Collection
                       </Button>
                     </a>
                     <a href="/shop">
                       <Button
                         variant="outline"
-                        size="lg"
-                        className="border-[#211D16]/50 bg-[#FFF8E7]/75 text-[#211D16] backdrop-blur-sm hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
+                        size="md"
+                        className="border-[#211D16]/50 bg-[#FFF8E7] text-[#211D16] hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
                       >
                         Our Story
                       </Button>
@@ -458,8 +470,8 @@ export function PotterySequenceHero() {
                 )}
               </div>
 
-              {/* Minimal high-contrast progress bar */}
-              <div className="flex w-full items-center justify-end gap-3">
+              {/* Minimal high-contrast progress bar anchored at bottom */}
+              <div className="mt-4 flex w-full items-center justify-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:mt-0 sm:w-auto sm:justify-end">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#211D16]/85">
                   {loadPct < 15
                     ? `Preparing the craft... ${loadPct}%`
@@ -467,7 +479,7 @@ export function PotterySequenceHero() {
                       ? "Scroll to create"
                       : `${progressPct}%`}
                 </span>
-                <div className="h-[3px] w-32 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-48">
+                <div className="h-[3px] w-28 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-44">
                   <div
                     className="h-full transition-[width] duration-150"
                     style={{ width: `${progressPct}%`, backgroundColor: darkAccent }}
