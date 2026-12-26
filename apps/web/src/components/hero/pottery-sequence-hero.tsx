@@ -404,7 +404,11 @@ export function PotterySequenceHero() {
 
           return (
             <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:flex-row sm:items-center sm:justify-between sm:px-14 sm:pb-0 sm:pt-0">
-              {!isCenter && isRight && <HeroSideArt stageIndex={activeStage.index} />}
+              {!isCenter && isRight && (
+                <div className="hidden sm:flex">
+                  <HeroSideArt stageIndex={activeStage.index} />
+                </div>
+              )}
 
               <div
                 key={activeStage.id}
@@ -497,7 +501,18 @@ export function PotterySequenceHero() {
                 )}
               </div>
 
-              {!isCenter && !isRight && <HeroSideArt stageIndex={activeStage.index} />}
+              {!isCenter && !isRight && (
+                <div className="hidden sm:flex">
+                  <HeroSideArt stageIndex={activeStage.index} />
+                </div>
+              )}
+
+              {/* Mobile Stage 1-4 side design placed cleanly at bottom */}
+              {!isCenter && (
+                <div className="flex w-full justify-center sm:hidden">
+                  <HeroSideArt stageIndex={activeStage.index} />
+                </div>
+              )}
 
               {/* Mobile Stage 5 CTAs + minimal progress bar anchored cleanly at bottom */}
               <div className="flex w-full flex-col items-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:w-auto sm:flex-row sm:justify-end">

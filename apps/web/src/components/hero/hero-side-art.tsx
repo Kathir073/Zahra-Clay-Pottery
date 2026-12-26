@@ -8,7 +8,7 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
   return (
     <div
       key={`art-${stageIndex}`}
-      className="animate-hero-stage pointer-events-none hidden sm:flex sm:w-64 sm:shrink-0 sm:flex-col sm:items-center sm:justify-center lg:w-72"
+      className="animate-hero-stage pointer-events-none flex origin-bottom scale-[0.72] flex-col items-center justify-center sm:w-64 sm:shrink-0 sm:scale-100 lg:w-72"
       aria-hidden="true"
     >
       {/* Stage 1: Pure Clay Card over soft animated clay-ripple & terracotta vessel backdrop */}
