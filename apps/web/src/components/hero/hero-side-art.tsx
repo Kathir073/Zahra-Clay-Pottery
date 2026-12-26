@@ -79,25 +79,25 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
         </div>
       )}
 
-      {/* Stage 3: Realistic Manual Potter's Wheel Portrait Medallion (Deep Maroon) */}
+      {/* Stage 3: Spinning Realistic Manual Potter's Wheel (edge-to-edge circular crop) */}
       {stageIndex === 3 && (
-        <div className="flex flex-col items-center">
-          <div className="relative overflow-hidden rounded-t-full border-2 border-[#782D3C]/50 bg-[#FFF8E7]/90 p-2 shadow-[0_20px_50px_rgba(120,45,60,0.22)] backdrop-blur-sm">
-            <div className="overflow-hidden rounded-t-full border border-[#B89A60]/60">
+        <div className="flex flex-col items-center gap-3">
+          <div className="relative h-52 w-52 overflow-hidden rounded-full border-[3px] border-[#782D3C] bg-[#211D16] p-1 shadow-[0_18px_46px_rgba(120,45,60,0.25)]">
+            <div className="h-full w-full overflow-hidden rounded-full border border-[#B89A60]">
               <img
                 src="/branding/manual-wheel.jpg"
-                alt="Traditional Tamil Nadu manual wooden potter's wheel"
-                className="h-52 w-44 object-cover object-center transition-transform duration-700 hover:scale-105"
+                alt="Traditional Tamil Nadu manual wooden potter's wheel spinning"
+                className="h-full w-full animate-[spin_16s_linear_infinite] scale-[1.35] object-cover object-[50%_62%]"
               />
             </div>
-            <div className="bg-[#FFF8E7]/95 px-3 py-2.5 text-center">
-              <p className="font-serif text-xl font-semibold italic leading-none text-[#782D3C]">
-                Hand-Turned
-              </p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#211D16]/75">
-                Traditional Wheel Craft
-              </p>
-            </div>
+          </div>
+          <div className="rounded-full bg-[#FFF8E7]/90 px-4 py-1 text-center shadow-sm backdrop-blur-sm">
+            <p className="font-serif text-xl font-semibold italic leading-none text-[#782D3C]">
+              Hand-Turned
+            </p>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#211D16]/75">
+              Traditional Wheel Craft
+            </p>
           </div>
         </div>
       )}
