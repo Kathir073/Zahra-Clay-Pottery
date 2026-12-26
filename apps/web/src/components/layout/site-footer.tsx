@@ -28,7 +28,7 @@ export function SiteFooter() {
         ZAHRA
       </div>
 
-      <Container className="relative z-10 py-14 sm:py-16">
+      <Container className="relative z-10 pb-24 pt-14 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]">
           {/* Brand identity with slow-rotating antique gold halo */}
           <div className="space-y-4">

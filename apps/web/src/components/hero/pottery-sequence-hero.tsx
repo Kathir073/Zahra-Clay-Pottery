@@ -494,7 +494,7 @@ export function PotterySequenceHero() {
                       <Button
                         variant="outline"
                         size="md"
-                        className="border-[#211D16]/50 bg-[#FFF8E7] text-[#211D16] hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
+                        className="border-[#FFF8E7] bg-[#FFF8E7] text-[#211D16] shadow-md hover:border-[#E8B85C] hover:bg-[#E8B85C] hover:text-[#211D16]"
                       >
                         Our Story
                       </Button>

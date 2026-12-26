@@ -189,13 +189,12 @@ export default function WholesalePage() {
               </Button>
             </a>
             <a href="#quote-form">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-[#E8B85C]/50 text-[#FFF8E7] hover:bg-[#E8B85C] hover:text-[#211D16]"
+              <button
+                type="button"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[#E8B85C] bg-transparent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF8E7] transition-colors hover:bg-[#E8B85C] hover:text-[#211D16]"
               >
                 Request a Quote
-              </Button>
+              </button>
             </a>
           </div>
         </Container>
@@ -227,7 +226,7 @@ export default function WholesalePage() {
           </div>
 
           {/* Category filter pills */}
-          <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
+          <div className="mt-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.slug}
