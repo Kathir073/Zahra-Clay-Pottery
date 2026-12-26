@@ -57,10 +57,10 @@ describe("pottery-sequence", () => {
 
   it("covers all 5 editorial storytelling stages", () => {
     expect(SEQUENCE_STAGES).toHaveLength(5);
-    expect(getSequenceStage(0.05).id).toBe("empty-wheel");
-    expect(getSequenceStage(0.25).id).toBe("raw-clay");
-    expect(getSequenceStage(0.45).id).toBe("formation");
-    expect(getSequenceStage(0.7).id).toBe("construction");
-    expect(getSequenceStage(0.95).id).toBe("final-vase");
+    expect(getSequenceStage(0.05).id).toBe("our-earth");
+    expect(getSequenceStage(0.25).id).toBe("natural-clay");
+    expect(getSequenceStage(0.45).id).toBe("craftsmanship");
+    expect(getSequenceStage(0.7).id).toBe("our-tradition");
+    expect(getSequenceStage(0.95).id).toBe("your-home");
   });
 });
