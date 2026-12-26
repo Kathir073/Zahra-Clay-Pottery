@@ -361,76 +361,122 @@ export function PotterySequenceHero() {
 
         {/* Top bar */}
         <div className="relative z-10 flex items-center justify-between px-6 pt-5 sm:px-10">
-          <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-ivory/85">
-            {activeStage.label}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="h-[2px] w-7 bg-[#782D3C]" aria-hidden="true" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#211D16] drop-shadow-[0_1px_6px_rgba(255,248,231,0.9)]">
+              {activeStage.label}
+            </span>
+          </div>
           <a
-            href="#craft"
-            className="rounded-full border border-ivory/35 bg-black/25 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
+            href="#collection"
+            className="rounded-full border border-[#211D16]/35 bg-[#FFF8E7]/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#211D16] backdrop-blur-sm transition-colors hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
           >
             Skip to Collection
           </a>
         </div>
 
-        {/* Bottom editorial overlay */}
-        <div className="relative z-10 flex flex-col items-start justify-between gap-6 px-6 pb-8 sm:flex-row sm:items-end sm:px-10 sm:pb-12">
-          <div className="max-w-lg text-[#FFF8E7]">
-            <h1 className="font-serif text-3xl font-medium leading-tight tracking-wide sm:text-5xl">
-              {activeStage.accentWord && activeStage.heading.includes(activeStage.accentWord) ? (
-                <>
-                  {activeStage.heading.split(activeStage.accentWord)[0]}
-                  <span className="italic" style={{ color: activeStage.accentColor || "#E8B85C" }}>
-                    {activeStage.accentWord}
-                  </span>
-                  {activeStage.heading.split(activeStage.accentWord)[1]}
-                </>
-              ) : (
-                activeStage.heading
-              )}
-            </h1>
-            <p className="mt-2 font-sans text-sm text-[#FFE1B0] sm:text-base">
-              {activeStage.tamil}
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-ivory/80 sm:mt-3 sm:text-sm">
-              {activeStage.description}
-            </p>
-            {activeStage.index === 5 && (
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href="#craft">
-                  <Button variant="primary" size="md">
-                    Explore Collection
-                  </Button>
-                </a>
-                <a href="#palette">
-                  <Button
-                    variant="outline"
-                    size="md"
-                    className="border-ivory/50 text-ivory hover:border-gold hover:text-gold"
-                  >
-                    Discover Our Story
-                  </Button>
-                </a>
-              </div>
-            )}
-          </div>
+        {/* Dynamic alternating stage overlay (left -> right -> left -> right -> center) */}
+        {(() => {
+          const isRight = activeStage.index === 2 || activeStage.index === 4;
+          const isCenter = activeStage.index === 5;
+          const alignClass = isCenter
+            ? "items-center text-center mx-auto"
+            : isRight
+              ? "items-end text-right ml-auto"
+              : "items-start text-left mr-auto";
+          const darkAccent =
+            activeStage.index === 1
+              ? "#A83232" // Kumkum Red
+              : activeStage.index === 2
+                ? "#526B39" // Banana Leaf Green
+                : activeStage.index === 3
+                  ? "#782D3C" // Deep Maroon
+                  : activeStage.index === 4
+                    ? "#176B87" // Peacock Blue
+                    : "#782D3C"; // Deep Maroon
 
-          {/* Subtle progress & loading indicator */}
-          <div className="flex w-full items-center gap-3 sm:w-48 sm:flex-col sm:items-end sm:gap-2">
-            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-ivory/75">
-              {loadPct < 15
-                ? `Preparing the craft... ${loadPct}%`
-                : progressPct === 0
-                  ? "Scroll to create"
-                  : `${progressPct}%`}
-            </span>
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-ivory/25 sm:w-full">
+          return (
+            <div className="relative z-10 flex w-full flex-col gap-5 px-6 pb-8 sm:px-12 sm:pb-12">
               <div
-                className="h-full bg-gold transition-[width] duration-100"
-                style={{ width: `${progressPct}%` }}
-              />
+                key={activeStage.id}
+                className={`animate-hero-stage flex max-w-xl flex-col ${alignClass}`}
+              >
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-[2px] w-6" style={{ backgroundColor: darkAccent }} />
+                  <span
+                    className="text-xs font-semibold tracking-[0.18em] uppercase"
+                    style={{ color: darkAccent }}
+                  >
+                    0{activeStage.index} / 05
+                  </span>
+                  <span className="h-[2px] w-6" style={{ backgroundColor: darkAccent }} />
+                </div>
+
+                <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-wide text-[#211D16] drop-shadow-[0_2px_12px_rgba(255,248,231,0.9)] sm:text-6xl">
+                  {activeStage.accentWord &&
+                  activeStage.heading.includes(activeStage.accentWord) ? (
+                    <>
+                      {activeStage.heading.split(activeStage.accentWord)[0]}
+                      <span className="italic" style={{ color: darkAccent }}>
+                        {activeStage.accentWord}
+                      </span>
+                      {activeStage.heading.split(activeStage.accentWord)[1]}
+                    </>
+                  ) : (
+                    activeStage.heading
+                  )}
+                </h1>
+
+                <p
+                  className="mt-2.5 text-base font-semibold drop-shadow-[0_1px_8px_rgba(255,248,231,0.9)] sm:text-lg"
+                  style={{ color: darkAccent }}
+                >
+                  {activeStage.tamil}
+                </p>
+
+                <p className="mt-2 max-w-md text-sm font-medium leading-relaxed text-[#211D16]/90 drop-shadow-[0_1px_8px_rgba(255,248,231,0.9)] sm:text-base">
+                  {activeStage.description}
+                </p>
+
+                {isCenter && (
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <a href="#collection">
+                      <Button variant="primary" size="lg">
+                        Explore Collection
+                      </Button>
+                    </a>
+                    <a href="/shop">
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        className="border-[#211D16]/50 bg-[#FFF8E7]/75 text-[#211D16] backdrop-blur-sm hover:border-[#782D3C] hover:bg-[#782D3C] hover:text-[#FFF8E7]"
+                      >
+                        Our Story
+                      </Button>
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              {/* Minimal high-contrast progress bar */}
+              <div className="flex w-full items-center justify-end gap-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#211D16]/85">
+                  {loadPct < 15
+                    ? `Preparing the craft... ${loadPct}%`
+                    : progressPct === 0
+                      ? "Scroll to create"
+                      : `${progressPct}%`}
+                </span>
+                <div className="h-[3px] w-32 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-48">
+                  <div
+                    className="h-full transition-[width] duration-150"
+                    style={{ width: `${progressPct}%`, backgroundColor: darkAccent }}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          );
+        })()}
       </div>
     </section>
   );
