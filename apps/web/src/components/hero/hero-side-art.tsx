@@ -2,16 +2,13 @@
 
 interface HeroSideArtProps {
   stageIndex: number;
-  side: "left" | "right";
 }
 
-export function HeroSideArt({ stageIndex, side }: HeroSideArtProps) {
-  const posClass = side === "left" ? "sm:left-[6%] lg:left-[8%]" : "sm:right-[6%] lg:right-[8%]";
-
+export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
   return (
     <div
       key={`art-${stageIndex}`}
-      className={`animate-hero-stage pointer-events-none hidden sm:flex sm:w-64 sm:flex-col sm:items-center sm:justify-center sm:absolute sm:top-1/2 sm:-translate-y-1/2 lg:w-72 ${posClass}`}
+      className="animate-hero-stage pointer-events-none hidden sm:flex sm:w-64 sm:shrink-0 sm:flex-col sm:items-center sm:justify-center lg:w-72"
       aria-hidden="true"
     >
       {/* Stage 1: Architectural Tamil Nadu Origin Seal (Kumkum Red) */}

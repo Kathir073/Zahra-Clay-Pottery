@@ -403,14 +403,8 @@ export function PotterySequenceHero() {
                   : { title: "Timeless Craft", sub: "Traditional village heritage" };
 
           return (
-            <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:justify-center sm:px-12 sm:pb-0 sm:pt-0">
-              {/* Bespoke luxury opposite-side editorial art per stage (desktop) */}
-              {!isCenter && (
-                <HeroSideArt
-                  stageIndex={activeStage.index}
-                  side={isRight ? "left" : "right"}
-                />
-              )}
+            <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:flex-row sm:items-center sm:justify-between sm:px-14 sm:pb-0 sm:pt-0">
+              {!isCenter && isRight && <HeroSideArt stageIndex={activeStage.index} />}
 
               <div
                 key={activeStage.id}
@@ -483,6 +477,8 @@ export function PotterySequenceHero() {
                   </div>
                 )}
               </div>
+
+              {!isCenter && !isRight && <HeroSideArt stageIndex={activeStage.index} />}
 
               {/* Mobile Stage 5 CTAs + minimal progress bar anchored cleanly at bottom */}
               <div className="flex w-full flex-col items-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:w-auto sm:flex-row sm:justify-end">
