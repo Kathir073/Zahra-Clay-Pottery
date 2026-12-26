@@ -46,22 +46,22 @@ export function DepthShowcase() {
     >
       {/* Floating minimal spheres inspired by studio depth compositions */}
       <div
-        className="pointer-events-none absolute left-[6%] top-[18%] h-8 w-8 rounded-full bg-gradient-to-br from-[#F3D999] via-[#E8B85C] to-[#9E6E24] opacity-85 shadow-lg transition-transform duration-150 ease-out will-change-transform sm:left-[10%] sm:top-[22%] sm:h-16 sm:w-16"
+        className="pointer-events-none absolute left-[6%] top-[18%] h-8 w-8 rounded-full bg-gradient-to-br from-[#F7EFE2] via-[#D2BCA3] to-[#8C7055] opacity-90 shadow-md transition-transform duration-150 ease-out will-change-transform sm:left-[10%] sm:top-[22%] sm:h-16 sm:w-16"
         style={{ transform: `translate3d(0, ${offset * -48}px, 0)` }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-[6%] top-[24%] h-7 w-7 rounded-full bg-gradient-to-br from-[#E7A27A] via-[#B66D48] to-[#5E2F1A] opacity-85 shadow-lg transition-transform duration-150 ease-out will-change-transform sm:right-[12%] sm:top-[28%] sm:h-14 sm:w-14"
+        className="pointer-events-none absolute right-[6%] top-[24%] h-7 w-7 rounded-full bg-gradient-to-br from-[#E2C9AE] via-[#9C6C49] to-[#4A2E1B] opacity-90 shadow-md transition-transform duration-150 ease-out will-change-transform sm:right-[12%] sm:top-[28%] sm:h-14 sm:w-14"
         style={{ transform: `translate3d(0, ${offset * 40}px, 0)` }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-[28%] left-[8%] hidden h-6 w-6 rounded-full bg-gradient-to-br from-[#EFE4D3] via-[#D2BCA3] to-[#8C7055] opacity-85 shadow-md transition-transform duration-150 ease-out will-change-transform sm:block sm:h-10 sm:w-10"
+        className="pointer-events-none absolute bottom-[28%] left-[8%] hidden h-6 w-6 rounded-full bg-gradient-to-br from-[#FAF7F2] via-[#E3D5C1] to-[#9E876C] opacity-85 shadow-sm transition-transform duration-150 ease-out will-change-transform sm:block sm:h-10 sm:w-10"
         style={{ transform: `translate3d(0, ${offset * 32}px, 0)` }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-[22%] right-[8%] hidden h-7 w-7 rounded-full bg-gradient-to-br from-[#F5C77B] via-[#C8843B] to-[#6E3D16] opacity-85 shadow-md transition-transform duration-150 ease-out will-change-transform sm:block sm:h-12 sm:w-12"
+        className="pointer-events-none absolute bottom-[18%] right-[8%] hidden h-7 w-7 rounded-full bg-gradient-to-br from-[#EFE3D0] via-[#B89A60] to-[#6E5631] opacity-85 shadow-sm transition-transform duration-150 ease-out will-change-transform sm:block sm:h-12 sm:w-12"
         style={{ transform: `translate3d(0, ${offset * -36}px, 0)` }}
         aria-hidden="true"
       />
@@ -100,7 +100,7 @@ export function DepthShowcase() {
           Timeless Form &amp; Earth
         </p>
         <h2 className="mt-2 font-serif text-3xl font-medium text-[#211D16] sm:text-5xl">
-          Crafted for <span className="italic text-[#782D3C]">Everyday</span> Luxury
+          Crafted for <span className="italic text-[#794823]">Everyday</span> Luxury
         </h2>
         <Link href="/shop" className="mt-6">
           <Button variant="primary" size="lg">

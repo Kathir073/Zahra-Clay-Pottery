@@ -378,16 +378,7 @@ export function PotterySequenceHero() {
         {(() => {
           const isRight = activeStage.index === 2 || activeStage.index === 4;
           const isCenter = activeStage.index === 5;
-          const darkAccent =
-            activeStage.index === 1
-              ? "#A83232"
-              : activeStage.index === 2
-                ? "#526B39"
-                : activeStage.index === 3
-                  ? "#782D3C"
-                  : activeStage.index === 4
-                    ? "#176B87"
-                    : "#782D3C";
+          const darkAccent = "#794823"; // Unified Natural Clay accent (calm luxury palette)
 
           const positionClass = isCenter
             ? "sm:items-center sm:text-center sm:mx-auto"

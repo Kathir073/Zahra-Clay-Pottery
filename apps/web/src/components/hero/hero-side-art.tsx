@@ -4,6 +4,10 @@ interface HeroSideArtProps {
   stageIndex: number;
 }
 
+/**
+ * Calm, unified luxury palette matching the studio cream/sandstone aesthetic:
+ * Warm Ivory (#FAF7F2) · Sandstone (#D2BCA3) · Espresso (#211D16) · Clay (#794823) · Gold (#B89A60)
+ */
 export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
   return (
     <div
@@ -11,66 +15,65 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
       className="animate-hero-stage pointer-events-none flex origin-bottom scale-[0.65] flex-col items-center justify-center sm:w-64 sm:shrink-0 sm:scale-100 lg:w-72"
       aria-hidden="true"
     >
-      {/* Stage 1: Pure Clay Card over soft animated clay-ripple & terracotta vessel backdrop */}
+      {/* Stage 1: Pure Clay Origin Card */}
       {stageIndex === 1 && (
         <div className="relative flex w-60 items-center justify-center">
-          <div className="absolute -inset-4 animate-pulse rounded-full bg-[#A83232]/10 blur-2xl" />
-          <div className="relative w-full overflow-hidden rounded-sm border border-[#A83232]/30 bg-gradient-to-br from-[#FFF8E7]/90 via-[#F8E7CE]/80 to-[#E5C5A3]/60 p-5 text-center shadow-[0_16px_44px_rgba(120,45,60,0.14)] backdrop-blur-md">
+          <div className="relative w-full overflow-hidden rounded-sm border border-[#D2BCA3] bg-[#FAF7F2]/85 p-5 text-center shadow-[0_16px_44px_rgba(33,29,22,0.08)] backdrop-blur-md">
             <svg
               viewBox="0 0 120 120"
-              className="pointer-events-none absolute -bottom-2 right-1 h-24 w-24 opacity-[0.14]"
+              className="pointer-events-none absolute -bottom-2 right-1 h-24 w-24 opacity-[0.10]"
               fill="none"
-              stroke="#A83232"
+              stroke="#794823"
               strokeWidth="1.5"
             >
               <path d="M46 18h28M50 18v14l-14 18c-7 10-7 28 0 38 6 9 14 14 24 14s18-5 24-14c7-10 7-28 0-38L70 32V18" />
               <path d="M36 62c14 6 34 6 48 0" />
               <path d="M39 74c12 4 30 4 42 0" />
             </svg>
-            <p className="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A83232]">
+            <p className="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#794823]">
               Tamil Nadu
             </p>
             <p className="relative mt-1.5 font-serif text-4xl font-semibold italic leading-none text-[#211D16]">
               Pure Clay
             </p>
-            <div className="relative mx-auto my-3 h-[1.5px] w-12 bg-[#A83232]/60" />
-            <p className="relative text-xs font-medium text-[#211D16]/85">River Soil Origin</p>
-            <p className="relative mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#A83232]/85">
+            <div className="relative mx-auto my-3 h-[1px] w-12 bg-[#B89A60]" />
+            <p className="relative text-xs font-medium text-[#211D16]/80">River Soil Origin</p>
+            <p className="relative mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#794823]/80">
               11.12° N · 78.65° E
             </p>
           </div>
         </div>
       )}
 
-      {/* Stage 2: Colourful Pure Promise Card (Terracotta · Kumkum · Banana Leaf) */}
+      {/* Stage 2: Pure Promise Card (Unified Ivory & Clay) */}
       {stageIndex === 2 && (
-        <div className="w-60 overflow-hidden rounded-sm border border-[#526B39]/30 bg-gradient-to-br from-[#FFF8E7]/95 via-[#F7EFE0]/90 to-[#E5EFE0]/85 shadow-[0_16px_44px_rgba(33,29,22,0.12)] backdrop-blur-md">
-          <div className="h-1 w-full bg-gradient-to-r from-[#E58B4B] via-[#E8B85C] to-[#526B39]" />
+        <div className="w-60 overflow-hidden rounded-sm border border-[#D2BCA3] bg-[#FAF7F2]/85 shadow-[0_16px_44px_rgba(33,29,22,0.08)] backdrop-blur-md">
+          <div className="h-[2px] w-full bg-gradient-to-r from-[#D2BCA3] via-[#B89A60] to-[#794823]" />
           <div className="p-5">
-            <div className="flex items-center justify-between border-b border-[#526B39]/20 pb-2.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#526B39]">
+            <div className="flex items-center justify-between border-b border-[#D2BCA3]/60 pb-2.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#794823]">
                 Pure Promise
               </span>
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#526B39]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B89A60]" />
             </div>
             <div className="mt-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-3xl font-semibold text-[#B65C2A]">100%</span>
-                <span className="rounded-full bg-[#E58B4B]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9A471A]">
+                <span className="font-serif text-3xl font-semibold text-[#211D16]">100%</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#794823]">
                   Natural Clay
                 </span>
               </div>
-              <div className="h-[1px] w-full bg-[#B89A60]/25" />
+              <div className="h-[1px] w-full bg-[#D2BCA3]/45" />
               <div className="flex items-center justify-between">
-                <span className="font-serif text-3xl font-semibold text-[#A83232]">0%</span>
-                <span className="rounded-full bg-[#A83232]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A83232]">
+                <span className="font-serif text-3xl font-semibold text-[#211D16]">0%</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#794823]">
                   Chemicals
                 </span>
               </div>
-              <div className="h-[1px] w-full bg-[#B89A60]/25" />
+              <div className="h-[1px] w-full bg-[#D2BCA3]/45" />
               <div className="flex items-center justify-between">
-                <span className="font-serif text-3xl font-semibold text-[#526B39]">Eco</span>
-                <span className="rounded-full bg-[#526B39]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3F552A]">
+                <span className="font-serif text-3xl font-semibold text-[#211D16]">Eco</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#794823]">
                   Earth Safe
                 </span>
               </div>
@@ -79,11 +82,11 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
         </div>
       )}
 
-      {/* Stage 3: Spinning Realistic Manual Potter's Wheel (edge-to-edge circular crop) */}
+      {/* Stage 3: Spinning Realistic Manual Potter's Wheel */}
       {stageIndex === 3 && (
         <div className="flex flex-col items-center gap-3">
-          <div className="relative h-52 w-52 overflow-hidden rounded-full border-[3px] border-[#782D3C] bg-[#211D16] p-1 shadow-[0_18px_46px_rgba(120,45,60,0.25)]">
-            <div className="h-full w-full overflow-hidden rounded-full border border-[#B89A60]">
+          <div className="relative h-52 w-52 overflow-hidden rounded-full border-2 border-[#B89A60] bg-[#211D16] p-1 shadow-[0_18px_46px_rgba(33,29,22,0.18)]">
+            <div className="h-full w-full overflow-hidden rounded-full border border-[#D2BCA3]/60">
               <img
                 src="/branding/manual-wheel.jpg"
                 alt="Traditional Tamil Nadu manual wooden potter's wheel spinning"
@@ -91,33 +94,33 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
               />
             </div>
           </div>
-          <div className="rounded-full bg-[#FFF8E7]/90 px-4 py-1 text-center shadow-sm backdrop-blur-sm">
-            <p className="font-serif text-xl font-semibold italic leading-none text-[#782D3C]">
+          <div className="rounded-full border border-[#D2BCA3]/70 bg-[#FAF7F2]/90 px-4 py-1 text-center shadow-sm backdrop-blur-sm">
+            <p className="font-serif text-xl font-semibold italic leading-none text-[#211D16]">
               Hand-Turned
             </p>
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#211D16]/75">
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#794823]">
               Traditional Wheel Craft
             </p>
           </div>
         </div>
       )}
 
-      {/* Stage 4: Arched Heritage Portrait Medallion (Peacock Blue) */}
+      {/* Stage 4: Arched Heritage Clay Cookware Portrait */}
       {stageIndex === 4 && (
         <div className="flex flex-col items-center">
-          <div className="relative overflow-hidden rounded-t-full border-2 border-[#176B87]/45 bg-[#FFF8E7]/85 p-2 shadow-[0_20px_50px_rgba(23,107,135,0.16)] backdrop-blur-sm">
-            <div className="overflow-hidden rounded-t-full border border-[#B89A60]/55">
+          <div className="relative overflow-hidden rounded-t-full border border-[#D2BCA3] bg-[#FAF7F2]/90 p-2 shadow-[0_20px_50px_rgba(33,29,22,0.14)] backdrop-blur-sm">
+            <div className="overflow-hidden rounded-t-full border border-[#B89A60]/45">
               <img
                 src="/branding/heritage-pot.jpg"
                 alt="Traditional handcrafted Tamil Nadu clay cookware pot"
                 className="h-52 w-44 object-cover object-center"
               />
             </div>
-            <div className="bg-[#FFF8E7]/95 px-3 py-2.5 text-center">
-              <p className="font-serif text-lg font-semibold leading-none text-[#176B87]">
+            <div className="bg-[#FAF7F2]/95 px-3 py-2.5 text-center">
+              <p className="font-serif text-lg font-semibold leading-none text-[#211D16]">
                 Village Heritage
               </p>
-              <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#211D16]/75">
+              <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#794823]">
                 Timeless Form
               </p>
             </div>

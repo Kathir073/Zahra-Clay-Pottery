@@ -56,7 +56,7 @@ export function InteractiveCollectionStage() {
               Interactive Showcase
             </p>
             <h2 className="mt-1.5 font-serif text-3xl font-medium text-[#211D16] sm:text-5xl">
-              Explore the <span className="italic text-[#782D3C]">Lineup.</span>
+              Explore the <span className="italic text-[#794823]">Lineup.</span>
             </h2>
           </div>
           <div className="flex items-center gap-2">

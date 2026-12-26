@@ -20,24 +20,21 @@ export function FeaturedCollection() {
 
   return (
     <>
-      {/* Seamless dark cinematic → warm ivory editorial transition */}
-      <section className="relative bg-gradient-to-b from-cinematic via-[#4e3d2f] to-ivory py-24 sm:py-32">
+      {/* Calm cream & sandstone editorial transition matching studio palette */}
+      <section className="relative bg-gradient-to-b from-[#EFE6D8] to-ivory py-20 sm:py-28">
         <Container className="flex flex-col items-center text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#E8B85C]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#794823]">
             THE ZAHRA COLLECTION
           </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-5xl font-bold leading-[1.08] tracking-wide text-[#FFF8E7] [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-6xl">
-            A Touch of <span className="italic text-[#E8B85C]">Tradition</span> in Every{" "}
-            <span className="italic text-[#FFE1B0]">Home</span>.
+          <h2 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-wide text-[#211D16] sm:text-6xl">
+            A Touch of <span className="italic text-[#794823]">Tradition</span> in Every Home.
           </h2>
-          <p className="mt-5 inline-block rounded-full border border-[#E8B85C]/45 bg-[#211D16]/45 px-5 py-1.5 text-base font-semibold tracking-wide text-[#FFE1B0] backdrop-blur-sm">
-            மண்ணின் அழகு, உங்கள் இல்லத்தில்
-          </p>
-          <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-[#FFF8E7]/90 sm:text-base">
+          <div className="my-4 h-[1px] w-16 bg-[#B89A60]" aria-hidden="true" />
+          <p className="max-w-lg text-sm leading-relaxed text-[#75685D] sm:text-base">
             Discover the beauty of clay. Find something special for your home.
           </p>
           <Link href="/shop" className="mt-8">
-            <Button variant="primary" size="lg" className="shadow-lg">
+            <Button variant="primary" size="lg">
               Shop Now
             </Button>
           </Link>
