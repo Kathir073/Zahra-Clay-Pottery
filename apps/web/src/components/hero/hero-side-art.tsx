@@ -11,26 +11,20 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
       className="animate-hero-stage pointer-events-none hidden sm:flex sm:w-64 sm:shrink-0 sm:flex-col sm:items-center sm:justify-center lg:w-72"
       aria-hidden="true"
     >
-      {/* Stage 1: Architectural Tamil Nadu Origin Seal (Kumkum Red) */}
+      {/* Stage 1: Clean Editorial Pure Clay Origin Card (Kumkum Red) */}
       {stageIndex === 1 && (
-        <div className="relative flex h-56 w-56 flex-col items-center justify-center">
-          <div className="absolute inset-0 animate-[spin_28s_linear_infinite] rounded-full border border-dashed border-[#A83232]/45" />
-          <div className="absolute inset-3 rounded-full border border-[#A83232]/25" />
-          <div className="relative flex h-40 w-40 flex-col items-center justify-center rounded-full bg-[#FFF8E7]/70 px-4 text-center shadow-[0_12px_40px_rgba(168,50,50,0.12)] backdrop-blur-sm">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A83232]">
-              Tamil Nadu
-            </span>
-            <span className="mt-1 font-serif text-3xl font-semibold italic leading-none text-[#211D16]">
-              Pure Clay
-            </span>
-            <span className="my-2 h-[1px] w-10 bg-[#A83232]/60" />
-            <span className="font-mono text-[10px] tracking-[0.16em] text-[#211D16]/75">
-              11.12° N · 78.65° E
-            </span>
-            <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#A83232]/85">
-              River Soil Origin
-            </span>
-          </div>
+        <div className="w-60 rounded-sm border border-[#A83232]/30 bg-[#FFF8E7]/85 p-5 text-center shadow-[0_16px_44px_rgba(33,29,22,0.10)] backdrop-blur-md">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A83232]">
+            Tamil Nadu
+          </p>
+          <p className="mt-1.5 font-serif text-4xl font-semibold italic leading-none text-[#211D16]">
+            Pure Clay
+          </p>
+          <div className="mx-auto my-3 h-[1.5px] w-12 bg-[#A83232]/60" />
+          <p className="text-xs font-medium text-[#211D16]/85">River Soil Origin</p>
+          <p className="mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#A83232]/85">
+            11.12° N · 78.65° E
+          </p>
         </div>
       )}
 
