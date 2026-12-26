@@ -21,23 +21,23 @@ export function FeaturedCollection() {
   return (
     <>
       {/* Seamless dark cinematic → warm ivory editorial transition */}
-      <section className="relative bg-gradient-to-b from-cinematic via-[#6e5c4a] to-ivory py-24 sm:py-28">
+      <section className="relative bg-gradient-to-b from-cinematic via-[#4e3d2f] to-ivory py-24 sm:py-32">
         <Container className="flex flex-col items-center text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.32em] text-[#E8B85C]">
+          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#E8B85C]">
             THE ZAHRA COLLECTION
           </p>
-          <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight text-[#211D16] sm:text-5xl">
-            A Touch of <span className="italic text-[#782D3C]">Tradition</span> in Every{" "}
-            <span className="italic text-[#526B39]">Home</span>.
+          <h2 className="mt-4 max-w-3xl font-serif text-5xl font-bold leading-[1.08] tracking-wide text-[#FFF8E7] [text-shadow:0_2px_16px_rgba(0,0,0,0.45)] sm:text-6xl">
+            A Touch of <span className="italic text-[#E8B85C]">Tradition</span> in Every{" "}
+            <span className="italic text-[#FFE1B0]">Home</span>.
           </h2>
-          <p className="mt-3 text-base font-medium text-[#176B87]">
+          <p className="mt-5 inline-block rounded-full border border-[#E8B85C]/45 bg-[#211D16]/45 px-5 py-1.5 text-base font-semibold tracking-wide text-[#FFE1B0] backdrop-blur-sm">
             மண்ணின் அழகு, உங்கள் இல்லத்தில்
           </p>
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#211D16]/80 sm:text-base">
+          <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-[#FFF8E7]/90 sm:text-base">
             Discover the beauty of clay. Find something special for your home.
           </p>
           <Link href="/shop" className="mt-8">
-            <Button variant="primary" size="lg">
+            <Button variant="primary" size="lg" className="shadow-lg">
               Shop Now
             </Button>
           </Link>
