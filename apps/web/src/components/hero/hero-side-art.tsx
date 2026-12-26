@@ -108,9 +108,9 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
           <div className="relative overflow-hidden rounded-t-full border-2 border-[#176B87]/45 bg-[#FFF8E7]/85 p-2 shadow-[0_20px_50px_rgba(23,107,135,0.16)] backdrop-blur-sm">
             <div className="overflow-hidden rounded-t-full border border-[#B89A60]/55">
               <img
-                src="/animations/pottery/posters/final.webp"
-                alt="Completed handcrafted clay vessel"
-                className="h-52 w-40 object-cover object-center"
+                src="/branding/heritage-pot.jpg"
+                alt="Traditional handcrafted Tamil Nadu clay cookware pot"
+                className="h-52 w-44 object-cover object-center"
               />
             </div>
             <div className="bg-[#FFF8E7]/95 px-3 py-2.5 text-center">
