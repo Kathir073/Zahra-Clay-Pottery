@@ -397,20 +397,20 @@ export function PotterySequenceHero() {
               : "sm:items-start sm:text-left sm:mr-auto";
 
           return (
-            <div className="relative z-10 flex w-full flex-1 flex-col justify-end px-4 pb-6 sm:justify-center sm:px-12 sm:pb-0">
+            <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:justify-center sm:px-12 sm:pb-0 sm:pt-0">
               <div
                 key={activeStage.id}
-                className={`animate-hero-stage mx-auto flex w-full max-w-md flex-col items-center rounded-sm border border-[#B89A60]/40 bg-[#FFF8E7]/90 px-5 py-4 text-center shadow-sm backdrop-blur-md sm:mx-0 sm:max-w-sm sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none ${positionClass}`}
+                className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${positionClass}`}
               >
                 {/* Kolam-inspired decorative motif (no numbers) */}
-                <div className="mb-2.5 flex items-center gap-2.5" aria-hidden="true">
-                  <span className="h-[1.5px] w-7" style={{ backgroundColor: darkAccent }} />
+                <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5 sm:gap-2.5" aria-hidden="true">
+                  <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
                   <svg
-                    width="14"
-                    height="14"
+                    width="12"
+                    height="12"
                     viewBox="0 0 24 24"
                     fill="none"
-                    className="shrink-0"
+                    className="shrink-0 sm:h-3.5 sm:w-3.5"
                     style={{ color: darkAccent }}
                   >
                     <path
@@ -421,10 +421,10 @@ export function PotterySequenceHero() {
                       fillOpacity="0.18"
                     />
                   </svg>
-                  <span className="h-[1.5px] w-7" style={{ backgroundColor: darkAccent }} />
+                  <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
                 </div>
 
-                <h1 className="font-serif text-3xl font-semibold leading-[1.1] tracking-wide text-[#211D16] sm:text-5xl sm:drop-shadow-[0_2px_12px_rgba(255,248,231,0.95)]">
+                <h1 className="font-serif text-[26px] font-semibold leading-[1.12] tracking-wide text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)] sm:text-5xl">
                   {activeStage.accentWord &&
                   activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
@@ -440,18 +440,18 @@ export function PotterySequenceHero() {
                 </h1>
 
                 <p
-                  className="mt-2 text-sm font-semibold sm:text-lg sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
+                  className="mt-1 text-xs font-semibold drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)] sm:mt-2 sm:text-lg"
                   style={{ color: darkAccent }}
                 >
                   {activeStage.tamil}
                 </p>
 
-                <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#211D16]/85 sm:text-sm sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]">
+                <p className="mt-1 hidden text-xs font-medium leading-relaxed text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)] sm:mt-1.5 sm:block sm:text-sm">
                   {activeStage.description}
                 </p>
 
                 {isCenter && (
-                  <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
+                  <div className="mt-4 hidden flex-wrap justify-center gap-3 sm:mt-6 sm:flex">
                     <a href="#collection">
                       <Button variant="primary" size="md">
                         Explore Collection
@@ -470,20 +470,40 @@ export function PotterySequenceHero() {
                 )}
               </div>
 
-              {/* Minimal high-contrast progress bar anchored at bottom */}
-              <div className="mt-4 flex w-full items-center justify-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:mt-0 sm:w-auto sm:justify-end">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#211D16]/85">
-                  {loadPct < 15
-                    ? `Preparing the craft... ${loadPct}%`
-                    : progressPct === 0
-                      ? "Scroll to create"
-                      : `${progressPct}%`}
-                </span>
-                <div className="h-[3px] w-28 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-44">
-                  <div
-                    className="h-full transition-[width] duration-150"
-                    style={{ width: `${progressPct}%`, backgroundColor: darkAccent }}
-                  />
+              {/* Mobile Stage 5 CTAs + minimal progress bar anchored cleanly at bottom */}
+              <div className="flex w-full flex-col items-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:w-auto sm:flex-row sm:justify-end">
+                {isCenter && (
+                  <div className="flex w-full justify-center gap-2.5 sm:hidden">
+                    <a href="#collection">
+                      <Button variant="primary" size="sm">
+                        Explore Collection
+                      </Button>
+                    </a>
+                    <a href="/shop">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-[#211D16]/50 bg-[#FFF8E7]/90 text-[#211D16]"
+                      >
+                        Our Story
+                      </Button>
+                    </a>
+                  </div>
+                )}
+                <div className="flex items-center justify-center gap-2.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211D16]/85 drop-shadow-[0_1px_6px_rgba(255,248,231,0.95)]">
+                    {loadPct < 15
+                      ? `Preparing... ${loadPct}%`
+                      : progressPct === 0
+                        ? "Scroll to create"
+                        : `${progressPct}%`}
+                  </span>
+                  <div className="h-[3px] w-24 overflow-hidden rounded-full bg-[#211D16]/20 sm:w-44">
+                    <div
+                      className="h-full transition-[width] duration-150"
+                      style={{ width: `${progressPct}%`, backgroundColor: darkAccent }}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
