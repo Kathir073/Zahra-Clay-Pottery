@@ -7,7 +7,7 @@ import { WholesaleBanner } from "@/components/shop/wholesale-banner";
 
 export default function HomePage() {
   return (
-    <main className="w-full overflow-x-hidden">
+    <main className="w-full">
       <PotteryHeroLoader />
       <DepthShowcase />
       <InteractiveCollectionStage />
