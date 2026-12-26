@@ -392,8 +392,57 @@ export function PotterySequenceHero() {
               ? "sm:items-end sm:text-right sm:ml-auto"
               : "sm:items-start sm:text-left sm:mr-auto";
 
+          const sideNote =
+            activeStage.index === 1
+              ? { title: "Pure River Clay", sub: "From Tamil Nadu soil" }
+              : activeStage.index === 2
+                ? { title: "100% Natural", sub: "Eco-friendly & toxin-free" }
+                : activeStage.index === 3
+                  ? { title: "Wheel-Thrown", sub: "Shaped slowly by hand" }
+                  : { title: "Timeless Craft", sub: "Traditional village heritage" };
+
           return (
             <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:justify-center sm:px-12 sm:pb-0 sm:pt-0">
+              {/* Opposite-side clay pottery craft emblem on desktop to balance the composition */}
+              {!isCenter && (
+                <div
+                  key={`${activeStage.id}-crest`}
+                  className={`animate-hero-stage pointer-events-none hidden sm:flex sm:flex-col sm:items-center sm:gap-2.5 sm:absolute sm:top-1/2 sm:-translate-y-1/2 ${
+                    isRight ? "sm:left-14" : "sm:right-14"
+                  }`}
+                >
+                  <div
+                    className="flex h-20 w-20 items-center justify-center rounded-full border border-dashed bg-[#FFF8E7]/55 backdrop-blur-[2px]"
+                    style={{ borderColor: darkAccent }}
+                  >
+                    <svg
+                      width="36"
+                      height="36"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ color: darkAccent }}
+                    >
+                      <path d="M9 3h6" />
+                      <path d="M10 3v3l-3 4c-1.5 2-1.5 6 0 8 1.2 1.6 2.8 3 5 3s3.8-1.4 5-3c1.5-2 1.5-6 0-8l-3-4V3" />
+                      <path d="M7.5 13c2.5 1 6.5 1 9 0" />
+                    </svg>
+                  </div>
+                  <p
+                    className="font-serif text-lg font-semibold tracking-wide"
+                    style={{ color: darkAccent }}
+                  >
+                    {sideNote.title}
+                  </p>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#211D16]/75">
+                    {sideNote.sub}
+                  </p>
+                </div>
+              )}
+
               <div
                 key={activeStage.id}
                 className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${positionClass}`}
