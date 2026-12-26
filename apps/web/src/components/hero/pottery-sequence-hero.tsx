@@ -340,7 +340,7 @@ export function PotterySequenceHero() {
 
           {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-[14%] flex justify-center transition-opacity duration-500 sm:top-[12%]"
+            className="pointer-events-none absolute inset-x-0 top-[26%] flex justify-center transition-opacity duration-500 sm:top-[12%]"
             style={{ opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0 }}
           >
             <img
