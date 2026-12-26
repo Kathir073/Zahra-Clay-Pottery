@@ -80,9 +80,23 @@ export function InteractiveCollectionStage() {
         </div>
 
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_340px]">
-          {/* Horizontal lineup where focused piece scales smoothly forward */}
+          {/* Mobile: single crisp centered active piece with smooth transition */}
           <div className="flex flex-col items-center">
-            <div className="flex w-full items-center justify-center gap-3 overflow-hidden py-4 sm:gap-5">
+            <div className="relative flex w-full items-center justify-center sm:hidden">
+              <div
+                key={active.id}
+                className="animate-hero-stage relative h-72 w-full max-w-[280px] overflow-hidden rounded-sm border border-clay/50 bg-ivory shadow-[0_18px_44px_rgba(33,29,22,0.16)]"
+              >
+                <img
+                  src={active.image}
+                  alt={active.name.en}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* Desktop: full 4-piece lineup where focused piece scales smoothly forward */}
+            <div className="hidden w-full items-center justify-center gap-5 overflow-hidden py-4 sm:flex">
               {items.map((product, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -92,8 +106,8 @@ export function InteractiveCollectionStage() {
                     onClick={() => handleSelect(idx)}
                     className={`group relative overflow-hidden rounded-sm border transition-all duration-500 ease-out ${
                       isActive
-                        ? "z-10 h-64 w-48 shrink-0 scale-105 border-clay bg-ivory shadow-[0_24px_54px_rgba(33,29,22,0.18)] sm:h-80 sm:w-60"
-                        : "h-48 w-24 shrink-0 scale-95 border-sand/60 bg-limestone/40 opacity-50 hover:opacity-80 sm:h-64 sm:w-36"
+                        ? "z-10 h-80 w-60 shrink-0 scale-105 border-clay bg-ivory shadow-[0_24px_54px_rgba(33,29,22,0.18)]"
+                        : "h-64 w-36 shrink-0 scale-95 border-sand/60 bg-limestone/40 opacity-50 hover:opacity-80"
                     }`}
                   >
                     <img
