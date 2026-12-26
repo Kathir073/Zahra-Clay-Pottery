@@ -23,18 +23,22 @@ export function FeaturedCollection() {
       {/* Seamless dark cinematic → warm ivory editorial transition */}
       <section className="relative bg-gradient-to-b from-cinematic via-[#6e5c4a] to-ivory py-24 sm:py-28">
         <Container className="flex flex-col items-center text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.32em] text-ivory/85">
-            {copy.transitionEyebrow}
+          <p className="text-xs font-medium uppercase tracking-[0.32em] text-[#E8B85C]">
+            THE ZAHRA COLLECTION
           </p>
-          <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight text-earth sm:text-5xl">
-            {copy.transitionHeading}
+          <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight text-[#211D16] sm:text-5xl">
+            A Touch of <span className="italic text-[#782D3C]">Tradition</span> in Every{" "}
+            <span className="italic text-[#526B39]">Home</span>.
           </h2>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-earth/80 sm:text-base">
-            {copy.transitionBody}
+          <p className="mt-3 text-base font-medium text-[#176B87]">
+            மண்ணின் அழகு, உங்கள் இல்லத்தில்
+          </p>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#211D16]/80 sm:text-base">
+            Discover the beauty of clay. Find something special for your home.
           </p>
           <Link href="/shop" className="mt-8">
             <Button variant="primary" size="lg">
-              {copy.exploreCta}
+              Shop Now
             </Button>
           </Link>
         </Container>

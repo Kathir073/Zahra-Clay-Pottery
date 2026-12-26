@@ -37,54 +37,72 @@ export interface SequenceStage {
   end: number;
   label: string;
   heading: string;
+  accentWord?: string;
+  accentColor?: string;
   description: string;
+  tamil: string;
 }
 
 export const SEQUENCE_STAGES: SequenceStage[] = [
   {
-    id: "empty-wheel",
+    id: "our-earth",
     index: 1,
     start: 0.0,
     end: 0.14,
-    label: "01 / THE BEGINNING",
-    heading: "Every masterpiece begins with earth.",
-    description: "Before form, there is possibility.",
+    label: "ROOTED IN OUR SOIL",
+    heading: "Everything Begins with Earth.",
+    accentWord: "Earth",
+    accentColor: "#E58B4B",
+    description: "From the soil we love, something beautiful begins.",
+    tamil: "மண்ணில் தொடங்கும் அழகு",
   },
   {
-    id: "raw-clay",
+    id: "natural-clay",
     index: 2,
     start: 0.14,
     end: 0.34,
-    label: "02 / BORN FROM EARTH",
-    heading: "Nature is our first material.",
-    description: "Honest materials. Infinite possibilities.",
+    label: "A GIFT FROM NATURE",
+    heading: "From Nature, With Love.",
+    accentWord: "Love",
+    accentColor: "#E8B85C",
+    description: "Bringing the beauty of clay into our everyday lives.",
+    tamil: "மண்ணின் மணம்",
   },
   {
-    id: "formation",
+    id: "craftsmanship",
     index: 3,
     start: 0.34,
     end: 0.58,
-    label: "03 / THE ART OF MAKING",
-    heading: "Where earth finds its form.",
-    description: "Every curve tells a story of craftsmanship.",
+    label: "MADE WITH CARE",
+    heading: "Shaped by Hand. Made with Love.",
+    accentWord: "Love",
+    accentColor: "#FFE1B0",
+    description: "Every curve tells a story of care and tradition.",
+    tamil: "அன்பால் உருவாகும் கலை",
   },
   {
-    id: "construction",
+    id: "our-tradition",
     index: 4,
     start: 0.58,
     end: 0.84,
-    label: "04 / SHAPED WITH PURPOSE",
-    heading: "Crafted slowly. Made to last.",
-    description: "A timeless expression of natural beauty.",
+    label: "OUR SOIL. OUR CULTURE.",
+    heading: "Old Traditions. New Beginnings.",
+    accentWord: "Traditions",
+    accentColor: "#E8B85C",
+    description: "Bringing the beauty of our traditions into today's homes.",
+    tamil: "நம் மண். நம் மரபு.",
   },
   {
-    id: "final-vase",
+    id: "your-home",
     index: 5,
     start: 0.84,
     end: 1.0,
-    label: "05 / EARTH TO ELEGANCE",
-    heading: "Earth. Art. Elegance.",
-    description: "Handcrafted pottery for a life beautifully lived.",
+    label: "FROM OUR SOIL TO YOUR HOME",
+    heading: "Bring Tradition Home.",
+    accentWord: "Tradition",
+    accentColor: "#E58B4B",
+    description: "Beautiful clay products for your kitchen, home and everyday life.",
+    tamil: "ஒவ்வொரு வீட்டிலும் நம் மரபு",
   },
 ];
 

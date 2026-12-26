@@ -374,10 +374,23 @@ export function PotterySequenceHero() {
 
         {/* Bottom editorial overlay */}
         <div className="relative z-10 flex flex-col items-start justify-between gap-6 px-6 pb-8 sm:flex-row sm:items-end sm:px-10 sm:pb-12">
-          <div className="max-w-lg text-ivory">
+          <div className="max-w-lg text-[#FFF8E7]">
             <h1 className="font-serif text-3xl font-medium leading-tight tracking-wide sm:text-5xl">
-              {activeStage.heading}
+              {activeStage.accentWord && activeStage.heading.includes(activeStage.accentWord) ? (
+                <>
+                  {activeStage.heading.split(activeStage.accentWord)[0]}
+                  <span className="italic" style={{ color: activeStage.accentColor || "#E8B85C" }}>
+                    {activeStage.accentWord}
+                  </span>
+                  {activeStage.heading.split(activeStage.accentWord)[1]}
+                </>
+              ) : (
+                activeStage.heading
+              )}
             </h1>
+            <p className="mt-2 font-sans text-sm text-[#FFE1B0] sm:text-base">
+              {activeStage.tamil}
+            </p>
             <p className="mt-2 text-xs leading-relaxed text-ivory/80 sm:mt-3 sm:text-sm">
               {activeStage.description}
             </p>
