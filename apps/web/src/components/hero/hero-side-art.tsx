@@ -15,27 +15,27 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
       {stageIndex === 1 && (
         <div className="relative flex w-60 items-center justify-center">
           <div className="absolute -inset-4 animate-pulse rounded-full bg-[#A83232]/10 blur-2xl" />
-          <svg
-            viewBox="0 0 120 120"
-            className="absolute -bottom-6 -right-6 h-28 w-28 opacity-20"
-            fill="none"
-            stroke="#A83232"
-            strokeWidth="1.5"
-          >
-            <path d="M46 18h28M50 18v14l-14 18c-7 10-7 28 0 38 6 9 14 14 24 14s18-5 24-14c7-10 7-28 0-38L70 32V18" />
-            <path d="M36 62c14 6 34 6 48 0" />
-            <path d="M39 74c12 4 30 4 42 0" />
-          </svg>
-          <div className="relative w-full rounded-sm border border-[#A83232]/30 bg-gradient-to-br from-[#FFF8E7]/90 via-[#F8E7CE]/80 to-[#E5C5A3]/60 p-5 text-center shadow-[0_16px_44px_rgba(120,45,60,0.14)] backdrop-blur-md">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A83232]">
+          <div className="relative w-full overflow-hidden rounded-sm border border-[#A83232]/30 bg-gradient-to-br from-[#FFF8E7]/90 via-[#F8E7CE]/80 to-[#E5C5A3]/60 p-5 text-center shadow-[0_16px_44px_rgba(120,45,60,0.14)] backdrop-blur-md">
+            <svg
+              viewBox="0 0 120 120"
+              className="pointer-events-none absolute -bottom-2 right-1 h-24 w-24 opacity-[0.14]"
+              fill="none"
+              stroke="#A83232"
+              strokeWidth="1.5"
+            >
+              <path d="M46 18h28M50 18v14l-14 18c-7 10-7 28 0 38 6 9 14 14 24 14s18-5 24-14c7-10 7-28 0-38L70 32V18" />
+              <path d="M36 62c14 6 34 6 48 0" />
+              <path d="M39 74c12 4 30 4 42 0" />
+            </svg>
+            <p className="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A83232]">
               Tamil Nadu
             </p>
-            <p className="mt-1.5 font-serif text-4xl font-semibold italic leading-none text-[#211D16]">
+            <p className="relative mt-1.5 font-serif text-4xl font-semibold italic leading-none text-[#211D16]">
               Pure Clay
             </p>
-            <div className="mx-auto my-3 h-[1.5px] w-12 bg-[#A83232]/60" />
-            <p className="text-xs font-medium text-[#211D16]/85">River Soil Origin</p>
-            <p className="mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#A83232]/85">
+            <div className="relative mx-auto my-3 h-[1.5px] w-12 bg-[#A83232]/60" />
+            <p className="relative text-xs font-medium text-[#211D16]/85">River Soil Origin</p>
+            <p className="relative mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#A83232]/85">
               11.12° N · 78.65° E
             </p>
           </div>
