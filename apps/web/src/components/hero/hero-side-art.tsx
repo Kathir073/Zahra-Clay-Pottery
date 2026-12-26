@@ -79,22 +79,37 @@ export function HeroSideArt({ stageIndex }: HeroSideArtProps) {
         </div>
       )}
 
-      {/* Stage 3: Slow-Spinning Potter's Wheel Dial (Deep Maroon) */}
+      {/* Stage 3: Authentic Rotating Manual Potter's Wheel (Deep Maroon & Terracotta) */}
       {stageIndex === 3 && (
-        <div className="relative flex h-60 w-60 items-center justify-center">
-          <div className="absolute inset-0 animate-[spin_22s_linear_infinite] rounded-full border border-[#782D3C]/35">
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#782D3C]" />
-            <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#B89A60]" />
+        <div className="flex flex-col items-center gap-3">
+          <div className="relative flex h-48 w-48 items-center justify-center">
+            <svg
+              viewBox="0 0 200 200"
+              className="h-full w-full animate-[spin_10s_linear_infinite] drop-shadow-[0_10px_24px_rgba(120,45,60,0.18)]"
+            >
+              {/* Outer wooden/terracotta rim */}
+              <circle cx="100" cy="100" r="88" fill="#F5E5CF" stroke="#782D3C" strokeWidth="8" />
+              <circle cx="100" cy="100" r="78" fill="none" stroke="#B89A60" strokeWidth="2" />
+              {/* 6 hand-carved wooden spokes */}
+              <g stroke="#794823" strokeWidth="7" strokeLinecap="round">
+                <line x1="100" y1="22" x2="100" y2="178" />
+                <line x1="32" y1="61" x2="168" y2="139" />
+                <line x1="168" y1="61" x2="32" y2="139" />
+              </g>
+              {/* Inner ring + center terracotta clay hub */}
+              <circle cx="100" cy="100" r="30" fill="#B65C2A" stroke="#782D3C" strokeWidth="4" />
+              <circle cx="100" cy="100" r="14" fill="#E8B85C" stroke="#FFF8E7" strokeWidth="2" />
+              {/* Small rotational marker dot on rim */}
+              <circle cx="100" cy="12" r="4" fill="#FFF8E7" />
+            </svg>
           </div>
-          <div className="absolute inset-5 animate-[spin_16s_linear_infinite_reverse] rounded-full border border-dashed border-[#782D3C]/40" />
-          <div className="absolute inset-10 rounded-full border border-[#B89A60]/50" />
-          <div className="relative flex flex-col items-center rounded-full bg-[#FFF8E7]/75 px-5 py-6 text-center shadow-[0_12px_36px_rgba(120,45,60,0.12)] backdrop-blur-sm">
-            <span className="font-serif text-2xl font-semibold italic leading-tight text-[#782D3C]">
+          <div className="text-center">
+            <p className="font-serif text-2xl font-semibold italic leading-none text-[#782D3C]">
               Hand-Turned
-            </span>
-            <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211D16]/75">
-              Slow Wheel Craft
-            </span>
+            </p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211D16]/75">
+              Traditional Wheel Craft
+            </p>
           </div>
         </div>
       )}
