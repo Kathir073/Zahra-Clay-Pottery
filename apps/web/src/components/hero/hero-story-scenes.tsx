@@ -1,0 +1,441 @@
+"use client";
+
+import Link from "next/link";
+
+interface HeroStoryScenesProps {
+  /** Normalized master scroll progress 0 -> 1 synchronized with the 285-frame canvas */
+  progress: number;
+}
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+/**
+ * Returns smooth overlapping scene opacity + progress for a given [start, end] range.
+ * 18% fade-in and 18% fade-out overlap adjacent scenes for one continuous motion sequence.
+ */
+function sceneCurve(p: number, start: number, end: number) {
+  const span = Math.max(0.01, end - start);
+  const fade = span * 0.18;
+  const local = clamp01((p - start) / span);
+  let opacity = 0;
+  if (p >= start && p <= end) {
+    if (p < start + fade) {
+      opacity = (p - start) / fade;
+    } else if (p > end - fade) {
+      opacity = (end - p) / fade;
+    } else {
+      opacity = 1;
+    }
+  }
+  const enter = clamp01((p - start) / (span * 0.35));
+  const exit = clamp01((p - (end - fade)) / fade);
+  return { opacity, local, enter, exit, active: opacity > 0.01 };
+}
+
+const DISPLAY_FONT = "'Anton', 'Manrope', sans-serif";
+const ITALIC_FONT = "'Playfair Display', Georgia, serif";
+
+/**
+ * 7-scene continuous scroll-synchronized brand storytelling overlay for ZAHRA.
+ * Uses pure GPU transforms (translate3d, scale, rotate), crisp vector SVG icons,
+ * vibrant accent palette (#BFFF00, #FF1493, #FF6700, #BF5FFF, #00F5D4, #FFF3DE),
+ * and overlapping transitions tied directly to the master ScrollTrigger progress.
+ */
+export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
+  const s1 = sceneCurve(progress, 0.0, 0.155); // 0 - 2s: Brand Intro (after pure logo clears)
+  const s2 = sceneCurve(progress, 0.135, 0.27); // 2 - 3.5s: Material Purity
+  const s3 = sceneCurve(progress, 0.24, 0.42); // 3.5 - 6s: Natural Living
+  const s4 = sceneCurve(progress, 0.39, 0.54); // 6 - 7.5s: Traditional Manufacturing
+  const s5 = sceneCurve(progress, 0.51, 0.67); // 7.5 - 9.5s: Premium Quality
+  const s6 = sceneCurve(progress, 0.64, 0.86); // 9.5 - 12.5s: Packaging & Delivery
+  const s7 = sceneCurve(progress, 0.83, 1.01); // 12.5 - 15s: Retail, Bulk & Wholesale
+
+  // Keep the opening frames (0 -> 0.04) pure so only the transparent header + centered ZAHRA logo show
+  const s1Opacity = progress < 0.03 ? 0 : s1.opacity;
+  const s7Opacity = progress >= 0.96 ? 1 : s7.opacity;
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden sm:absolute">
+      {/* SCENE 01 — Brand Introduction (Left) */}
+      {s1Opacity > 0.01 && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-start text-left sm:inset-x-auto sm:left-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:left-14"
+          style={{ opacity: s1Opacity }}
+        >
+          {/* Floating leaf SVG */}
+          <svg
+            viewBox="0 0 64 64"
+            className="mb-1 h-8 w-8 text-[#BFFF00] drop-shadow-[0_4px_10px_rgba(0,0,0,0.28)] sm:h-11 sm:w-11"
+            style={{
+              transform: `translate3d(${(1 - s1.enter) * -30}px, ${Math.sin(s1.local * Math.PI) * -10}px, 0) rotate(${s1.local * 26}deg)`,
+            }}
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M52 10C30 12 14 26 12 52c26-2 40-18 40-42Z" />
+            <path d="M16 48 44 20" stroke="#1A1510" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+
+          <h2
+            className="uppercase leading-[0.9] tracking-tight text-[#FFF3DE] [text-shadow:0_6px_22px_rgba(20,14,10,0.48)]"
+            style={{ fontFamily: DISPLAY_FONT }}
+          >
+            <span
+              className="block text-[44px] sm:text-[76px] lg:text-[96px]"
+              style={{ transform: `translate3d(${(1 - s1.enter) * -70}px, 0, 0)` }}
+            >
+              GOOD LIVING
+            </span>
+            <span
+              className="block text-[32px] text-[#00F5D4] sm:text-[54px] lg:text-[66px]"
+              style={{ transform: `translate3d(0, ${(1 - s1.enter) * 32}px, 0)` }}
+            >
+              BEGINS WITH
+            </span>
+            <span
+              className="relative inline-block text-[60px] text-[#BFFF00] sm:text-[108px] lg:text-[134px]"
+              style={{
+                transform: `scale(${0.86 + s1.enter * 0.14})`,
+                transformOrigin: "left center",
+              }}
+            >
+              CLAY.
+              <svg
+                viewBox="0 0 220 18"
+                className="absolute -bottom-2 left-0 w-full"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 12 C60 4, 150 4, 216 10"
+                  stroke="#FF6700"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray="220"
+                  strokeDashoffset={220 * (1 - clamp01(s1.enter * 1.15))}
+                />
+              </svg>
+            </span>
+          </h2>
+          <p className="mt-4 max-w-xs text-xs font-semibold text-[#FFF3DE] [text-shadow:0_2px_10px_rgba(0,0,0,0.55)] sm:text-base">
+            Traditional craftsmanship for modern Indian homes.
+          </p>
+        </div>
+      )}
+
+      {/* SCENE 02 — Material Purity (Right) */}
+      {s2.active && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:right-14"
+          style={{ opacity: s2.opacity }}
+        >
+          <div style={{ fontFamily: DISPLAY_FONT }} className="uppercase leading-[0.88]">
+            <span
+              className="block text-[68px] text-[#BFFF00] [text-shadow:0_6px_24px_rgba(0,0,0,0.45)] sm:text-[124px] lg:text-[152px]"
+              style={{
+                transform: `scale(${0.75 + s2.enter * 0.25})`,
+                transformOrigin: "right center",
+              }}
+            >
+              100%
+            </span>
+            <span className="relative inline-block px-2 text-[42px] text-[#1A1510] sm:text-[78px] lg:text-[96px]">
+              <span
+                className="absolute inset-0 -skew-x-6 rounded-sm bg-[#00F5D4]"
+                style={{
+                  transform: `scaleX(${s2.enter}) skewX(-6deg)`,
+                  transformOrigin: "right center",
+                }}
+              />
+              <span className="relative">PURE CLAY.</span>
+            </span>
+          </div>
+
+          <ul className="mt-4 flex flex-col items-end gap-2 text-xs font-bold text-[#FFF3DE] [text-shadow:0_2px_10px_rgba(0,0,0,0.6)] sm:text-sm">
+            {[
+              { icon: "leaf", label: "Natural Clay", color: "#BFFF00", delay: 0 },
+              { icon: "ban", label: "No Added Chemical Colours", color: "#FF1493", delay: 0.14 },
+              { icon: "palette", label: "Natural Colour", color: "#FF6700", delay: 0.28 },
+            ].map((item) => {
+              const show = clamp01((s2.local - item.delay) / 0.25);
+              return (
+                <li
+                  key={item.label}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1A1510]/65 px-3.5 py-1.5 backdrop-blur-sm"
+                  style={{
+                    opacity: show,
+                    transform: `translate3d(${(1 - show) * 32}px, 0, 0)`,
+                  }}
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span>{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {/* SCENE 03 — Natural Living (Left) */}
+      {s3.active && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-start text-left sm:inset-x-auto sm:left-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:left-14"
+          style={{ opacity: s3.opacity }}
+        >
+          <div className="mb-2 flex items-center gap-3">
+            {/* Animated steaming pot vector */}
+            <svg viewBox="0 0 64 64" className="h-10 w-10 sm:h-12 sm:w-12" fill="none">
+              <path
+                d="M22 20c0-6 6-6 6-12M34 20c0-6 6-6 6-12"
+                stroke="#FFF3DE"
+                strokeWidth="3"
+                strokeLinecap="round"
+                style={{
+                  transform: `translate3d(0, ${Math.sin(s3.local * Math.PI * 3) * -4}px, 0)`,
+                }}
+              />
+              <path d="M12 30h40v8c0 12-9 18-20 18s-20-6-20-18v-8Z" fill="#FF6700" />
+              <ellipse cx="32" cy="30" rx="20" ry="4.5" fill="#BFFF00" />
+            </svg>
+            {/* Animated water droplet */}
+            <svg viewBox="0 0 48 60" className="h-9 w-8 sm:h-11 sm:w-9" fill="none">
+              <path
+                d="M24 6C24 6 8 25 8 37a16 16 0 0 0 32 0C40 25 24 6 24 6Z"
+                fill="#00F5D4"
+                style={{
+                  transform: `translate3d(0, ${Math.sin(s3.local * Math.PI * 2) * 5}px, 0)`,
+                }}
+              />
+            </svg>
+          </div>
+
+          <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
+            <span
+              className="block text-[38px] text-[#FFF3DE] [text-shadow:0_6px_22px_rgba(0,0,0,0.48)] sm:text-[68px] lg:text-[82px]"
+              style={{ transform: `translate3d(0, ${(1 - s3.enter) * 38}px, 0)` }}
+            >
+              COOK NATURALLY.
+            </span>
+            <span
+              className="block text-[52px] italic text-[#00F5D4] [text-shadow:0_6px_22px_rgba(0,0,0,0.45)] sm:text-[86px] lg:text-[106px]"
+              style={{
+                fontFamily: ITALIC_FONT,
+                transform: `scale(${0.9 + s3.enter * 0.1})`,
+                transformOrigin: "left center",
+              }}
+            >
+              Live Better.
+            </span>
+          </h2>
+
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-[#1A1510]">
+            <span className="rounded-full bg-[#BFFF00] px-3 py-1">Traditional Cooking</span>
+            <span className="rounded-full bg-[#00F5D4] px-3 py-1">Naturally Cool Water</span>
+            <span className="rounded-full bg-[#FFF3DE] px-3 py-1">Natural Living</span>
+          </div>
+        </div>
+      )}
+
+      {/* SCENE 04 — Traditional Manufacturing (Right) */}
+      {s4.active && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:right-14"
+          style={{ opacity: s4.opacity }}
+        >
+          {/* Animated flame SVG */}
+          <svg
+            viewBox="0 0 64 64"
+            className="mb-1 h-11 w-11 drop-shadow-[0_6px_16px_rgba(255,103,0,0.55)] sm:h-14 sm:w-14"
+            style={{ transform: `scale(${0.95 + Math.sin(s4.local * Math.PI * 4) * 0.08})` }}
+            fill="none"
+          >
+            <path
+              d="M32 6c9 14 20 21 20 35a20 20 0 0 1-40 0c0-10 7-17 12-23 1 5 4 7 6 7-1-7 1-14 2-19Z"
+              fill="#FF6700"
+            />
+            <path d="M32 24c5 8 11 12 11 20a11 11 0 0 1-22 0c0-6 4-10 11-20Z" fill="#BFFF00" />
+          </svg>
+
+          <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
+            <span
+              className="block text-[42px] text-[#FFF3DE] [text-shadow:0_6px_22px_rgba(0,0,0,0.5)] sm:text-[74px] lg:text-[90px]"
+              style={{ transform: `translate3d(${(1 - s4.enter) * 56}px, 0, 0)` }}
+            >
+              HANDCRAFTED.
+            </span>
+            <span
+              className="block text-[48px] text-[#FF6700] [text-shadow:0_6px_24px_rgba(0,0,0,0.55)] sm:text-[88px] lg:text-[108px]"
+              style={{
+                transform: `scale(${0.86 + s4.enter * 0.14})`,
+                transformOrigin: "right center",
+              }}
+            >
+              WOOD-FIRED.
+            </span>
+          </h2>
+          <p className="mt-3 max-w-xs text-xs font-semibold text-[#FFF3DE] [text-shadow:0_2px_10px_rgba(0,0,0,0.55)] sm:text-base">
+            Traditional craftsmanship. Authentic clay products.
+          </p>
+        </div>
+      )}
+
+      {/* SCENE 05 — Premium Quality (Left) */}
+      {s5.active && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-start text-left sm:inset-x-auto sm:left-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:left-14"
+          style={{ opacity: s5.opacity }}
+        >
+          {/* Rotating quality seal */}
+          <div
+            className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-[#BFFF00] bg-[#1A1510]/80 text-[10px] font-extrabold uppercase tracking-wider text-[#BFFF00] sm:h-16 sm:w-16"
+            style={{ transform: `rotate(${s5.local * 180}deg)` }}
+          >
+            100%
+          </div>
+
+          <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
+            <span className="block text-[36px] text-[#00F5D4] [text-shadow:0_4px_18px_rgba(0,0,0,0.45)] sm:text-[64px] lg:text-[78px]">
+              PURE EARTH.
+            </span>
+            <span
+              className="block text-[46px] text-[#FFF3DE] [text-shadow:0_6px_24px_rgba(0,0,0,0.55)] sm:text-[84px] lg:text-[104px]"
+              style={{
+                transform: `scale(${0.86 + s5.enter * 0.14})`,
+                transformOrigin: "left center",
+              }}
+            >
+              PREMIUM QUALITY.
+            </span>
+          </h2>
+
+          <ul className="mt-4 space-y-2 text-xs font-bold text-[#FFF3DE] sm:text-sm">
+            {["Carefully Selected Clay", "Fine Craftsmanship", "Quality Finish"].map((label, i) => {
+              const show = clamp01((s5.local - i * 0.12) / 0.22);
+              return (
+                <li
+                  key={label}
+                  className="flex items-center gap-2 rounded-full bg-[#1A1510]/65 px-3.5 py-1.5 backdrop-blur-sm"
+                  style={{ opacity: show, transform: `translate3d(${(1 - show) * -24}px, 0, 0)` }}
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#BFFF00]" fill="none">
+                    <path
+                      d="M4 12l5 5L20 6"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray="28"
+                      strokeDashoffset={28 * (1 - show)}
+                    />
+                  </svg>
+                  <span>{label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      {/* SCENE 06 — Packaging & Delivery (Right + horizontally moving truck) */}
+      {s6.active && (
+        <div
+          className="absolute inset-x-4 top-24 flex flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:top-1/2 sm:max-w-xl sm:-translate-y-1/2 lg:right-14"
+          style={{ opacity: s6.opacity }}
+        >
+          <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
+            <span className="block text-[34px] text-[#FFF3DE] [text-shadow:0_4px_18px_rgba(0,0,0,0.48)] sm:text-[62px] lg:text-[74px]">
+              PACKED WITH CARE.
+            </span>
+            <span className="relative inline-block px-2 text-[40px] text-[#1A1510] sm:text-[74px] lg:text-[88px]">
+              <span
+                className="absolute inset-0 -skew-x-6 rounded-sm bg-[#FF1493]"
+                style={{
+                  transform: `scaleX(${s6.enter}) skewX(-6deg)`,
+                  transformOrigin: "right center",
+                }}
+              />
+              <span className="relative text-[#FFF3DE]">DELIVERED</span>
+            </span>
+            <span className="mt-1 block text-[28px] text-[#BFFF00] [text-shadow:0_4px_14px_rgba(0,0,0,0.48)] sm:text-[48px]">
+              TO YOUR DOOR.
+            </span>
+          </h2>
+
+          {/* Animated moving delivery truck */}
+          <div className="mt-3 overflow-hidden py-1" style={{ width: "220px" }}>
+            <svg
+              viewBox="0 0 120 48"
+              className="h-10 w-24"
+              style={{ transform: `translate3d(${(s6.local - 0.5) * 140}px, 0, 0)` }}
+              fill="none"
+            >
+              <rect x="4" y="10" width="66" height="26" rx="3" fill="#FF6700" />
+              <path d="M70 18h20l14 12v6H70V18Z" fill="#00F5D4" />
+              <circle cx="26" cy="38" r="7" fill="#1A1510" stroke="#BFFF00" strokeWidth="2.5" />
+              <circle cx="88" cy="38" r="7" fill="#1A1510" stroke="#BFFF00" strokeWidth="2.5" />
+              <path d="M0 18h-12M2 26h-10" stroke="#FFF3DE" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </div>
+
+          <div className="mt-2 flex flex-wrap justify-end gap-2 text-xs font-bold text-[#1A1510]">
+            <span className="rounded-full bg-[#BFFF00] px-3 py-1">Protective Packaging</span>
+            <span className="rounded-full bg-[#00F5D4] px-3 py-1">Secure Handling</span>
+            <span className="rounded-full bg-[#FFF3DE] px-3 py-1">Reliable Delivery</span>
+          </div>
+        </div>
+      )}
+
+      {/* SCENE 07 — Retail, Bulk & Wholesale (Centered final lockup with CTAs) */}
+      {s7Opacity > 0.01 && (
+        <div
+          className="pointer-events-auto absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-center text-center"
+          style={{ opacity: s7Opacity }}
+        >
+          <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
+            <span
+              className="block text-[54px] text-[#FFF3DE] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[98px] lg:text-[124px]"
+              style={{ transform: `scale(${0.86 + s7.enter * 0.14})` }}
+            >
+              ONE POT.
+            </span>
+            <span className="block text-[40px] text-[#BFFF00] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[74px] lg:text-[92px]">
+              OR A THOUSAND.
+            </span>
+          </h2>
+
+          <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold text-[#1A1510]">
+            <span className="rounded-full bg-[#FFF3DE] px-3.5 py-1">Retail Orders</span>
+            <span className="rounded-full bg-[#00F5D4] px-3.5 py-1">Bulk Orders</span>
+            <span className="rounded-full bg-[#BF5FFF] px-3.5 py-1 text-white">
+              Wholesale Supply
+            </span>
+          </div>
+
+          <p className="mt-3 max-w-md text-xs font-semibold text-[#FFF3DE] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)] sm:text-base">
+            For homes, retailers, hotels, businesses and special occasions.
+          </p>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/shop"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-sm bg-[#FF6700] px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-[#FF1493]"
+            >
+              Shop Now
+            </Link>
+            <Link
+              href="/wholesale"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-sm border-2 border-[#BFFF00] bg-[#1A1510]/80 px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#BFFF00] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#BFFF00] hover:text-[#1A1510]"
+            >
+              Wholesale Enquiry
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

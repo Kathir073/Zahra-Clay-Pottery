@@ -15,7 +15,7 @@ import {
 } from "@/animations/pottery-sequence";
 import { Button } from "@/components/ui/button";
 import { HeroLogoSequence } from "@/components/hero/hero-logo-sequence";
-import { HeroSideArt } from "@/components/hero/hero-side-art";
+import { HeroStoryScenes } from "@/components/hero/hero-story-scenes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,6 +77,7 @@ export function PotterySequenceHero() {
   const [manifest, setManifest] = useState<AnimationManifest | null>(null);
   const [activeStage, setActiveStage] = useState<SequenceStage>(SEQUENCE_STAGES[0]!);
   const [progressPct, setProgressPct] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [loadedCount, setLoadedCount] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
@@ -268,6 +269,7 @@ export function PotterySequenceHero() {
           lastPct = pct;
           setProgressPct(pct);
         }
+        setScrollProgress(p);
       },
     });
 
@@ -342,155 +344,8 @@ export function PotterySequenceHero() {
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         </div>
 
-        {/* Dynamic stage overlay: Stage 1 stays pure (logo + header only); Stages 2-5 show content */}
-        {(() => {
-          if (activeStage.index === 1) return null;
-          const isRight = activeStage.index === 2 || activeStage.index === 4;
-          const isCenter = activeStage.index === 5;
-          const darkAccent = "#794823"; // Unified Natural Clay accent (calm luxury palette)
-
-          const positionClass = isCenter
-            ? "sm:items-center sm:text-center sm:mx-auto"
-            : isRight
-              ? "sm:items-end sm:text-right sm:ml-auto"
-              : "sm:items-start sm:text-left sm:mr-auto";
-
-          const sideNote =
-            activeStage.index === 1
-              ? { title: "Pure River Clay", sub: "From Tamil Nadu soil" }
-              : activeStage.index === 2
-                ? { title: "100% Natural", sub: "Eco-friendly & toxin-free" }
-                : activeStage.index === 3
-                  ? { title: "Wheel-Thrown", sub: "Shaped slowly by hand" }
-                  : { title: "Timeless Craft", sub: "Traditional village heritage" };
-
-          return (
-            <div className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pb-5 pt-2 sm:flex-row sm:items-center sm:justify-between sm:px-14 sm:pb-0 sm:pt-0">
-              {!isCenter && isRight && (
-                <div className="hidden sm:flex">
-                  <HeroSideArt stageIndex={activeStage.index} />
-                </div>
-              )}
-
-              <div
-                key={activeStage.id}
-                className={`animate-hero-stage mx-auto flex w-full max-w-xs flex-col items-center text-center sm:mx-0 sm:max-w-sm ${positionClass}`}
-              >
-                {/* Kolam-inspired decorative motif (no numbers) */}
-                <div
-                  className="mb-1.5 flex items-center gap-2 sm:mb-2.5 sm:gap-2.5"
-                  aria-hidden="true"
-                >
-                  <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="shrink-0 sm:h-3.5 sm:w-3.5"
-                    style={{ color: darkAccent }}
-                  >
-                    <path
-                      d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      fill="currentColor"
-                      fillOpacity="0.18"
-                    />
-                  </svg>
-                  <span className="h-[1.5px] w-6 sm:w-7" style={{ backgroundColor: darkAccent }} />
-                </div>
-
-                <h1
-                  className={`font-serif text-[26px] font-semibold leading-[1.12] tracking-wide sm:text-5xl ${isCenter
-                    ? "text-[#FFF8E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.95)]"
-                    : "text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)]"
-                    }`}
-                >
-                  {activeStage.accentWord &&
-                    activeStage.heading.includes(activeStage.accentWord) ? (
-                    <>
-                      {activeStage.heading.split(activeStage.accentWord)[0]}
-                      <span className="italic" style={{ color: isCenter ? "#E8B85C" : darkAccent }}>
-                        {activeStage.accentWord}
-                      </span>
-                      {activeStage.heading.split(activeStage.accentWord)[1]}
-                    </>
-                  ) : (
-                    activeStage.heading
-                  )}
-                </h1>
-
-                <p
-                  className={`mt-1.5 inline-block rounded-full px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none ${isCenter
-                    ? "bg-[#211D16]/70 text-[#FFE1B0] sm:drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
-                    : "bg-[#FFF8E7]/95 sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
-                    }`}
-                  style={isCenter ? undefined : { color: darkAccent }}
-                >
-                  {activeStage.tamil}
-                </p>
-
-                <p
-                  className={`mt-1 hidden text-xs font-medium leading-relaxed sm:mt-1.5 sm:block sm:text-sm ${isCenter
-                    ? "text-[#FFF8E7]/95 drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
-                    : "text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
-                    }`}
-                >
-                  {activeStage.description}
-                </p>
-
-                {isCenter && (
-                  <div className="mt-4 hidden flex-wrap justify-center gap-3 sm:mt-6 sm:flex">
-                    <a href="#collection">
-                      <Button variant="primary" size="md">
-                        Explore Collection
-                      </Button>
-                    </a>
-                    <a href="/shop">
-                      <Button
-                        variant="outline"
-                        size="md"
-                        className="border-[#FFF8E7] bg-[#FFF8E7] text-[#211D16] shadow-md hover:border-[#E8B85C] hover:bg-[#E8B85C] hover:text-[#211D16]"
-                      >
-                        Our Story
-                      </Button>
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              {!isCenter && !isRight && (
-                <div className="hidden sm:flex">
-                  <HeroSideArt stageIndex={activeStage.index} />
-                </div>
-              )}
-
-              {/* Mobile Stage 5 CTAs + minimal progress bar anchored cleanly at bottom */}
-              <div className="flex w-full flex-col items-center gap-3 sm:absolute sm:bottom-6 sm:right-12 sm:w-auto sm:flex-row sm:justify-end">
-                {isCenter && (
-                  <div className="flex w-full justify-center gap-2.5 sm:hidden">
-                    <a href="#collection">
-                      <Button variant="primary" size="sm">
-                        Explore Collection
-                      </Button>
-                    </a>
-                    <a href="/shop">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="border-[#211D16]/50 bg-[#FFF8E7]/90 text-[#211D16]"
-                      >
-                        Our Story
-                      </Button>
-                    </a>
-                  </div>
-                )}
-                <div className="flex items-center justify-center gap-2.5" />
-              </div>
-            </div>
-          );
-        })()}
+        {/* 7-scene continuous scroll-synchronized brand storytelling */}
+        <HeroStoryScenes progress={scrollProgress} />
       </div>
     </section>
   );
