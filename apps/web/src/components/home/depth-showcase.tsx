@@ -40,47 +40,47 @@ export function DepthShowcase() {
     <section
       ref={sectionRef}
       aria-label="ZAHRA editorial pottery showcase"
-      className="relative flex min-h-[70vh] w-full flex-col items-center justify-center overflow-x-clip bg-[radial-gradient(ellipse_at_50%_40%,#F4ECE0_0%,#E7D7C2_52%,#D8C2A6_100%)] px-5 py-16 sm:min-h-[88vh] sm:py-28"
+      className="relative flex min-h-[70vh] w-full flex-col items-center justify-center overflow-x-clip bg-[radial-gradient(ellipse_at_50%_40%,#FFF3DE_0%,#FFE4B5_52%,#D9B8FF_100%)] px-5 py-16 sm:min-h-[88vh] sm:py-28"
     >
-      {/* Glossy brushed silver chrome sphere (left) */}
+      {/* Neon Turquoise sphere (left) */}
       <div
-        className="pointer-events-none absolute left-[7%] top-[24%] h-10 w-10 rounded-full shadow-[0_14px_28px_rgba(33,29,22,0.22)] transition-transform duration-150 ease-out will-change-transform sm:left-[12%] sm:top-[30%] sm:h-20 sm:w-20"
+        className="pointer-events-none absolute left-[7%] top-[24%] h-10 w-10 rounded-full shadow-[0_14px_28px_rgba(0,245,212,0.35)] transition-transform duration-150 ease-out will-change-transform sm:left-[12%] sm:top-[30%] sm:h-20 sm:w-20"
         style={{
           background:
-            "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E5E5E7 24%, #9A9B9E 58%, #4F5053 84%, #C8C8CA 100%)",
+            "radial-gradient(circle at 32% 28%, #E6FFF9 0%, #00F5D4 35%, #00B39A 75%, #005C4F 100%)",
           transform: `translate3d(0, ${offset * -46}px, 0)`,
         }}
         aria-hidden="true"
       />
 
-      {/* Glossy translucent amber-honey sphere (right top) */}
+      {/* Electric Pink sphere (right top) */}
       <div
-        className="pointer-events-none absolute right-[8%] top-[20%] h-9 w-9 rounded-full shadow-[0_12px_26px_rgba(140,72,18,0.32)] transition-transform duration-150 ease-out will-change-transform sm:right-[15%] sm:top-[22%] sm:h-16 sm:w-16"
+        className="pointer-events-none absolute right-[8%] top-[20%] h-9 w-9 rounded-full shadow-[0_12px_26px_rgba(255,20,147,0.35)] transition-transform duration-150 ease-out will-change-transform sm:right-[15%] sm:top-[22%] sm:h-16 sm:w-16"
         style={{
           background:
-            "radial-gradient(circle at 30% 28%, #FFF6D6 0%, #F5BA4B 28%, #C86E18 66%, #6E3209 100%)",
+            "radial-gradient(circle at 30% 28%, #FFD6EC 0%, #FF1493 38%, #B0005E 78%, #590030 100%)",
           transform: `translate3d(0, ${offset * 38}px, 0)`,
         }}
         aria-hidden="true"
       />
 
-      {/* Small amber droplet sphere (lower left) */}
+      {/* Radium Lime sphere (lower left) */}
       <div
-        className="pointer-events-none absolute bottom-[24%] left-[14%] hidden h-11 w-11 rounded-full shadow-[0_10px_22px_rgba(140,72,18,0.28)] transition-transform duration-150 ease-out will-change-transform sm:block"
+        className="pointer-events-none absolute bottom-[24%] left-[14%] hidden h-11 w-11 rounded-full shadow-[0_10px_22px_rgba(191,255,0,0.40)] transition-transform duration-150 ease-out will-change-transform sm:block"
         style={{
           background:
-            "radial-gradient(circle at 32% 28%, #FFF4CC 0%, #EFA733 32%, #B55B10 72%, #5C2805 100%)",
+            "radial-gradient(circle at 32% 28%, #F7FFCC 0%, #BFFF00 40%, #76A800 80%, #3A5400 100%)",
           transform: `translate3d(0, ${offset * 30}px, 0)`,
         }}
         aria-hidden="true"
       />
 
-      {/* Brushed silver chrome sphere (lower right) */}
+      {/* Electric Lavender sphere (lower right) */}
       <div
-        className="pointer-events-none absolute bottom-[20%] right-[12%] hidden h-14 w-14 rounded-full shadow-[0_14px_28px_rgba(33,29,22,0.22)] transition-transform duration-150 ease-out will-change-transform sm:block"
+        className="pointer-events-none absolute bottom-[20%] right-[12%] hidden h-14 w-14 rounded-full shadow-[0_14px_28px_rgba(191,95,255,0.35)] transition-transform duration-150 ease-out will-change-transform sm:block"
         style={{
           background:
-            "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E1E1E3 22%, #8C8D90 60%, #434447 86%, #BFC0C2 100%)",
+            "radial-gradient(circle at 32% 28%, #F5E6FF 0%, #BF5FFF 38%, #7B22C4 78%, #3B0C63 100%)",
           transform: `translate3d(0, ${offset * -34}px, 0)`,
         }}
         aria-hidden="true"

@@ -8,17 +8,25 @@
   --font-manrope: "Manrope", system-ui, sans-serif;
   --font-tamil: "Noto Sans Tamil", system-ui, sans-serif;
 
-  /* Brand Palette */
-  --color-espresso: #211d16;
-  --color-earth: #38271f;
-  --color-clay: #794823;
-  --color-clay-hover: #613819;
-  --color-gold: #b89a60;
-  --color-sand: #d2bca3;
-  --color-ivory: #f5efe6;
-  --color-limestone: #e8dfd2;
-  --color-porcelain: #faf7f2;
-  --color-muted: #75685d;
+  /* Brand Palette — Vibrant Edition */
+  --color-espresso: #1a1510;
+  --color-earth: #241914;
+  --color-clay: #ff6700;
+  --color-clay-hover: #e05600;
+  --color-gold: #bfff00;
+  --color-sand: #bf5fff;
+  --color-ivory: #fff3de;
+  --color-limestone: #ffe8c8;
+  --color-porcelain: #fffaf0;
+  --color-muted: #5c4b3f;
+
+  /* Direct Vibrant Tokens */
+  --color-radium-lime: #bfff00;
+  --color-electric-pink: #ff1493;
+  --color-vibrant-orange: #ff6700;
+  --color-electric-lavender: #bf5fff;
+  --color-neon-turquoise: #00f5d4;
+  --color-warm-ivory: #fff3de;
 
   /* Semantic Light Surface Tokens (Storefront, Checkout, Admin) */
   --bg-page: var(--color-ivory);
@@ -26,27 +34,27 @@
   --bg-subtle: var(--color-limestone);
   --fg-primary: var(--color-earth);
   --fg-secondary: var(--color-muted);
-  --border-subtle: var(--color-sand);
+  --border-subtle: rgba(191, 95, 255, 0.35);
 
   /* Actions */
-  --action-primary: var(--color-clay);
-  --action-primary-hover: var(--color-clay-hover);
-  --action-primary-fg: var(--color-porcelain);
-  --action-secondary: var(--color-earth);
-  --action-secondary-hover: var(--color-espresso);
-  --action-secondary-fg: var(--color-ivory);
-  --focus-ring: var(--color-clay);
+  --action-primary: var(--color-vibrant-orange);
+  --action-primary-hover: var(--color-electric-pink);
+  --action-primary-fg: #ffffff;
+  --action-secondary: var(--color-electric-pink);
+  --action-secondary-hover: var(--color-electric-lavender);
+  --action-secondary-fg: #ffffff;
+  --focus-ring: var(--color-neon-turquoise);
 
-  /* Status Tokens (WCAG AA on light surfaces) */
-  --status-success: #3e5c3e;
-  --status-warning: #8a6421;
-  --status-error: #8f3428;
+  /* Status Tokens */
+  --status-success: #00b89c;
+  --status-warning: #ff6700;
+  --status-error: #ff1493;
 
-  /* Dark Cinematic Section Tokens (Hero, Clay World, Journey) */
-  --bg-cinematic: #2b261c;
-  --bg-cinematic-deep: var(--color-espresso);
-  --fg-cinematic: var(--color-ivory);
-  --fg-cinematic-muted: var(--color-sand);
+  /* Cinematic / Dark Surface Tokens */
+  --bg-cinematic: #1b1420;
+  --bg-cinematic-deep: #120d16;
+  --fg-cinematic: var(--color-warm-ivory);
+  --fg-cinematic-muted: #e6d4ff;
 
   /* Elevation & Radii */
   --radius-sm: 2px;
