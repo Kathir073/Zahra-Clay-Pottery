@@ -367,26 +367,94 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
             </span>
           </h2>
 
-          {/* Animated moving delivery truck */}
-          <div className="mt-3 overflow-hidden py-1" style={{ width: "220px" }}>
-            <svg
-              viewBox="0 0 120 48"
-              className="h-10 w-24"
-              style={{ transform: `translate3d(${(s6.local - 0.5) * 140}px, 0, 0)` }}
-              fill="none"
-            >
-              <rect x="4" y="10" width="66" height="26" rx="3" fill="#FF6700" />
-              <path d="M70 18h20l14 12v6H70V18Z" fill="#00F5D4" />
-              <circle cx="26" cy="38" r="7" fill="#1A1510" stroke="#BFFF00" strokeWidth="2.5" />
-              <circle cx="88" cy="38" r="7" fill="#1A1510" stroke="#BFFF00" strokeWidth="2.5" />
-              <path d="M0 18h-12M2 26h-10" stroke="#FFF3DE" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </div>
-
-          <div className="mt-2 flex flex-wrap justify-end gap-2 text-xs font-bold text-[#1A1510]">
+          <div className="mt-4 flex flex-wrap justify-end gap-2 text-xs font-bold text-[#1A1510]">
             <span className="rounded-full bg-[#BFFF00] px-3 py-1">Protective Packaging</span>
             <span className="rounded-full bg-[#00F5D4] px-3 py-1">Secure Handling</span>
             <span className="rounded-full bg-[#FFF3DE] px-3 py-1">Reliable Delivery</span>
+          </div>
+        </div>
+      )}
+
+      {/* Full-width animated realistic ZAHRA delivery truck lane driving across bottom in Scene 06 */}
+      {s6.active && (
+        <div
+          className="pointer-events-none fixed inset-x-0 bottom-5 z-20 overflow-hidden sm:absolute sm:bottom-7"
+          style={{ opacity: s6.opacity }}
+          aria-hidden="true"
+        >
+          {/* Subtle road line */}
+          <div className="absolute inset-x-0 bottom-2 h-[2px] bg-gradient-to-r from-transparent via-[#FFF3DE]/55 to-transparent" />
+          <div
+            className="will-change-transform"
+            style={{
+              transform: `translate3d(${-20 + s6.local * 105}vw, 0, 0)`,
+            }}
+          >
+            <svg viewBox="0 0 260 110" className="h-20 w-48 drop-shadow-[0_14px_20px_rgba(0,0,0,0.38)] sm:h-28 sm:w-64" fill="none">
+              <defs>
+                <linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFF3DE" />
+                  <stop offset="68%" stopColor="#EAD6B7" />
+                  <stop offset="100%" stopColor="#B89A60" />
+                </linearGradient>
+                <linearGradient id="truckCab" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#9A5C32" />
+                  <stop offset="100%" stopColor="#4A2914" />
+                </linearGradient>
+                <linearGradient id="headlightBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#BFFF00" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="#BFFF00" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {/* Road contact shadow */}
+              <ellipse cx="122" cy="96" rx="108" ry="6" fill="#000" opacity="0.35" />
+              {/* Headlight glow */}
+              <path d="M228 66 L260 56 L260 80 L228 74 Z" fill="url(#headlightBeam)" />
+              {/* Trailing speed lines */}
+              <g stroke="#FFF3DE" strokeWidth="2.5" strokeLinecap="round" opacity="0.7">
+                <line x1="2" y1="32" x2="22" y2="32" />
+                <line x1="8" y1="48" x2="26" y2="48" />
+                <line x1="0" y1="64" x2="18" y2="64" />
+              </g>
+              {/* Cargo box */}
+              <rect x="28" y="18" width="128" height="62" rx="6" fill="url(#truckBody)" stroke="#38271F" strokeWidth="2" />
+              {/* Cargo accent stripe & ZAHRA branding */}
+              <rect x="28" y="64" width="128" height="8" fill="#FF6700" />
+              <text x="92" y="48" textAnchor="middle" fill="#38271F" fontSize="22" fontWeight="800" fontFamily="Georgia, serif" letterSpacing="4">
+                ZAHRA
+              </text>
+              <text x="92" y="59" textAnchor="middle" fill="#794823" fontSize="6.5" fontWeight="700" letterSpacing="2">
+                CLAY POTTERY
+              </text>
+              {/* Tail light */}
+              <rect x="28" y="68" width="5" height="9" rx="1" fill="#FF1493" />
+              {/* Chassis */}
+              <rect x="28" y="76" width="194" height="8" rx="2" fill="#211D16" />
+              {/* Cab */}
+              <path d="M158 34 h36 c4 0 8 3 10 7 l14 19 c4 4 6 8 6 14 v6 H158 V34 Z" fill="url(#truckCab)" stroke="#211D16" strokeWidth="2" />
+              {/* Windshield with gloss */}
+              <path d="M168 41 h23 l12 16 h-35 V41 Z" fill="#00F5D4" fillOpacity="0.82" stroke="#211D16" strokeWidth="1.5" />
+              <path d="M174 41 l-4 16 h5 l4-16 Z" fill="#FFFFFF" opacity="0.45" />
+              {/* Door handle & headlight */}
+              <rect x="164" y="63" width="8" height="2.5" rx="1" fill="#E8B85C" />
+              <rect x="219" y="64" width="6" height="8" rx="1.5" fill="#BFFF00" />
+              {/* Rear spinning wheel */}
+              <g transform={`rotate(${s6.local * 960} 68 84)`}>
+                <circle cx="68" cy="84" r="14" fill="#1A1510" stroke="#38271F" strokeWidth="2" />
+                <circle cx="68" cy="84" r="8" fill="#D2BCA3" />
+                <circle cx="68" cy="84" r="3" fill="#1A1510" />
+                <line x1="60" y1="84" x2="76" y2="84" stroke="#1A1510" strokeWidth="1.6" />
+                <line x1="68" y1="76" x2="68" y2="92" stroke="#1A1510" strokeWidth="1.6" />
+              </g>
+              {/* Front spinning wheel */}
+              <g transform={`rotate(${s6.local * 960} 192 84)`}>
+                <circle cx="192" cy="84" r="14" fill="#1A1510" stroke="#38271F" strokeWidth="2" />
+                <circle cx="192" cy="84" r="8" fill="#D2BCA3" />
+                <circle cx="192" cy="84" r="3" fill="#1A1510" />
+                <line x1="184" y1="84" x2="200" y2="84" stroke="#1A1510" strokeWidth="1.6" />
+                <line x1="192" y1="76" x2="192" y2="92" stroke="#1A1510" strokeWidth="1.6" />
+              </g>
+            </svg>
           </div>
         </div>
       )}
