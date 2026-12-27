@@ -284,6 +284,137 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
+      {/* Detailed realistic traditional wood-fired clay kiln animation in Scene 04 */}
+      {s4.active && (
+        <div
+          className="pointer-events-none fixed bottom-[76px] left-4 z-20 sm:absolute sm:bottom-6 sm:left-12"
+          style={{
+            opacity: s4.opacity,
+            transform: `translate3d(0, ${(1 - s4.enter) * 32}px, 0)`,
+          }}
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 240 200"
+            className="h-40 w-48 drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)] sm:h-56 sm:w-64"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id="kilnBrick" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#B65C2A" />
+                <stop offset="52%" stopColor="#7A3A1B" />
+                <stop offset="100%" stopColor="#3B1A0B" />
+              </linearGradient>
+              <radialGradient id="fireGlow" cx="50%" cy="72%" r="55%">
+                <stop offset="0%" stopColor="#BFFF00" stopOpacity="0.95" />
+                <stop offset="40%" stopColor="#FF6700" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#4A1205" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Rising warm smoke curls tied to scroll progress */}
+            <g stroke="#FFF3DE" strokeWidth="4" strokeLinecap="round" opacity="0.5">
+              <path
+                d="M112 46 c-8-14 10-20 2-36"
+                style={{ transform: `translate3d(0, ${-s4.local * 18}px, 0)` }}
+              />
+              <path
+                d="M130 44 c10-12-8-22 2-36"
+                style={{ transform: `translate3d(0, ${-s4.local * 24}px, 0)` }}
+              />
+            </g>
+
+            {/* Floating golden ember sparks */}
+            <g fill="#BFFF00">
+              <circle
+                cx="96"
+                cy="34"
+                r="2.8"
+                style={{ transform: `translate3d(${Math.sin(s4.local * 10) * 6}px, ${-s4.local * 26}px, 0)` }}
+              />
+              <circle
+                cx="144"
+                cy="28"
+                r="2.2"
+                fill="#FF6700"
+                style={{ transform: `translate3d(${Math.cos(s4.local * 9) * -6}px, ${-s4.local * 32}px, 0)` }}
+              />
+              <circle
+                cx="120"
+                cy="22"
+                r="2.5"
+                style={{ transform: `translate3d(${Math.sin(s4.local * 12) * 5}px, ${-s4.local * 22}px, 0)` }}
+              />
+            </g>
+
+            {/* Ground shadow */}
+            <ellipse cx="120" cy="186" rx="96" ry="8" fill="#000" opacity="0.38" />
+
+            {/* Top chimney vent */}
+            <rect x="96" y="48" width="48" height="22" rx="3" fill="#5C2B14" stroke="#1A1510" strokeWidth="2" />
+            <rect x="90" y="44" width="60" height="8" rx="2" fill="#3B1A0B" stroke="#1A1510" strokeWidth="2" />
+
+            {/* Curved brick dome kiln body */}
+            <path
+              d="M30 184 C30 98, 70 64, 120 64 C170 64, 210 98, 210 184 Z"
+              fill="url(#kilnBrick)"
+              stroke="#1A1510"
+              strokeWidth="2.5"
+            />
+
+            {/* Subtle brick row texture lines */}
+            <g stroke="#2B1208" strokeWidth="1.2" opacity="0.45">
+              <path d="M52 106 h136M40 128 h160M34 150 h172M32 170 h176" />
+              <path d="M84 86 v20M120 86 v20M156 86 v20M68 106 v22M172 106 v22M54 128 v22M186 128 v22" />
+            </g>
+
+            {/* Arched kiln fire mouth */}
+            <path
+              d="M78 184 V142 C78 112, 162 112, 162 142 V184 Z"
+              fill="#220B05"
+              stroke="#1A1510"
+              strokeWidth="3"
+            />
+            <ellipse cx="120" cy="158" rx="44" ry="34" fill="url(#fireGlow)" />
+
+            {/* Clay pots visible glowing inside the kiln */}
+            <g opacity="0.82">
+              <ellipse cx="102" cy="152" rx="10" ry="12" fill="#6E2E14" stroke="#FF6700" strokeWidth="1.2" />
+              <ellipse cx="138" cy="152" rx="10" ry="12" fill="#6E2E14" stroke="#FF6700" strokeWidth="1.2" />
+              <ellipse cx="120" cy="144" rx="11" ry="13" fill="#8C3E1B" stroke="#BFFF00" strokeWidth="1.2" />
+            </g>
+
+            {/* Crossed burning wood logs */}
+            <g stroke="#1A1510" strokeWidth="1.5">
+              <rect x="86" y="170" width="68" height="9" rx="4" transform="rotate(-7 120 174)" fill="#4A2511" />
+              <rect x="86" y="170" width="68" height="9" rx="4" transform="rotate(8 120 174)" fill="#381A0B" />
+            </g>
+
+            {/* Multi-layered dancing flames tied to scroll progress */}
+            <g
+              style={{
+                transform: `scale(${0.92 + Math.sin(s4.local * Math.PI * 5) * 0.1})`,
+                transformOrigin: "120px 176px",
+              }}
+            >
+              <path
+                d="M120 120 C138 142, 148 156, 142 178 C134 184, 106 184, 98 178 C92 156, 102 142, 120 120 Z"
+                fill="#FF6700"
+              />
+              <path
+                d="M120 134 C132 150, 137 160, 133 176 C127 180, 113 180, 107 176 C103 160, 108 150, 120 134 Z"
+                fill="#FF1493"
+                opacity="0.7"
+              />
+              <path
+                d="M120 144 C128 156, 131 164, 128 175 C124 178, 116 178, 112 175 C109 164, 112 156, 120 144 Z"
+                fill="#BFFF00"
+              />
+            </g>
+          </svg>
+        </div>
+      )}
+
       {/* SCENE 05 — Premium Quality (Mobile: center, Desktop: left center) */}
       {s5.active && (
         <div
