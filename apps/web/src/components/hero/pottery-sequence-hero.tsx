@@ -14,6 +14,7 @@ import {
   type SequenceStage,
 } from "@/animations/pottery-sequence";
 import { Button } from "@/components/ui/button";
+import { HeroLogoSequence } from "@/components/hero/hero-logo-sequence";
 import { HeroSideArt } from "@/components/hero/hero-side-art";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -324,6 +325,7 @@ export function PotterySequenceHero() {
       className={`relative w-full ${heightClass}`}
       style={{ backgroundColor: posterBg }}
     >
+      <HeroLogoSequence />
       <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden">
         {/* Full-bleed edge-to-edge visual stage (no top/bottom shades or bands) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -338,20 +340,6 @@ export function PotterySequenceHero() {
 
           {/* Live HTML5 Canvas renderer */}
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-
-          {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-[26%] flex justify-center transition-opacity duration-500 sm:top-[12%]"
-            style={{
-              opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0,
-            }}
-          >
-            <img
-              src="/branding/zahra-logo.png"
-              alt="ZAHRA Clay Pottery"
-              className="w-72 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-[540px] lg:w-[640px]"
-            />
-          </div>
         </div>
 
         {/* Dynamic stage overlay: Stage 1 stays pure (logo + header only); Stages 2-5 show content */}
