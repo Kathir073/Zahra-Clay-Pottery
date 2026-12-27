@@ -287,16 +287,16 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
       {/* Detailed realistic traditional wood-fired clay kiln animation in Scene 04 */}
       {s4.active && (
         <div
-          className="pointer-events-none fixed left-1/2 top-20 z-20 -translate-x-1/2 sm:absolute sm:bottom-6 sm:left-12 sm:top-auto sm:translate-x-0"
+          className="pointer-events-none fixed right-4 top-[29%] z-20 sm:absolute sm:bottom-6 sm:left-12 sm:right-auto sm:top-auto"
           style={{
             opacity: s4.opacity,
-            transform: `translate3d(0, ${(1 - s4.enter) * 24}px, 0)`,
+            transform: `translate3d(0, ${(1 - s4.enter) * 20}px, 0)`,
           }}
           aria-hidden="true"
         >
           <svg
             viewBox="0 0 220 220"
-            className="h-36 w-36 drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)] sm:h-56 sm:w-56"
+            className="h-28 w-28 drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] sm:h-56 sm:w-56"
             fill="none"
           >
             <defs>
