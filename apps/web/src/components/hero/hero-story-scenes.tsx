@@ -390,40 +390,44 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
               transform: `translate3d(${-20 + s6.local * 105}vw, 0, 0)`,
             }}
           >
-            <svg viewBox="0 0 260 110" className="h-20 w-48 drop-shadow-[0_14px_20px_rgba(0,0,0,0.38)] sm:h-28 sm:w-64" fill="none">
+            <svg
+              viewBox="0 0 260 110"
+              className="h-28 w-64 drop-shadow-[0_16px_26px_rgba(0,0,0,0.45)] sm:h-40 sm:w-96"
+              fill="none"
+            >
               <defs>
                 <linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FFF3DE" />
-                  <stop offset="68%" stopColor="#EAD6B7" />
-                  <stop offset="100%" stopColor="#B89A60" />
+                  <stop offset="0%" stopColor="#FF8C2A" />
+                  <stop offset="65%" stopColor="#FF6700" />
+                  <stop offset="100%" stopColor="#C94800" />
                 </linearGradient>
                 <linearGradient id="truckCab" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#9A5C32" />
-                  <stop offset="100%" stopColor="#4A2914" />
+                  <stop offset="0%" stopColor="#2A2033" />
+                  <stop offset="100%" stopColor="#120D16" />
                 </linearGradient>
                 <linearGradient id="headlightBeam" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#BFFF00" stopOpacity="0.6" />
+                  <stop offset="0%" stopColor="#BFFF00" stopOpacity="0.7" />
                   <stop offset="100%" stopColor="#BFFF00" stopOpacity="0" />
                 </linearGradient>
               </defs>
               {/* Road contact shadow */}
-              <ellipse cx="122" cy="96" rx="108" ry="6" fill="#000" opacity="0.35" />
+              <ellipse cx="122" cy="96" rx="108" ry="6" fill="#000" opacity="0.38" />
               {/* Headlight glow */}
               <path d="M228 66 L260 56 L260 80 L228 74 Z" fill="url(#headlightBeam)" />
               {/* Trailing speed lines */}
-              <g stroke="#FFF3DE" strokeWidth="2.5" strokeLinecap="round" opacity="0.7">
+              <g stroke="#BFFF00" strokeWidth="2.5" strokeLinecap="round" opacity="0.8">
                 <line x1="2" y1="32" x2="22" y2="32" />
                 <line x1="8" y1="48" x2="26" y2="48" />
                 <line x1="0" y1="64" x2="18" y2="64" />
               </g>
               {/* Cargo box */}
-              <rect x="28" y="18" width="128" height="62" rx="6" fill="url(#truckBody)" stroke="#38271F" strokeWidth="2" />
+              <rect x="28" y="18" width="128" height="62" rx="6" fill="url(#truckBody)" stroke="#1A1510" strokeWidth="2" />
               {/* Cargo accent stripe & ZAHRA branding */}
-              <rect x="28" y="64" width="128" height="8" fill="#FF6700" />
-              <text x="92" y="48" textAnchor="middle" fill="#38271F" fontSize="22" fontWeight="800" fontFamily="Georgia, serif" letterSpacing="4">
+              <rect x="28" y="64" width="128" height="8" fill="#BFFF00" />
+              <text x="92" y="48" textAnchor="middle" fill="#FFF3DE" fontSize="22" fontWeight="800" fontFamily="Georgia, serif" letterSpacing="4">
                 ZAHRA
               </text>
-              <text x="92" y="59" textAnchor="middle" fill="#794823" fontSize="6.5" fontWeight="700" letterSpacing="2">
+              <text x="92" y="59" textAnchor="middle" fill="#1A1510" fontSize="6.5" fontWeight="800" letterSpacing="2">
                 CLAY POTTERY
               </text>
               {/* Tail light */}
