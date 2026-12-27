@@ -378,7 +378,7 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
       {/* Full-width animated realistic ZAHRA delivery truck lane driving across bottom in Scene 06 */}
       {s6.active && (
         <div
-          className="pointer-events-none fixed inset-x-0 bottom-5 z-20 overflow-hidden sm:absolute sm:bottom-7"
+          className="pointer-events-none fixed inset-x-0 bottom-[76px] z-20 overflow-hidden sm:absolute sm:bottom-7"
           style={{ opacity: s6.opacity }}
           aria-hidden="true"
         >
