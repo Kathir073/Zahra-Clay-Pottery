@@ -290,16 +290,17 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
           className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-start text-left sm:inset-x-auto sm:left-10 sm:max-w-lg lg:left-14"
           style={{ opacity: s5.opacity }}
         >
-          {/* Rotating quality seal */}
-          <div
-            className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-[#BFFF00] bg-[#1A1510]/80 text-[10px] font-extrabold uppercase tracking-wider text-[#BFFF00] sm:h-16 sm:w-16"
-            style={{ transform: `rotate(${s5.local * 180}deg)` }}
-          >
-            100%
+          {/* Rotating quality seal (outer dashed ring rotates; text stays upright) */}
+          <div className="relative mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#1A1510]/85 text-[11px] font-extrabold uppercase tracking-wider text-[#BFFF00] shadow-lg sm:h-16 sm:w-16">
+            <span
+              className="absolute inset-0 rounded-full border-2 border-dashed border-[#BFFF00]"
+              style={{ transform: `rotate(${s5.local * 180}deg)` }}
+            />
+            <span className="relative">100%</span>
           </div>
 
           <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
-            <span className="block text-[36px] text-[#00F5D4] [text-shadow:0_4px_18px_rgba(0,0,0,0.45)] sm:text-[64px] lg:text-[78px]">
+            <span className="block text-[36px] text-[#1A1510] [text-shadow:0_2px_14px_rgba(255,243,222,0.7)] sm:text-[64px] lg:text-[78px]">
               PURE EARTH.
             </span>
             <span
