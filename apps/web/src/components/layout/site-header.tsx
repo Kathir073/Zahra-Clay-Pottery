@@ -75,10 +75,13 @@ export function SiteHeader() {
             <Menu className="h-5 w-5" strokeWidth={1.75} />
           </button>
 
-          {/* Logo: centered on mobile, far-left on desktop */}
+          {/* Logo: centered on mobile, far-left on desktop (hidden initially on homepage until hero logo docks) */}
           <Link
             href="/"
-            className="absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center md:static md:translate-x-0"
+            id="zahra-header-logo"
+            className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center transition-opacity duration-200 md:static md:translate-x-0 ${
+              pathname === "/" ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
             aria-label="ZAHRA Home"
           >
             <img
