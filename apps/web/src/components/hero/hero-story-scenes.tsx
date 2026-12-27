@@ -306,7 +306,16 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
                 transformOrigin: "130px 104px",
               }}
             >
-              <rect x="128" y="42" width="7" height="68" rx="3.5" fill="#E8B85C" stroke="#38271F" strokeWidth="1.5" />
+              <rect
+                x="128"
+                y="42"
+                width="7"
+                height="68"
+                rx="3.5"
+                fill="#E8B85C"
+                stroke="#38271F"
+                strokeWidth="1.5"
+              />
             </g>
 
             {/* Wide traditional terracotta cooking pot body */}
@@ -317,12 +326,34 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
               strokeWidth="2.5"
             />
             {/* Decorative cream ring band */}
-            <path d="M52 136 c32 10 84 10 116 0" stroke="#FFF3DE" strokeWidth="2" fill="none" opacity="0.65" />
+            <path
+              d="M52 136 c32 10 84 10 116 0"
+              stroke="#FFF3DE"
+              strokeWidth="2"
+              fill="none"
+              opacity="0.65"
+            />
             {/* Gloss highlight */}
-            <ellipse cx="74" cy="134" rx="8" ry="18" fill="#FFFFFF" opacity="0.18" transform="rotate(-12 74 134)" />
+            <ellipse
+              cx="74"
+              cy="134"
+              rx="8"
+              ry="18"
+              fill="#FFFFFF"
+              opacity="0.18"
+              transform="rotate(-12 74 134)"
+            />
 
             {/* Flared clay rim & simmering mouth */}
-            <ellipse cx="110" cy="106" rx="68" ry="16" fill="#B65C2A" stroke="#1A1510" strokeWidth="2.5" />
+            <ellipse
+              cx="110"
+              cy="106"
+              rx="68"
+              ry="16"
+              fill="#B65C2A"
+              stroke="#1A1510"
+              strokeWidth="2.5"
+            />
             <ellipse cx="110" cy="106" rx="56" ry="10" fill="#4A1D0A" />
 
             {/* Subtle simmering bubbles inside pot */}
@@ -331,21 +362,30 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
               cy="106"
               r="3.5"
               fill="#BFFF00"
-              style={{ transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 12)) * 0.6})`, transformOrigin: "94px 106px" }}
+              style={{
+                transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 12)) * 0.6})`,
+                transformOrigin: "94px 106px",
+              }}
             />
             <circle
               cx="118"
               cy="108"
               r="3"
               fill="#00F5D4"
-              style={{ transform: `scale(${0.6 + Math.abs(Math.cos(s3.local * 10)) * 0.6})`, transformOrigin: "118px 108px" }}
+              style={{
+                transform: `scale(${0.6 + Math.abs(Math.cos(s3.local * 10)) * 0.6})`,
+                transformOrigin: "118px 108px",
+              }}
             />
             <circle
               cx="132"
               cy="104"
               r="2.5"
               fill="#FFF3DE"
-              style={{ transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 14)) * 0.6})`, transformOrigin: "132px 104px" }}
+              style={{
+                transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 14)) * 0.6})`,
+                transformOrigin: "132px 104px",
+              }}
             />
           </svg>
         </div>
@@ -440,20 +480,26 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
                 cx="96"
                 cy="34"
                 r="2.8"
-                style={{ transform: `translate3d(${Math.sin(s4.local * 10) * 6}px, ${-s4.local * 26}px, 0)` }}
+                style={{
+                  transform: `translate3d(${Math.sin(s4.local * 10) * 6}px, ${-s4.local * 26}px, 0)`,
+                }}
               />
               <circle
                 cx="144"
                 cy="28"
                 r="2.2"
                 fill="#FF6700"
-                style={{ transform: `translate3d(${Math.cos(s4.local * 9) * -6}px, ${-s4.local * 32}px, 0)` }}
+                style={{
+                  transform: `translate3d(${Math.cos(s4.local * 9) * -6}px, ${-s4.local * 32}px, 0)`,
+                }}
               />
               <circle
                 cx="120"
                 cy="22"
                 r="2.5"
-                style={{ transform: `translate3d(${Math.sin(s4.local * 12) * 5}px, ${-s4.local * 22}px, 0)` }}
+                style={{
+                  transform: `translate3d(${Math.sin(s4.local * 12) * 5}px, ${-s4.local * 22}px, 0)`,
+                }}
               />
             </g>
 
@@ -461,8 +507,26 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
             <ellipse cx="120" cy="186" rx="96" ry="8" fill="#000" opacity="0.38" />
 
             {/* Top chimney vent */}
-            <rect x="96" y="48" width="48" height="22" rx="3" fill="#5C2B14" stroke="#1A1510" strokeWidth="2" />
-            <rect x="90" y="44" width="60" height="8" rx="2" fill="#3B1A0B" stroke="#1A1510" strokeWidth="2" />
+            <rect
+              x="96"
+              y="48"
+              width="48"
+              height="22"
+              rx="3"
+              fill="#5C2B14"
+              stroke="#1A1510"
+              strokeWidth="2"
+            />
+            <rect
+              x="90"
+              y="44"
+              width="60"
+              height="8"
+              rx="2"
+              fill="#3B1A0B"
+              stroke="#1A1510"
+              strokeWidth="2"
+            />
 
             {/* Curved brick dome kiln body */}
             <path
@@ -489,15 +553,55 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
 
             {/* Clay pots visible glowing inside the kiln */}
             <g opacity="0.82">
-              <ellipse cx="102" cy="152" rx="10" ry="12" fill="#6E2E14" stroke="#FF6700" strokeWidth="1.2" />
-              <ellipse cx="138" cy="152" rx="10" ry="12" fill="#6E2E14" stroke="#FF6700" strokeWidth="1.2" />
-              <ellipse cx="120" cy="144" rx="11" ry="13" fill="#8C3E1B" stroke="#BFFF00" strokeWidth="1.2" />
+              <ellipse
+                cx="102"
+                cy="152"
+                rx="10"
+                ry="12"
+                fill="#6E2E14"
+                stroke="#FF6700"
+                strokeWidth="1.2"
+              />
+              <ellipse
+                cx="138"
+                cy="152"
+                rx="10"
+                ry="12"
+                fill="#6E2E14"
+                stroke="#FF6700"
+                strokeWidth="1.2"
+              />
+              <ellipse
+                cx="120"
+                cy="144"
+                rx="11"
+                ry="13"
+                fill="#8C3E1B"
+                stroke="#BFFF00"
+                strokeWidth="1.2"
+              />
             </g>
 
             {/* Crossed burning wood logs */}
             <g stroke="#1A1510" strokeWidth="1.5">
-              <rect x="86" y="170" width="68" height="9" rx="4" transform="rotate(-7 120 174)" fill="#4A2511" />
-              <rect x="86" y="170" width="68" height="9" rx="4" transform="rotate(8 120 174)" fill="#381A0B" />
+              <rect
+                x="86"
+                y="170"
+                width="68"
+                height="9"
+                rx="4"
+                transform="rotate(-7 120 174)"
+                fill="#4A2511"
+              />
+              <rect
+                x="86"
+                y="170"
+                width="68"
+                height="9"
+                rx="4"
+                transform="rotate(8 120 174)"
+                fill="#381A0B"
+              />
             </g>
 
             {/* Multi-layered dancing flames tied to scroll progress */}
@@ -662,13 +766,39 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
                 <line x1="0" y1="64" x2="18" y2="64" />
               </g>
               {/* Cargo box */}
-              <rect x="28" y="18" width="128" height="62" rx="6" fill="url(#truckBody)" stroke="#1A1510" strokeWidth="2" />
+              <rect
+                x="28"
+                y="18"
+                width="128"
+                height="62"
+                rx="6"
+                fill="url(#truckBody)"
+                stroke="#1A1510"
+                strokeWidth="2"
+              />
               {/* Cargo accent stripe & ZAHRA branding */}
               <rect x="28" y="64" width="128" height="8" fill="#BFFF00" />
-              <text x="92" y="48" textAnchor="middle" fill="#FFF3DE" fontSize="22" fontWeight="800" fontFamily="Georgia, serif" letterSpacing="4">
+              <text
+                x="92"
+                y="48"
+                textAnchor="middle"
+                fill="#FFF3DE"
+                fontSize="22"
+                fontWeight="800"
+                fontFamily="Georgia, serif"
+                letterSpacing="4"
+              >
                 ZAHRA
               </text>
-              <text x="92" y="59" textAnchor="middle" fill="#1A1510" fontSize="6.5" fontWeight="800" letterSpacing="2">
+              <text
+                x="92"
+                y="59"
+                textAnchor="middle"
+                fill="#1A1510"
+                fontSize="6.5"
+                fontWeight="800"
+                letterSpacing="2"
+              >
                 CLAY POTTERY
               </text>
               {/* Tail light */}
@@ -676,9 +806,20 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
               {/* Chassis */}
               <rect x="28" y="76" width="194" height="8" rx="2" fill="#211D16" />
               {/* Cab */}
-              <path d="M158 34 h36 c4 0 8 3 10 7 l14 19 c4 4 6 8 6 14 v6 H158 V34 Z" fill="url(#truckCab)" stroke="#211D16" strokeWidth="2" />
+              <path
+                d="M158 34 h36 c4 0 8 3 10 7 l14 19 c4 4 6 8 6 14 v6 H158 V34 Z"
+                fill="url(#truckCab)"
+                stroke="#211D16"
+                strokeWidth="2"
+              />
               {/* Windshield with gloss */}
-              <path d="M168 41 h23 l12 16 h-35 V41 Z" fill="#00F5D4" fillOpacity="0.82" stroke="#211D16" strokeWidth="1.5" />
+              <path
+                d="M168 41 h23 l12 16 h-35 V41 Z"
+                fill="#00F5D4"
+                fillOpacity="0.82"
+                stroke="#211D16"
+                strokeWidth="1.5"
+              />
               <path d="M174 41 l-4 16 h5 l4-16 Z" fill="#FFFFFF" opacity="0.45" />
               {/* Door handle & headlight */}
               <rect x="164" y="63" width="8" height="2.5" rx="1" fill="#E8B85C" />

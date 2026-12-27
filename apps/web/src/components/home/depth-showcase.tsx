@@ -24,7 +24,10 @@ export function DepthShowcase() {
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight || 1;
-        const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+        const progress = Math.max(
+          -1,
+          Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh)
+        );
         setOffset(progress);
       });
     };
