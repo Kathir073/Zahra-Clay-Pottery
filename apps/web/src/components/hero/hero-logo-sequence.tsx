@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SCROLL_DISTANCE = 400; // px over which the joined logo docks into the header
+const SCROLL_DISTANCE = 400; // px over which the logo shrinks & docks into the header
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -13,51 +13,19 @@ function easeOutCubic(t: number): number {
 }
 
 /**
- * Two-stage ZAHRA Hero Logo Sequence:
- * Stage 1 (On Load): Split-merge entrance — Left half (ZA + left pot) and Right half
- *   (RA + right pot) glide inward using CSS clip-path: inset(...) and meet seamlessly,
- *   then reveal the tagline. Skipped if page loads already scrolled (scrollY > 50).
- * Stage 2 (On Scroll 0 -> 400px): Unified logo translates along a smooth diagonal arc
- *   and scales via GPU transform directly into the exact getBoundingClientRect() of
- *   #zahra-header-logo, then hands off cleanly to the header logo. Reverses on scroll up.
+ * Scroll-linked ZAHRA logo transition:
+ * - At scrollY = 0: full unified ZAHRA logo sits centered in the hero (header logo hidden).
+ * - Scrolling 0 -> 400px: logo smoothly shrinks and glides along a subtle diagonal arc
+ *   directly into #zahra-header-logo, then hands off seamlessly.
+ * - Scrolling back up smoothly reverses back to the centered hero position.
  */
 export function HeroLogoSequence() {
   const logoRef = useRef<HTMLDivElement>(null);
-  const taglineRef = useRef<HTMLParagraphElement>(null);
   const dockedRef = useRef(false);
-
   const [mounted, setMounted] = useState(false);
-  const [skipEntrance, setSkipEntrance] = useState(false);
-  const [merged, setMerged] = useState(false);
-  const [taglineVisible, setTaglineVisible] = useState(false);
-  const [docked, setDocked] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const initialScrolled = window.scrollY > 50;
-    const headerLogo = document.getElementById("zahra-header-logo");
-    if (initialScrolled) {
-      setSkipEntrance(true);
-      setMerged(true);
-      setTaglineVisible(false);
-      setDocked(true);
-      if (headerLogo) {
-        headerLogo.style.opacity = "1";
-        headerLogo.style.pointerEvents = "auto";
-      }
-      return;
-    }
-
-    if (headerLogo) {
-      headerLogo.style.opacity = "0";
-      headerLogo.style.pointerEvents = "none";
-    }
-    const raf = requestAnimationFrame(() => setMerged(true));
-    const tagTimer = window.setTimeout(() => setTaglineVisible(true), 750);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(tagTimer);
-    };
   }, []);
 
   useEffect(() => {
@@ -69,7 +37,7 @@ export function HeroLogoSequence() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const isMobile = vw < 640;
-      const width = isMobile ? Math.min(280, vw * 0.72) : Math.min(440, vw * 0.36);
+      const width = isMobile ? Math.min(280, vw * 0.72) : Math.min(480, vw * 0.38);
       const height = width / 2.4;
       const left = (vw - width) / 2;
       const top = isMobile ? vh * 0.32 : vh * 0.25;
@@ -79,7 +47,6 @@ export function HeroLogoSequence() {
     const update = () => {
       const headerLogo = document.getElementById("zahra-header-logo");
       const floating = logoRef.current;
-      const tagline = taglineRef.current;
       if (!floating) return;
 
       const scrollY = window.scrollY || 0;
@@ -95,7 +62,6 @@ export function HeroLogoSequence() {
         const target = headerLogo.getBoundingClientRect();
         const targetCx = target.left + target.width / 2;
         const targetCy = target.top + target.height / 2;
-        // Subtle graceful diagonal arc lift on desktop
         const arcOffset = Math.sin(Math.PI * p) * (window.innerWidth < 640 ? 0 : -28);
         tx = (targetCx - start.cx) * p + arcOffset;
         ty = (targetCy - start.cy) * p;
@@ -110,18 +76,9 @@ export function HeroLogoSequence() {
       floating.style.top = `${start.top}px`;
       floating.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
 
-      // Fade out tagline during first 35% of scroll so clean wordmark docks into header
-      if (tagline) {
-        const tagFade = clamp01(1 - rawProgress / 0.35);
-        tagline.style.opacity = rawProgress > 0.01 ? String(tagFade) : "";
-        tagline.style.transform =
-          rawProgress > 0.01 ? `translate3d(0, ${rawProgress * -12}px, 0)` : "";
-      }
-
       const isNowDocked = rawProgress >= 0.99;
       if (isNowDocked !== dockedRef.current) {
         dockedRef.current = isNowDocked;
-        setDocked(isNowDocked);
       }
       floating.style.opacity = isNowDocked ? "0" : "1";
 
@@ -154,62 +111,17 @@ export function HeroLogoSequence() {
 
   if (!mounted) return null;
 
-  const mergeTransition = skipEntrance
-    ? "none"
-    : "transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1)";
-
   return (
     <div
       ref={logoRef}
-      aria-hidden={docked}
       className="pointer-events-none fixed z-[60] flex flex-col items-center will-change-transform"
       style={{ transformOrigin: "center center" }}
     >
-      <div className="relative w-full">
-        <img
-          src="/branding/zahra-logo.png"
-          alt=""
-          className="invisible block w-full select-none object-contain"
-        />
-        <img
-          src="/branding/zahra-logo.png"
-          alt="ZAHRA"
-          className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.20)] will-change-transform"
-          style={{
-            clipPath: "inset(0 50% 0 0)",
-            transform: merged ? "translate3d(0, 0, 0)" : "translate3d(-120px, 0, 0)",
-            opacity: merged ? 1 : 0,
-            transition: mergeTransition,
-          }}
-        />
-        <img
-          src="/branding/zahra-logo.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.20)] will-change-transform"
-          style={{
-            clipPath: "inset(0 0 0 50%)",
-            transform: merged ? "translate3d(0, 0, 0)" : "translate3d(120px, 0, 0)",
-            opacity: merged ? 1 : 0,
-            transition: mergeTransition,
-          }}
-        />
-      </div>
-
-      <p
-        ref={taglineRef}
-        className="mt-2 text-center font-serif text-xs italic tracking-[0.16em] text-[#5C3A1E] will-change-transform sm:text-sm"
-        style={{
-          opacity: taglineVisible && !docked ? 1 : 0,
-          transform: taglineVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 10px, 0)",
-          transition: skipEntrance
-            ? "none"
-            : "opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
-      >
-        Shaped by Earth. Crafted with Soul.
-      </p>
+      <img
+        src="/branding/zahra-logo.png"
+        alt="ZAHRA — Shaped by Earth. Crafted with Soul."
+        className="block w-full select-none object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.20)]"
+      />
     </div>
   );
 }
-
