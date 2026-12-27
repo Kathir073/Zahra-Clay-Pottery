@@ -325,17 +325,14 @@ export function PotterySequenceHero() {
       style={{ backgroundColor: posterBg }}
     >
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
-        {/* Full-bleed visual stage with extra top clearance for the vase rim */}
-        <div
-          className="pointer-events-none absolute inset-x-0 -top-2 bottom-8 sm:-top-2 sm:bottom-12"
-          aria-hidden="true"
-        >
+        {/* Full-bleed edge-to-edge visual stage (no top/bottom shades or bands) */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
           {manifest && (
             <img
               src={`${baseUrl}/${manifest.posters.first}`}
               alt="Empty stainless steel pottery wheel ready for clay"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
           )}
 
@@ -355,27 +352,7 @@ export function PotterySequenceHero() {
               className="w-72 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-[540px] lg:w-[640px]"
             />
           </div>
-
-          {/* Subtle seamless edge blending so the frame melts into the studio background */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `linear-gradient(to bottom, ${posterBg} 0%, transparent 10%, transparent 92%, ${posterBg} 100%)`,
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `radial-gradient(ellipse 92% 90% at 50% 48%, transparent 58%, ${posterBg} 100%)`,
-            }}
-          />
         </div>
-
-        {/* Subtle bottom scrim for crisp ivory editorial typography */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
-          aria-hidden="true"
-        />
 
         {/* Dynamic stage overlay: vertically centered on sides (desktop), top-anchored clean copy (mobile) */}
         {(() => {
