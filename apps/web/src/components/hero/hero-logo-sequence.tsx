@@ -54,26 +54,29 @@ export function HeroLogoSequence() {
       const p = easeOutCubic(rawProgress);
 
       const start = getStartRect();
+      floating.style.width = `${start.width}px`;
+      floating.style.left = `${start.left}px`;
+      floating.style.top = `${start.top}px`;
+
+      // Measure actual rendered height of the floating logo (zero aspect-ratio guesswork)
+      const actualHeight = floating.offsetHeight || start.height;
+      const startCy = start.top + actualHeight / 2;
+
       let tx = 0;
       let ty = 0;
       let scale = 1;
 
       if (headerLogo) {
-        const target = headerLogo.getBoundingClientRect();
+        const targetEl = headerLogo.querySelector("img") ?? headerLogo;
+        const target = targetEl.getBoundingClientRect();
         const targetCx = target.left + target.width / 2;
         const targetCy = target.top + target.height / 2;
-        const arcOffset = Math.sin(Math.PI * p) * (window.innerWidth < 640 ? 0 : -28);
-        tx = (targetCx - start.cx) * p + arcOffset;
-        ty = (targetCy - start.cy) * p;
-        const targetScaleX = target.width > 0 ? target.width / start.width : 0.25;
-        const targetScaleY = target.height > 0 ? target.height / start.height : targetScaleX;
-        const targetScale = Math.min(targetScaleX, targetScaleY);
+        tx = (targetCx - start.cx) * p;
+        ty = (targetCy - startCy) * p;
+        const targetScale = target.width > 0 ? target.width / start.width : 0.22;
         scale = 1 + (targetScale - 1) * p;
       }
 
-      floating.style.width = `${start.width}px`;
-      floating.style.left = `${start.left}px`;
-      floating.style.top = `${start.top}px`;
       floating.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
 
       const isNowDocked = rawProgress >= 0.99;
