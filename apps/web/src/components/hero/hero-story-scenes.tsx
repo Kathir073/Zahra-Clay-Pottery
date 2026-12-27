@@ -241,10 +241,10 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
-      {/* Animated realistic traditional steaming clay cooking pot (Manpanai) in Scene 03 */}
+      {/* Animated realistic traditional steaming clay cooking pot (Manpanai) in Scene 03 — desktop only */}
       {s3.active && (
         <div
-          className="pointer-events-none fixed bottom-[76px] right-4 z-20 sm:absolute sm:bottom-10 sm:right-14"
+          className="pointer-events-none hidden sm:absolute sm:bottom-10 sm:right-14 sm:z-20 sm:block"
           style={{
             opacity: s3.opacity,
             transform: `translate3d(0, ${(1 - s3.enter) * 24}px, 0)`,
