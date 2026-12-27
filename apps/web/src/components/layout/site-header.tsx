@@ -78,7 +78,8 @@ export function SiteHeader() {
           {/* Logo: centered on mobile, far-left on desktop */}
           <Link
             href="/"
-            className="absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center md:static md:translate-x-0"
+            id="zahra-header-logo"
+            className="absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center transition-opacity duration-200 md:static md:translate-x-0"
             aria-label="ZAHRA Home"
           >
             <img
