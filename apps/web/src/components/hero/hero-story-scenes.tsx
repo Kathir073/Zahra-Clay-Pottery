@@ -125,10 +125,10 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
-      {/* SCENE 02 — Material Purity (Mobile: bottom, Desktop: right center) */}
+      {/* SCENE 02 — Material Purity (Mobile: center, Desktop: right center) */}
       {s2.active && (
         <div
-          className="absolute inset-x-4 bottom-16 flex flex-col items-end text-right sm:inset-x-auto sm:bottom-auto sm:right-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:right-14"
+          className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:max-w-lg lg:right-14"
           style={{ opacity: s2.opacity }}
         >
           <div style={{ fontFamily: DISPLAY_FONT }} className="uppercase leading-[0.88]">
@@ -241,10 +241,10 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
-      {/* SCENE 04 — Traditional Manufacturing (Mobile: bottom, Desktop: right center) */}
+      {/* SCENE 04 — Traditional Manufacturing (Mobile: center, Desktop: right center) */}
       {s4.active && (
         <div
-          className="absolute inset-x-4 bottom-16 flex flex-col items-end text-right sm:inset-x-auto sm:bottom-auto sm:right-10 sm:top-1/2 sm:max-w-lg sm:-translate-y-1/2 lg:right-14"
+          className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:max-w-lg lg:right-14"
           style={{ opacity: s4.opacity }}
         >
           {/* Animated flame SVG */}
@@ -341,10 +341,10 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
-      {/* SCENE 06 — Packaging & Delivery (Mobile: bottom, Desktop: right center) */}
+      {/* SCENE 06 — Packaging & Delivery (Mobile: center, Desktop: right center) */}
       {s6.active && (
         <div
-          className="absolute inset-x-4 bottom-16 flex flex-col items-end text-right sm:inset-x-auto sm:bottom-auto sm:right-10 sm:top-1/2 sm:max-w-xl sm:-translate-y-1/2 lg:right-14"
+          className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-end text-right sm:inset-x-auto sm:right-10 sm:max-w-xl lg:right-14"
           style={{ opacity: s6.opacity }}
         >
           <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
