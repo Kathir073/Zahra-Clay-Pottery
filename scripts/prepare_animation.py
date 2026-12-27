@@ -21,7 +21,7 @@ ANIMATIONS_DIR = REPO_ROOT / "animations"
 OUTPUT_DIR = REPO_ROOT / "apps" / "web" / "public" / "animations" / "pottery"
 
 SOURCE_ARCHIVES = [
-    "final-jpg-frames.zip",
+    "vibrant-jpg-frames.zip",
 ]
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
