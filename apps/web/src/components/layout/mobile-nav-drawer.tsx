@@ -44,7 +44,7 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
 
   return (
     <div
-      className="fixed inset-0 z-50 flex bg-[#211D16]/65 backdrop-blur-[3px] md:hidden"
+      className="fixed inset-0 z-[70] flex bg-[#211D16]/65 backdrop-blur-[3px] md:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"

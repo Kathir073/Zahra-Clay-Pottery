@@ -43,7 +43,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-espresso/60 pt-14 backdrop-blur-[2px] sm:pt-20"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-espresso/60 pt-14 backdrop-blur-[2px] sm:pt-20"
       role="dialog"
       aria-modal="true"
       aria-label="Search ZAHRA catalogue"
