@@ -41,29 +41,29 @@ export function SiteHeader() {
   const useDarkTone = isHome && !scrolled;
 
   const headerSurface = useDarkTone
-    ? "border-transparent bg-cinematic/90 text-ivory backdrop-blur-sm"
+    ? "border-transparent bg-transparent text-[#1A1510]"
     : "border-sand/60 bg-ivory/95 text-earth backdrop-blur-sm";
 
   const linkClass = (active: boolean) =>
-    `relative text-xs font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-current after:transition-all after:duration-200 ${
-      active
-        ? useDarkTone
-          ? "text-gold after:w-full"
-          : "text-clay after:w-full"
-        : "opacity-85 hover:opacity-100 after:w-0 hover:after:w-full"
+    `relative text-xs font-semibold uppercase tracking-[0.2em] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-current after:transition-all after:duration-200 ${active
+      ? useDarkTone
+        ? "text-[#1A1510] after:w-full"
+        : "text-clay after:w-full"
+      : "opacity-85 hover:opacity-100 after:w-0 hover:after:w-full"
     }`;
 
   return (
     <>
-      <AnnouncementBar />
+      {!isHome && <AnnouncementBar />}
 
       <header
-        className={`sticky top-0 z-40 border-b transition-colors duration-300 ${headerSurface}`}
+        className={`${
+          isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
+        } z-40 border-b transition-colors duration-300 ${headerSurface}`}
       >
         <div
-          className={`flex w-full items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${
-            compact ? "h-14 sm:h-16" : "h-16 sm:h-[4.5rem]"
-          }`}
+          className={`flex w-full items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${compact ? "h-14 sm:h-16" : "h-16 sm:h-[4.5rem]"
+            }`}
         >
           {/* Mobile left: Hamburger */}
           <button
@@ -79,17 +79,15 @@ export function SiteHeader() {
           <Link
             href="/"
             id="zahra-header-logo"
-            className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center transition-opacity duration-200 md:static md:translate-x-0 ${
-              pathname === "/" ? "pointer-events-none opacity-0" : "opacity-100"
-            }`}
+            className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center transition-opacity duration-200 md:static md:translate-x-0 ${pathname === "/" ? "pointer-events-none opacity-0" : "opacity-100"
+              }`}
             aria-label="ZAHRA Home"
           >
             <img
               src="/branding/zahra-logo.png"
               alt="ZAHRA — Shaped by Earth. Crafted with Soul."
-              className={`w-auto object-contain transition-[height] duration-300 ${
-                compact ? "h-10 sm:h-11" : "h-11 sm:h-14"
-              }`}
+              className={`w-auto object-contain transition-[height] duration-300 ${compact ? "h-10 sm:h-11" : "h-11 sm:h-14"
+                }`}
             />
           </Link>
 

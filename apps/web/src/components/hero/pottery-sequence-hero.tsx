@@ -324,7 +324,7 @@ export function PotterySequenceHero() {
       className={`relative w-full ${heightClass}`}
       style={{ backgroundColor: posterBg }}
     >
-      <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden">
         {/* Full-bleed edge-to-edge visual stage (no top/bottom shades or bands) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {/* Immediate first-frame poster behind canvas (prevents black/empty flash) */}
