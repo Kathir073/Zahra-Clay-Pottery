@@ -17,7 +17,7 @@ function clamp01(v: number): number {
  */
 function sceneCurve(p: number, start: number, end: number) {
   const span = Math.max(0.01, end - start);
-  const fade = span * 0.18;
+  const fade = span * 0.1;
   const local = clamp01((p - start) / span);
   let opacity = 0;
   if (p >= start && p <= end) {
@@ -29,7 +29,7 @@ function sceneCurve(p: number, start: number, end: number) {
       opacity = 1;
     }
   }
-  const enter = clamp01((p - start) / (span * 0.35));
+  const enter = clamp01((p - start) / (span * 0.32));
   const exit = clamp01((p - (end - fade)) / fade);
   return { opacity, local, enter, exit, active: opacity > 0.01 };
 }
@@ -44,20 +44,21 @@ const ITALIC_FONT = "'Playfair Display', Georgia, serif";
  * and overlapping transitions tied directly to the master ScrollTrigger progress.
  */
 export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
-  const s1 = sceneCurve(progress, 0.0, 0.155); // 0 - 2s: Brand Intro (after pure logo clears)
-  const s2 = sceneCurve(progress, 0.135, 0.27); // 2 - 3.5s: Material Purity
-  const s3 = sceneCurve(progress, 0.24, 0.42); // 3.5 - 6s: Natural Living
-  const s4 = sceneCurve(progress, 0.39, 0.54); // 6 - 7.5s: Traditional Manufacturing
-  const s5 = sceneCurve(progress, 0.51, 0.67); // 7.5 - 9.5s: Premium Quality
-  const s6 = sceneCurve(progress, 0.64, 0.86); // 9.5 - 12.5s: Packaging & Delivery
-  const s7 = sceneCurve(progress, 0.83, 1.01); // 12.5 - 15s: Retail, Bulk & Wholesale
+  // Non-overlapping clean scene windows so adjacent headlines never collide on mobile
+  const s1 = sceneCurve(progress, 0.07, 0.19); // Brand Intro (after logo clears)
+  const s2 = sceneCurve(progress, 0.19, 0.31); // Material Purity
+  const s3 = sceneCurve(progress, 0.31, 0.46); // Natural Living
+  const s4 = sceneCurve(progress, 0.46, 0.59); // Traditional Manufacturing
+  const s5 = sceneCurve(progress, 0.59, 0.72); // Premium Quality
+  const s6 = sceneCurve(progress, 0.72, 0.87); // Packaging & Delivery
+  const s7 = sceneCurve(progress, 0.87, 1.01); // Retail, Bulk & Wholesale
 
-  // Keep the opening frames (0 -> 0.04) pure so only the transparent header + centered ZAHRA logo show
-  const s1Opacity = progress < 0.03 ? 0 : s1.opacity;
+  // Keep the opening frames (0 -> 0.07) pure so only the transparent header + centered ZAHRA logo show
+  const s1Opacity = progress < 0.07 ? 0 : s1.opacity;
   const s7Opacity = progress >= 0.96 ? 1 : s7.opacity;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden sm:absolute">
+    <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
       {/* SCENE 01 — Brand Introduction (Left) */}
       {s1Opacity > 0.01 && (
         <div
@@ -396,7 +397,7 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
       {/* Detailed realistic traditional wood-fired clay kiln animation in Scene 04 */}
       {s4.active && (
         <div
-          className="pointer-events-none fixed right-4 top-[29%] z-20 sm:absolute sm:bottom-6 sm:left-12 sm:right-auto sm:top-auto"
+          className="pointer-events-none absolute right-4 top-[29%] z-20 sm:bottom-6 sm:left-12 sm:right-auto sm:top-auto"
           style={{
             opacity: s4.opacity,
             transform: `translate3d(0, ${(1 - s4.enter) * 20}px, 0)`,
@@ -618,7 +619,7 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
       {/* Full-width animated realistic ZAHRA delivery truck lane driving across bottom in Scene 06 */}
       {s6.active && (
         <div
-          className="pointer-events-none fixed inset-x-0 bottom-[76px] z-20 overflow-hidden sm:absolute sm:bottom-7"
+          className="pointer-events-none absolute inset-x-0 bottom-[76px] z-20 overflow-hidden sm:bottom-7"
           style={{ opacity: s6.opacity }}
           aria-hidden="true"
         >
@@ -706,43 +707,43 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
       {/* SCENE 07 — Retail, Bulk & Wholesale (Centered final lockup with CTAs) */}
       {s7Opacity > 0.01 && (
         <div
-          className="pointer-events-auto absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-center text-center"
+          className="pointer-events-auto absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-center pb-14 text-center sm:pb-0"
           style={{ opacity: s7Opacity }}
         >
           <h2 className="uppercase leading-[0.9]" style={{ fontFamily: DISPLAY_FONT }}>
             <span
-              className="block text-[54px] text-[#FFF3DE] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[98px] lg:text-[124px]"
+              className="block text-[44px] text-[#FFF3DE] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[98px] lg:text-[124px]"
               style={{ transform: `scale(${0.86 + s7.enter * 0.14})` }}
             >
               ONE POT.
             </span>
-            <span className="block text-[40px] text-[#BFFF00] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[74px] lg:text-[92px]">
+            <span className="block text-[32px] text-[#BFFF00] [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] sm:text-[74px] lg:text-[92px]">
               OR A THOUSAND.
             </span>
           </h2>
 
-          <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold text-[#1A1510]">
-            <span className="rounded-full bg-[#FFF3DE] px-3.5 py-1">Retail Orders</span>
-            <span className="rounded-full bg-[#00F5D4] px-3.5 py-1">Bulk Orders</span>
-            <span className="rounded-full bg-[#BF5FFF] px-3.5 py-1 text-white">
+          <div className="mt-3 flex flex-wrap justify-center gap-1.5 text-[11px] font-bold text-[#1A1510] sm:mt-4 sm:gap-2 sm:text-xs">
+            <span className="rounded-full bg-[#FFF3DE] px-3 py-1 sm:px-3.5">Retail Orders</span>
+            <span className="rounded-full bg-[#00F5D4] px-3 py-1 sm:px-3.5">Bulk Orders</span>
+            <span className="rounded-full bg-[#BF5FFF] px-3 py-1 text-white sm:px-3.5">
               Wholesale Supply
             </span>
           </div>
 
-          <p className="mt-3 max-w-md text-xs font-semibold text-[#FFF3DE] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)] sm:text-base">
+          <p className="mt-2.5 max-w-md text-xs font-semibold text-[#FFF3DE] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)] sm:mt-3 sm:text-base">
             For homes, retailers, hotels, businesses and special occasions.
           </p>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
             <Link
               href="/shop"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-sm bg-[#FF6700] px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-[#FF1493]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-sm bg-[#FF6700] px-5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-lg transition-colors hover:bg-[#FF1493] sm:min-h-[46px] sm:px-7 sm:text-xs"
             >
               Shop Now
             </Link>
             <Link
               href="/wholesale"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-sm border-2 border-[#BFFF00] bg-[#1A1510]/80 px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#BFFF00] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#BFFF00] hover:text-[#1A1510]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-sm border-2 border-[#BFFF00] bg-[#1A1510]/85 px-5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#BFFF00] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#BFFF00] hover:text-[#1A1510] sm:min-h-[46px] sm:px-7 sm:text-xs"
             >
               Wholesale Enquiry
             </Link>
