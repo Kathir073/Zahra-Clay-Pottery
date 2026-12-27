@@ -24,6 +24,7 @@ function easeOutCubic(t: number): number {
 export function HeroLogoSequence() {
   const logoRef = useRef<HTMLDivElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
+  const dockedRef = useRef(false);
 
   const [mounted, setMounted] = useState(false);
   const [skipEntrance, setSkipEntrance] = useState(false);
@@ -118,7 +119,10 @@ export function HeroLogoSequence() {
       }
 
       const isNowDocked = rawProgress >= 0.99;
-      setDocked(isNowDocked);
+      if (isNowDocked !== dockedRef.current) {
+        dockedRef.current = isNowDocked;
+        setDocked(isNowDocked);
+      }
       floating.style.opacity = isNowDocked ? "0" : "1";
 
       if (headerLogo) {
@@ -208,3 +212,4 @@ export function HeroLogoSequence() {
     </div>
   );
 }
+

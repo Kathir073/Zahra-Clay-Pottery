@@ -14,7 +14,6 @@ import {
   type SequenceStage,
 } from "@/animations/pottery-sequence";
 import { Button } from "@/components/ui/button";
-import { HeroLogoSequence } from "@/components/hero/hero-logo-sequence";
 import { HeroSideArt } from "@/components/hero/hero-side-art";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -54,7 +53,7 @@ function findNearestLoaded(
   const direct = cache.get(target);
   if (direct && direct.complete && direct.naturalWidth > 0) return direct;
 
-  for (let delta = 1; delta <= 25; delta++) {
+  for (let delta = 1; delta <= 60; delta++) {
     const prev = cache.get(target - delta);
     if (prev && prev.complete && prev.naturalWidth > 0) return prev;
     const next = cache.get(target + delta);
@@ -158,6 +157,9 @@ export function PotterySequenceHero() {
     };
 
     const drawFrame = (index: number) => {
+      if (canvas.width <= 1 || canvas.height <= 1) {
+        resizeCanvas();
+      }
       const img = findNearestLoaded(cache, index);
       if (!img) return;
       ctx.fillStyle = manifest.backgroundColor || FALLBACK_POSTER_BG;
@@ -179,7 +181,7 @@ export function PotterySequenceHero() {
         if (disposed) return;
         cache.set(index, img);
         setLoadedCount(cache.size);
-        if (index === targetFrameRef.current || lastDrawnFrameRef.current === -1) {
+        if (Math.abs(index - targetFrameRef.current) <= 8 || lastDrawnFrameRef.current <= 0) {
           drawFrame(targetFrameRef.current);
         }
       };
@@ -322,7 +324,6 @@ export function PotterySequenceHero() {
       className={`relative w-full ${heightClass}`}
       style={{ backgroundColor: posterBg }}
     >
-      <HeroLogoSequence />
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden">
         {/* Full-bleed visual stage with extra top clearance for the vase rim */}
         <div
@@ -340,6 +341,20 @@ export function PotterySequenceHero() {
 
           {/* Live HTML5 Canvas renderer */}
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+
+          {/* Initial ZAHRA logo floating above the empty wheel; fades out smoothly on scroll */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-[26%] flex justify-center transition-opacity duration-500 sm:top-[12%]"
+            style={{
+              opacity: progressPct < 4 ? 1 : progressPct < 10 ? 1 - (progressPct - 4) / 6 : 0,
+            }}
+          >
+            <img
+              src="/branding/zahra-logo.png"
+              alt="ZAHRA Clay Pottery"
+              className="w-72 object-contain drop-shadow-[0_12px_28px_rgba(56,39,31,0.22)] sm:w-[540px] lg:w-[640px]"
+            />
+          </div>
 
           {/* Subtle seamless edge blending so the frame melts into the studio background */}
           <div
@@ -421,14 +436,13 @@ export function PotterySequenceHero() {
                 </div>
 
                 <h1
-                  className={`font-serif text-[26px] font-semibold leading-[1.12] tracking-wide sm:text-5xl ${
-                    isCenter
-                      ? "text-[#FFF8E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.95)]"
-                      : "text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)]"
-                  }`}
+                  className={`font-serif text-[26px] font-semibold leading-[1.12] tracking-wide sm:text-5xl ${isCenter
+                    ? "text-[#FFF8E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.95)]"
+                    : "text-[#211D16] drop-shadow-[0_2px_10px_rgba(255,248,231,0.95)]"
+                    }`}
                 >
                   {activeStage.accentWord &&
-                  activeStage.heading.includes(activeStage.accentWord) ? (
+                    activeStage.heading.includes(activeStage.accentWord) ? (
                     <>
                       {activeStage.heading.split(activeStage.accentWord)[0]}
                       <span className="italic" style={{ color: isCenter ? "#E8B85C" : darkAccent }}>
@@ -442,22 +456,20 @@ export function PotterySequenceHero() {
                 </h1>
 
                 <p
-                  className={`mt-1.5 inline-block rounded-full px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none ${
-                    isCenter
-                      ? "bg-[#211D16]/70 text-[#FFE1B0] sm:drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
-                      : "bg-[#FFF8E7]/95 sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
-                  }`}
+                  className={`mt-1.5 inline-block rounded-full px-3.5 py-0.5 text-xs font-semibold shadow-sm sm:mt-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none ${isCenter
+                    ? "bg-[#211D16]/70 text-[#FFE1B0] sm:drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
+                    : "bg-[#FFF8E7]/95 sm:drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
+                    }`}
                   style={isCenter ? undefined : { color: darkAccent }}
                 >
                   {activeStage.tamil}
                 </p>
 
                 <p
-                  className={`mt-1 hidden text-xs font-medium leading-relaxed sm:mt-1.5 sm:block sm:text-sm ${
-                    isCenter
-                      ? "text-[#FFF8E7]/95 drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
-                      : "text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
-                  }`}
+                  className={`mt-1 hidden text-xs font-medium leading-relaxed sm:mt-1.5 sm:block sm:text-sm ${isCenter
+                    ? "text-[#FFF8E7]/95 drop-shadow-[0_2px_10px_rgba(33,29,22,0.9)]"
+                    : "text-[#211D16]/85 drop-shadow-[0_1px_8px_rgba(255,248,231,0.95)]"
+                    }`}
                 >
                   {activeStage.description}
                 </p>
