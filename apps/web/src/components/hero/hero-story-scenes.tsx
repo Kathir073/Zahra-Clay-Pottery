@@ -241,6 +241,115 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
         </div>
       )}
 
+      {/* Animated realistic traditional steaming clay cooking pot (Manpanai) in Scene 03 */}
+      {s3.active && (
+        <div
+          className="pointer-events-none fixed bottom-[76px] right-4 z-20 sm:absolute sm:bottom-10 sm:right-14"
+          style={{
+            opacity: s3.opacity,
+            transform: `translate3d(0, ${(1 - s3.enter) * 24}px, 0)`,
+          }}
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 220 220"
+            className="h-36 w-36 drop-shadow-[0_18px_28px_rgba(0,0,0,0.4)] sm:h-56 sm:w-56"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id="cookPotBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#D67C42" />
+                <stop offset="50%" stopColor="#8C421A" />
+                <stop offset="100%" stopColor="#3B1909" />
+              </linearGradient>
+              <radialGradient id="coolSteam" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFF3DE" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#FFF3DE" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Rising aromatic steam curls tied to scroll */}
+            <g stroke="#FFF3DE" strokeWidth="4.5" strokeLinecap="round" opacity="0.8">
+              <path
+                d="M84 74 c-10-18 12-26 2-46"
+                style={{ transform: `translate3d(0, ${-s3.local * 20}px, 0)` }}
+              />
+              <path
+                d="M110 70 c10-20-12-28 0-48"
+                style={{ transform: `translate3d(0, ${-s3.local * 28}px, 0)` }}
+              />
+              <path
+                d="M136 74 c-8-16 12-24 2-42"
+                style={{ transform: `translate3d(0, ${-s3.local * 16}px, 0)` }}
+              />
+            </g>
+
+            {/* Ground shadow */}
+            <ellipse cx="110" cy="186" rx="74" ry="8" fill="#000" opacity="0.34" />
+
+            {/* Subtle warm flame under clay pot */}
+            <g
+              style={{
+                transform: `scale(${0.92 + Math.sin(s3.local * Math.PI * 5) * 0.1})`,
+                transformOrigin: "110px 180px",
+              }}
+            >
+              <path d="M84 182 c6-14 14-14 26-26 c12 12 20 12 26 26 Z" fill="#00F5D4" />
+              <path d="M95 182 c5-9 10-9 15-16 c5 7 10 7 15 16 Z" fill="#BFFF00" />
+            </g>
+
+            {/* Wooden ladle gently bobbing */}
+            <g
+              style={{
+                transform: `rotate(${-18 + Math.sin(s3.local * Math.PI * 3) * 6}deg)`,
+                transformOrigin: "130px 104px",
+              }}
+            >
+              <rect x="128" y="42" width="7" height="68" rx="3.5" fill="#E8B85C" stroke="#38271F" strokeWidth="1.5" />
+            </g>
+
+            {/* Wide traditional terracotta cooking pot body */}
+            <path
+              d="M46 108 C36 146, 62 178, 110 178 C158 178, 184 146, 174 108 Z"
+              fill="url(#cookPotBody)"
+              stroke="#1A1510"
+              strokeWidth="2.5"
+            />
+            {/* Decorative cream ring band */}
+            <path d="M52 136 c32 10 84 10 116 0" stroke="#FFF3DE" strokeWidth="2" fill="none" opacity="0.65" />
+            {/* Gloss highlight */}
+            <ellipse cx="74" cy="134" rx="8" ry="18" fill="#FFFFFF" opacity="0.18" transform="rotate(-12 74 134)" />
+
+            {/* Flared clay rim & simmering mouth */}
+            <ellipse cx="110" cy="106" rx="68" ry="16" fill="#B65C2A" stroke="#1A1510" strokeWidth="2.5" />
+            <ellipse cx="110" cy="106" rx="56" ry="10" fill="#4A1D0A" />
+
+            {/* Subtle simmering bubbles inside pot */}
+            <circle
+              cx="94"
+              cy="106"
+              r="3.5"
+              fill="#BFFF00"
+              style={{ transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 12)) * 0.6})`, transformOrigin: "94px 106px" }}
+            />
+            <circle
+              cx="118"
+              cy="108"
+              r="3"
+              fill="#00F5D4"
+              style={{ transform: `scale(${0.6 + Math.abs(Math.cos(s3.local * 10)) * 0.6})`, transformOrigin: "118px 108px" }}
+            />
+            <circle
+              cx="132"
+              cy="104"
+              r="2.5"
+              fill="#FFF3DE"
+              style={{ transform: `scale(${0.6 + Math.abs(Math.sin(s3.local * 14)) * 0.6})`, transformOrigin: "132px 104px" }}
+            />
+          </svg>
+        </div>
+      )}
+
       {/* SCENE 04 — Traditional Manufacturing (Mobile: center, Desktop: right center) */}
       {s4.active && (
         <div
