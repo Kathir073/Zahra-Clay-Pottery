@@ -354,8 +354,9 @@ export function PotterySequenceHero() {
           </div>
         </div>
 
-        {/* Dynamic stage overlay: vertically centered on sides (desktop), top-anchored clean copy (mobile) */}
+        {/* Dynamic stage overlay: Stage 1 stays pure (logo + header only); Stages 2-5 show content */}
         {(() => {
+          if (activeStage.index === 1) return null;
           const isRight = activeStage.index === 2 || activeStage.index === 4;
           const isCenter = activeStage.index === 5;
           const darkAccent = "#794823"; // Unified Natural Clay accent (calm luxury palette)
