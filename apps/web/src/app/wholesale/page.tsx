@@ -156,7 +156,7 @@ export default function WholesalePage() {
   };
 
   const inputCls =
-    "min-h-[44px] w-full rounded-md border border-[#1A1510]/40 bg-ivory px-3.5 py-2.5 text-sm text-[#14100C] outline-none transition-colors focus:border-[#B66D48]";
+    "h-10 w-full rounded-lg border border-white/20 bg-white/[0.08] px-3.5 text-sm text-[#F5EFE6] placeholder:text-[#D2BCA3]/45 outline-none backdrop-blur-sm transition-colors focus:border-[#B89A60] focus:bg-white/[0.13]";
 
   return (
     <main className="min-h-screen bg-ivory pb-24">
@@ -260,52 +260,67 @@ export default function WholesalePage() {
         </Container>
       </section>
 
-      {/* Wholesale Enquiry Form */}
-      <section id="quote-form" className="border-t border-[#1A1510]/15 bg-porcelain py-14 sm:py-20">
-        <Container className="max-w-3xl">
-          <div className="text-center">
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#14100C] text-[#D2BCA3] shadow-sm">
-              <Building2 className="h-5 w-5" />
-            </span>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
-              Request a Wholesale Quote
-            </h2>
-            <p className="mt-2 text-sm text-[#1A1510]/70">
+      {/* Glassy Single-Viewport Wholesale Enquiry Form */}
+      <section
+        id="quote-form"
+        className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#2D1E17_0%,#14100C_55%,#1E1712_100%)] py-8 sm:py-10"
+      >
+        {/* Subtle ambient warm orbs for authentic frosted glass depth */}
+        <div
+          className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#B66D48]/25 blur-[96px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-[#B89A60]/20 blur-[100px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D2BCA3]/10 blur-[110px]"
+          aria-hidden="true"
+        />
+
+        <Container className="relative z-10 max-w-4xl">
+          <div className="mb-5 text-center">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#B89A60]/40 bg-white/10 text-[#D2BCA3] backdrop-blur-sm">
+                <Building2 className="h-4 w-4" />
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-[#F5EFE6] sm:text-4xl">
+                Request a Wholesale Quote
+              </h2>
+            </div>
+            <p className="mt-1.5 text-xs text-[#D2BCA3]/80 sm:text-sm">
               Share your business details and quantities. Our studio will respond with custom trade
               pricing.
             </p>
           </div>
 
           {submitted && (
-            <div className="mt-6 flex items-center justify-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">
-              <CheckCircle2 className="h-5 w-5" />
+            <div className="mb-4 flex items-center justify-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 backdrop-blur-md sm:text-sm">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               Thank you! Your wholesale enquiry has been received. We will contact you shortly.
             </div>
           )}
 
           <form
             onSubmit={handleSubmit}
-            className="mt-8 space-y-5 rounded-xl border border-[#1A1510]/25 bg-ivory p-6 shadow-[0_12px_34px_rgba(20,16,12,0.06)] sm:p-8"
+            className="space-y-4 rounded-2xl border border-white/15 bg-white/[0.07] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-7"
           >
             {quoteList.length > 0 && (
-              <div className="rounded-lg border border-[#B66D48]/30 bg-[#B66D48]/10 p-4">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8E4F30]">
-                  Attached Quote List ({totalUnits} total pcs)
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-[#14100C]">
-                  {quoteList.map((i) => (
-                    <li key={i.id} className="flex justify-between">
-                      <span>{i.name}</span>
-                      <span className="font-bold">{i.quantity} pcs</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#B89A60]/35 bg-[#B89A60]/10 px-4 py-2 text-xs text-[#F5EFE6]">
+                <span className="font-bold uppercase tracking-[0.16em] text-[#D2BCA3]">
+                  Attached: {quoteList.length} item{quoteList.length > 1 ? "s" : ""} ({totalUnits}{" "}
+                  pcs)
+                </span>
+                <span className="truncate text-[#D2BCA3]/85">
+                  {quoteList.map((i) => `${i.name} × ${i.quantity}`).join(" · ")}
+                </span>
               </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                Contact Name <span className="text-red-700">*</span>
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
+                Contact Name <span className="text-[#E07A5F]">*</span>
                 <input
                   required
                   value={form.contact_name}
@@ -314,8 +329,8 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                Business / Company Name <span className="text-red-700">*</span>
+              <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
+                Business / Company <span className="text-[#E07A5F]">*</span>
                 <input
                   required
                   value={form.company_name}
@@ -324,8 +339,21 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                Mobile Number <span className="text-red-700">*</span>
+              <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3] sm:col-span-2 lg:col-span-1">
+                City / State <span className="text-[#E07A5F]">*</span>
+                <input
+                  required
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  placeholder="e.g. Chennai, Tamil Nadu"
+                  className={inputCls}
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
+                Mobile Number <span className="text-[#E07A5F]">*</span>
                 <input
                   required
                   type="tel"
@@ -336,8 +364,8 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                Email Address <span className="text-red-700">*</span>
+              <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
+                Email Address <span className="text-[#E07A5F]">*</span>
                 <input
                   required
                   type="email"
@@ -347,63 +375,56 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
-                City / State <span className="text-red-700">*</span>
-                <input
-                  required
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="e.g. Chennai, Tamil Nadu"
-                  className={inputCls}
-                />
-              </label>
-              <div className="block space-y-2 text-xs font-bold uppercase tracking-wider text-[#1A1510]/80 sm:col-span-2">
-                <span>Business Type</span>
-                <div className="flex flex-wrap gap-2">
-                  {BUSINESS_TYPES.map((bt) => {
-                    const active = form.business_type === bt.value;
-                    return (
-                      <button
-                        key={bt.value}
-                        type="button"
-                        onClick={() => setForm({ ...form, business_type: bt.value })}
-                        className={`rounded-full border px-3.5 py-2 text-xs font-semibold normal-case tracking-normal transition-colors ${
-                          active
-                            ? "border-[#14100C] bg-[#14100C] text-[#F5EFE6] shadow-sm"
-                            : "border-[#1A1510]/30 bg-porcelain text-[#14100C] hover:border-[#14100C]"
-                        }`}
-                      >
-                        {bt.label}
-                      </button>
-                    );
-                  })}
-                </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
+                Business Type
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {BUSINESS_TYPES.map((bt) => {
+                  const active = form.business_type === bt.value;
+                  return (
+                    <button
+                      key={bt.value}
+                      type="button"
+                      onClick={() => setForm({ ...form, business_type: bt.value })}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        active
+                          ? "border-[#F5EFE6] bg-[#F5EFE6] text-[#14100C] shadow-sm"
+                          : "border-white/20 bg-white/[0.06] text-[#F5EFE6]/90 hover:border-white/40 hover:bg-white/[0.12]"
+                      }`}
+                    >
+                      {bt.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <label className="block space-y-1 text-xs font-bold uppercase tracking-wider text-[#1A1510]/80">
+            <label className="block space-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2BCA3]">
               Notes / Custom Finish or Quantity Details
               <textarea
-                rows={3}
+                rows={2}
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 placeholder="Tell us about custom sizes, branding, delivery timeline, or quantities..."
-                className={inputCls}
+                className="w-full rounded-lg border border-white/20 bg-white/[0.08] px-3.5 py-2.5 text-sm text-[#F5EFE6] placeholder:text-[#D2BCA3]/45 outline-none backdrop-blur-sm transition-colors focus:border-[#B89A60] focus:bg-white/[0.13]"
               />
             </label>
 
             {errorMsg && (
-              <p className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+              <p className="rounded-lg border border-red-400/40 bg-red-500/15 px-3 py-2 text-xs font-medium text-red-200">
                 {errorMsg}
               </p>
             )}
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Button
                 type="submit"
                 disabled={submitting}
                 size="lg"
-                className="flex-1 rounded-md bg-[#B66D48] text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-[#9E5B3A]"
+                className="h-11 flex-1 rounded-lg bg-[#B66D48] text-xs font-bold uppercase tracking-[0.16em] text-white shadow-lg transition-colors hover:bg-[#9E5B3A]"
               >
                 {submitting ? "Submitting…" : "Submit Quote Request"}
               </Button>
@@ -411,9 +432,9 @@ export default function WholesalePage() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#14100C] bg-[#14100C] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#F5EFE6] transition-colors hover:bg-[#2A221B]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#F5EFE6] backdrop-blur-sm transition-colors hover:border-[#F5EFE6] hover:bg-white/[0.16]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 text-[#D2BCA3]" />
                 WhatsApp Enquiry
               </a>
             </div>
