@@ -21,27 +21,24 @@ interface MobileNavigationDrawerProps {
 }
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home", subtitle: "Studio & story", icon: Home, accent: "#BFFF00" },
+  { href: "/", label: "Home", subtitle: "Studio & story", icon: Home },
   {
     href: "/shop",
     label: "Shop All Pottery",
     subtitle: "Browse full collection",
     icon: Store,
-    accent: "#00F5D4",
   },
   {
     href: "/wholesale",
     label: "Wholesale",
     subtitle: "Bulk & trade orders",
     icon: Warehouse,
-    accent: "#BF5FFF",
   },
   {
     href: "#footer",
     label: "Contact",
     subtitle: "Reach our studio",
     icon: Mail,
-    accent: "#FF6700",
     isAnchor: true,
   },
 ];
@@ -73,57 +70,57 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-[86%] max-w-xs flex-col overflow-hidden bg-[#14100C] text-white shadow-2xl"
+        className="flex h-full w-[86%] max-w-xs flex-col overflow-hidden border-r border-white/10 bg-[#14100C] text-[#F5EFE6] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top vibrant brand stripe */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#BFFF00] via-[#FF6700] via-[#FF1493] via-[#BF5FFF] to-[#00F5D4]" />
+        {/* Subtle antique gold top rule */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B89A60]/70 to-transparent" />
 
         {/* Drawer header */}
-        <div className="flex h-16 items-center justify-between border-b border-white/15 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-11 w-auto object-contain" />
           <button
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#BFFF00] hover:text-[#14100C]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-[#B66D48] hover:text-white"
           >
-            <X className="h-5 w-5" strokeWidth={2.2} />
+            <X className="h-4 w-4" strokeWidth={1.8} />
           </button>
         </div>
 
-        {/* High-contrast navigation links */}
-        <nav className="flex-1 overflow-y-auto px-4 py-5">
-          <p className="mb-3 px-2 text-[11px] font-extrabold uppercase tracking-[0.26em] text-[#BFFF00]">
+        {/* Refined navigation links */}
+        <nav className="flex-1 overflow-y-auto px-4 py-6">
+          <p className="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#B89A60]">
             Explore
           </p>
-          <ul className="space-y-2">
+          <ul className="space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = !item.isAnchor && pathname === item.href;
               const content = (
                 <div
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-3 transition-all ${
+                  className={`flex items-center justify-between rounded-lg border px-3.5 py-3 transition-all ${
                     active
-                      ? "bg-[#BFFF00] text-[#14100C] shadow-md"
-                      : "bg-white/[0.06] text-white hover:bg-white/15"
+                      ? "border-[#F5EFE6] bg-[#F5EFE6] text-[#14100C] shadow-sm"
+                      : "border-white/[0.07] bg-white/[0.03] text-[#F5EFE6] hover:border-white/20 hover:bg-white/[0.07]"
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-                      style={{
-                        backgroundColor: active ? "#14100C" : item.accent,
-                        color: active ? "#BFFF00" : "#14100C",
-                      }}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border ${
+                        active
+                          ? "border-[#14100C]/15 bg-[#14100C] text-[#F5EFE6]"
+                          : "border-white/10 bg-white/[0.05] text-[#D2BCA3]"
+                      }`}
                     >
-                      <Icon className="h-5 w-5" strokeWidth={2} />
+                      <Icon className="h-4 w-4" strokeWidth={1.8} />
                     </span>
                     <div>
-                      <p className="font-serif text-lg font-bold leading-none">{item.label}</p>
+                      <p className="font-serif text-[17px] font-bold leading-none">{item.label}</p>
                       <p
-                        className={`mt-1 text-xs font-medium ${
-                          active ? "text-[#14100C]/80" : "text-white/70"
+                        className={`mt-1 text-[11px] font-medium ${
+                          active ? "text-[#14100C]/70" : "text-[#D2BCA3]/70"
                         }`}
                       >
                         {item.subtitle}
@@ -131,7 +128,7 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-5 w-5 ${active ? "text-[#14100C]" : "text-white/60"}`}
+                    className={`h-4 w-4 ${active ? "text-[#14100C]/70" : "text-white/40"}`}
                   />
                 </div>
               );
@@ -151,42 +148,42 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
             })}
           </ul>
 
-          {/* Vibrant quick shopping shortcuts */}
-          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-5">
+          {/* Clean quick shopping shortcuts */}
+          <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-5">
             <Link
               href="/shop"
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-[#FF1493] py-3.5 text-center text-white shadow-md transition-transform active:scale-95"
+              className="flex flex-col items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] py-3.5 text-center text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-white/[0.08]"
             >
-              <Heart className="h-5 w-5" strokeWidth={2.2} />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.12em]">
+              <Heart className="h-4 w-4 text-[#D2BCA3]" strokeWidth={1.8} />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
                 Wishlist
               </span>
             </Link>
             <Link
               href="/checkout"
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-[#00F5D4] py-3.5 text-center text-[#14100C] shadow-md transition-transform active:scale-95"
+              className="flex flex-col items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] py-3.5 text-center text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-white/[0.08]"
             >
-              <ShoppingBag className="h-5 w-5" strokeWidth={2.2} />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.12em]">
+              <ShoppingBag className="h-4 w-4 text-[#D2BCA3]" strokeWidth={1.8} />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
                 Checkout
               </span>
             </Link>
           </div>
         </nav>
 
-        {/* Bold Account CTA & brand signature */}
-        <div className="border-t border-white/15 bg-black/30 p-4">
+        {/* Refined Account CTA & brand signature */}
+        <div className="border-t border-white/10 bg-black/25 p-4">
           <Link
             href="/login"
             onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6700] px-4 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-[#FF1493]"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B66D48] px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-sm transition-colors hover:bg-[#9E5B3A]"
           >
-            <User className="h-4 w-4" strokeWidth={2.2} />
+            <User className="h-4 w-4" strokeWidth={1.8} />
             <span>Login / My Account</span>
           </Link>
-          <p className="mt-3 text-center font-serif text-xs italic text-[#FFF3DE]/75">
+          <p className="mt-3 text-center font-serif text-xs italic text-[#D2BCA3]/75">
             Shaped by Earth. Crafted with Soul.
           </p>
         </div>

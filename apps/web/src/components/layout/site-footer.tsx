@@ -11,8 +11,8 @@ export function SiteFooter() {
 
   return (
     <footer id="footer" className="relative overflow-hidden bg-[#211D16] text-[#FAF7F2]">
-      {/* Vibrant rainbow accent rule */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#BFFF00] via-[#FF1493] via-[#FF6700] via-[#BF5FFF] to-[#00F5D4]" />
+      {/* Subtle antique gold accent rule */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B89A60]/70 to-transparent" />
 
       {/* Subtle ambient glow */}
       <div

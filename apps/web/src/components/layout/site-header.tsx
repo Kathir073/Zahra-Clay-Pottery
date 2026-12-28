@@ -112,8 +112,8 @@ export function SiteHeader() {
               const active = !link.isAnchor && pathname === link.href;
               const cls = `rounded-full px-4 py-2 font-serif text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-200 ${
                 active
-                  ? "bg-[#BFFF00] text-[#14100C] shadow-sm"
-                  : "text-white hover:bg-white/15 hover:text-[#BFFF00]"
+                  ? "bg-[#F5EFE6] text-[#14100C] shadow-sm"
+                  : "text-[#F5EFE6] hover:bg-white/15 hover:text-white"
               }`;
 
               return link.isAnchor ? (
@@ -159,7 +159,7 @@ export function SiteHeader() {
               <span className="relative">
                 <Heart className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF1493] px-1 text-[9px] font-bold text-white shadow-sm">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B66D48] px-1 text-[9px] font-bold text-white shadow-sm">
                     {wishlistCount}
                   </span>
                 )}
@@ -176,7 +176,7 @@ export function SiteHeader() {
               <span className="relative">
                 <ShoppingCart className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 {cartCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[9px] font-bold text-white shadow-sm">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B66D48] px-1 text-[9px] font-bold text-white shadow-sm">
                     {cartCount}
                   </span>
                 )}

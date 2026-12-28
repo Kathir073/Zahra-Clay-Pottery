@@ -84,8 +84,8 @@ export function ShopCatalogue() {
               onClick={() => setCategorySlug(cat.slug)}
               className={`rounded-md px-3 py-1.5 text-left text-sm transition-colors ${
                 categorySlug === cat.slug
-                  ? "bg-[#FF6700] font-semibold text-white shadow-sm"
-                  : "text-earth/80 hover:bg-[#00F5D4]/15 hover:text-earth"
+                  ? "bg-[#14100C] font-semibold text-[#F5EFE6] shadow-sm"
+                  : "text-earth/80 hover:bg-[#B66D48]/10 hover:text-earth"
               }`}
             >
               {cat.name[locale]}
@@ -104,8 +104,8 @@ export function ShopCatalogue() {
               onClick={() => setPriceRangeId(range.id)}
               className={`rounded-md px-3 py-1.5 text-left text-sm transition-colors ${
                 priceRangeId === range.id
-                  ? "bg-[#FF6700] font-semibold text-white shadow-sm"
-                  : "text-earth/80 hover:bg-[#00F5D4]/15 hover:text-earth"
+                  ? "bg-[#14100C] font-semibold text-[#F5EFE6] shadow-sm"
+                  : "text-earth/80 hover:bg-[#B66D48]/10 hover:text-earth"
               }`}
             >
               {range.label}

@@ -41,7 +41,7 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#1A1510]/30 bg-porcelain shadow-[0_4px_18px_rgba(33,29,22,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1510] hover:shadow-[0_16px_38px_rgba(33,29,22,0.14)]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#E6FFF9]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F5EFE6]">
         <img
           src={product.image}
           alt={product.name[locale]}
@@ -51,12 +51,12 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
 
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.isNew && (
-            <span className="rounded-full bg-[#BFFF00] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#1A1510] shadow-sm">
+            <span className="rounded-sm bg-[#14100C] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5EFE6] shadow-sm">
               New
             </span>
           )}
           {discountPct > 0 && (
-            <span className="rounded-full bg-[#FF1493] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-white shadow-sm">
+            <span className="rounded-sm bg-[#B66D48] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm">
               {discountPct}% Off
             </span>
           )}
@@ -66,18 +66,18 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
           type="button"
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           onClick={() => toggleWishlist(product.id)}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#1A1510] shadow-sm transition-colors hover:border-[#FF1493] hover:text-[#FF1493]"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1510]/15 bg-white/90 text-[#1A1510] shadow-sm transition-colors hover:border-[#B66D48] hover:text-[#B66D48]"
         >
           <Heart
             className="h-4 w-4"
-            fill={isWishlisted ? "#FF1493" : "none"}
-            stroke={isWishlisted ? "#FF1493" : "currentColor"}
+            fill={isWishlisted ? "#B66D48" : "none"}
+            stroke={isWishlisted ? "#B66D48" : "currentColor"}
           />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF6700]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B66D48]">
           {product.material}
         </p>
 
@@ -101,7 +101,7 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
             type="button"
             disabled={!product.inStock}
             onClick={handleAdd}
-            className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md bg-[#FF6700] px-2 text-[9.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition-colors hover:bg-[#FF1493] disabled:cursor-not-allowed disabled:bg-muted/40 sm:h-10 sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.12em]"
+            className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md bg-[#14100C] px-2 text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#F5EFE6] shadow-sm transition-colors hover:bg-[#B66D48] hover:text-white disabled:cursor-not-allowed disabled:bg-muted/40 sm:h-10 sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.12em]"
           >
             <ShoppingBag className="hidden h-3 w-3 shrink-0 sm:block sm:h-3.5 sm:w-3.5" />
             <span className="truncate">{product.inStock ? copy.addToCart : copy.outOfStock}</span>
@@ -111,7 +111,7 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
             type="button"
             aria-label={copy.quickView}
             onClick={() => onQuickView(product)}
-            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-[#1A1510]/50 bg-ivory text-[#1A1510] transition-colors hover:border-[#FF6700] hover:bg-[#FF6700]/10 sm:h-10 sm:w-10"
+            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-[#1A1510]/40 bg-ivory text-[#1A1510] transition-colors hover:border-[#14100C] hover:bg-[#14100C]/5 sm:h-10 sm:w-10"
           >
             <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
