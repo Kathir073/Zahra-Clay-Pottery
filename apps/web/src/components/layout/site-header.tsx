@@ -110,7 +110,7 @@ export function SiteHeader() {
           >
             {NAV_LINKS.map((link) => {
               const active = !link.isAnchor && pathname === link.href;
-              const cls = `rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] transition-all duration-200 ${
+              const cls = `rounded-full px-4 py-2 font-serif text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-200 ${
                 active
                   ? "bg-[#BFFF00] text-[#14100C] shadow-sm"
                   : "text-white hover:bg-white/15 hover:text-[#BFFF00]"
