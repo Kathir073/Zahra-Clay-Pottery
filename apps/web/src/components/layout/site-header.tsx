@@ -90,10 +90,8 @@ export function SiteHeader() {
           <Link
             href="/"
             id="zahra-header-logo"
-            className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center rounded-full px-3 py-1 transition-all duration-200 md:static md:translate-x-0 ${
-              overHero
-                ? "bg-[#FFFDF8]/85 shadow-[0_8px_24px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md"
-                : ""
+            className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center rounded-full px-3.5 py-1.5 transition-all duration-200 md:static md:translate-x-0 ${
+              overHero ? pillSurface : ""
             } ${isHome ? "pointer-events-none opacity-0" : "opacity-100"}`}
             aria-label="ZAHRA Home"
           >
