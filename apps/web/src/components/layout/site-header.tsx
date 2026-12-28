@@ -5,19 +5,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, Menu, Search, ShoppingCart, User } from "lucide-react";
 import { getCartCount, useCartStore } from "@/stores/cart-store";
-import { useLocaleStore } from "@/stores/locale-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { MobileNavigationDrawer } from "@/components/layout/mobile-nav-drawer";
 import { SearchOverlay } from "@/components/layout/search-overlay";
+
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
+  { href: "/wholesale", label: "Wholesale" },
+  { href: "#footer", label: "Contact", isAnchor: true },
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const items = useCartStore((s) => s.items);
   const openCart = useCartStore((s) => s.openCart);
   const wishlistCount = useWishlistStore((s) => s.productIds.length);
-  const locale = useLocaleStore((s) => s.locale);
-  const toggleLocale = useLocaleStore((s) => s.toggleLocale);
   const cartCount = getCartCount(items);
 
   const [scrolled, setScrolled] = useState(false);
@@ -51,51 +55,47 @@ export function SiteHeader() {
     };
   }, [isHome]);
 
-  const useDarkTone = isHome && !scrolled;
+  // Floating pill glass aesthetic over vibrant hero; solid ivory bar on storefront pages
+  const overHero = isHome && !scrolled;
 
-  const headerSurface = useDarkTone
-    ? "border-transparent bg-transparent text-[#1A1510]"
-    : "border-sand/60 bg-ivory/95 text-earth backdrop-blur-sm";
-
-  const linkClass = (active: boolean) =>
-    `relative text-xs font-semibold uppercase tracking-[0.2em] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-current after:transition-all after:duration-200 ${
-      active
-        ? useDarkTone
-          ? "text-[#1A1510] after:w-full"
-          : "text-clay after:w-full"
-        : "opacity-85 hover:opacity-100 after:w-0 hover:after:w-full"
-    }`;
+  const pillSurface = overHero
+    ? "border border-white/20 bg-[#1A1510]/68 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.30)] backdrop-blur-md"
+    : "";
 
   return (
     <>
       {!isHome && <AnnouncementBar />}
 
       <header
-        className={`${
-          isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
-        } z-40 border-b transition-colors duration-300 ${headerSurface}`}
+        className={`${isHome ? "fixed inset-x-0 top-0" : "sticky top-0"} z-40 transition-all duration-300 ${
+          overHero
+            ? "border-b border-transparent bg-transparent"
+            : "border-b border-sand/60 bg-ivory/95 text-earth backdrop-blur-md"
+        }`}
       >
         <div
           className={`flex w-full items-center justify-between px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${
-            compact ? "h-14 sm:h-16" : "h-16 sm:h-[4.5rem]"
+            compact ? "h-16" : "h-[4.5rem] sm:h-20"
           }`}
         >
-          {/* Mobile left: Hamburger */}
+          {/* Mobile left: Hamburger inside crisp floating frosted pill over hero */}
           <button
             type="button"
             aria-label="Open navigation menu"
             onClick={() => setDrawerOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-sm md:hidden"
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors md:hidden ${
+              overHero ? pillSurface : "border border-transparent text-earth hover:bg-limestone/60"
+            }`}
           >
-            <Menu className="h-5 w-5" strokeWidth={1.75} />
+            <Menu className="h-5 w-5" strokeWidth={2} />
           </button>
 
-          {/* Logo: centered on mobile, far-left on desktop (hidden initially on homepage until hero logo docks) */}
+          {/* Logo target slot: centered on mobile, far-left on desktop (hidden initially on homepage until hero logo docks) */}
           <Link
             href="/"
             id="zahra-header-logo"
             className={`absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center transition-opacity duration-200 md:static md:translate-x-0 ${
-              pathname === "/" ? "pointer-events-none opacity-0" : "opacity-100"
+              isHome ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
             aria-label="ZAHRA Home"
           >
@@ -108,52 +108,73 @@ export function SiteHeader() {
             />
           </Link>
 
-          {/* Desktop primary navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-            <Link href="/" className={linkClass(pathname === "/")}>
-              Home
-            </Link>
-            <Link href="/shop" className={linkClass(pathname === "/shop")}>
-              Shop
-            </Link>
-            <Link href="/wholesale" className={linkClass(pathname === "/wholesale")}>
-              Wholesale
-            </Link>
-            <a href="#footer" className={linkClass(false)}>
-              Contact
-            </a>
+          {/* Desktop center: floating sculpted pill navigation dock */}
+          <nav
+            aria-label="Primary"
+            className={`hidden items-center gap-1 rounded-full transition-all duration-300 md:flex ${
+              overHero ? `${pillSurface} px-2.5 py-1.5` : "gap-6"
+            }`}
+          >
+            {NAV_LINKS.map((link) => {
+              const active = !link.isAnchor && pathname === link.href;
+              const cls = overHero
+                ? `rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-200 ${
+                    active
+                      ? "bg-[#BFFF00] text-[#1A1510] shadow-sm"
+                      : "text-[#FFF3DE]/90 hover:bg-white/12 hover:text-white"
+                  }`
+                : `relative text-xs font-semibold uppercase tracking-[0.18em] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-current after:transition-all after:duration-200 ${
+                    active
+                      ? "text-clay after:w-full"
+                      : "text-earth/85 hover:text-earth after:w-0 hover:after:w-full"
+                  }`;
+
+              return link.isAnchor ? (
+                <a key={link.href} href={link.href} className={cls}>
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href} className={cls}>
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right utility actions (icon stacked above label) */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          {/* Right utility dock: frosted pill on hero, clean minimal icons on storefront */}
+          <div
+            className={`flex items-center gap-1.5 rounded-full transition-all duration-300 sm:gap-4 ${
+              overHero ? `${pillSurface} px-3 py-1.5 sm:px-4` : ""
+            }`}
+          >
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="flex flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75"
+              className="flex h-9 w-9 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold tracking-[0.04em] transition-colors hover:opacity-80 sm:h-auto sm:w-auto"
             >
-              <Search className="h-5 w-5" strokeWidth={1.6} />
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.9} />
               <span className="hidden sm:block">Search</span>
             </button>
 
             <Link
               href="/login"
               aria-label="Log in"
-              className="hidden flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75 sm:flex"
+              className="hidden flex-col items-center gap-0.5 text-[10px] font-semibold tracking-[0.04em] transition-opacity hover:opacity-80 sm:flex"
             >
-              <User className="h-5 w-5" strokeWidth={1.6} />
+              <User className="h-[18px] w-[18px]" strokeWidth={1.9} />
               <span>Log in</span>
             </Link>
 
             <Link
               href="/shop"
               aria-label={`Wishlist (${wishlistCount} items)`}
-              className="relative hidden flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75 sm:flex"
+              className="relative hidden flex-col items-center gap-0.5 text-[10px] font-semibold tracking-[0.04em] transition-opacity hover:opacity-80 sm:flex"
             >
               <span className="relative">
-                <Heart className="h-5 w-5" strokeWidth={1.6} />
+                <Heart className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF1493] px-1 text-[9px] font-bold text-white shadow-sm">
                     {wishlistCount}
                   </span>
                 )}
@@ -165,12 +186,12 @@ export function SiteHeader() {
               type="button"
               onClick={openCart}
               aria-label={`Open cart (${cartCount} items)`}
-              className="relative flex flex-col items-center gap-0.5 text-[10px] font-medium tracking-[0.04em] transition-opacity hover:opacity-75"
+              className="relative flex h-9 w-9 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold tracking-[0.04em] transition-opacity hover:opacity-80 sm:h-auto sm:w-auto"
             >
               <span className="relative">
-                <ShoppingCart className="h-5 w-5" strokeWidth={1.6} />
+                <ShoppingCart className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 {cartCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[9px] font-semibold text-porcelain">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[9px] font-bold text-white shadow-sm">
                     {cartCount}
                   </span>
                 )}
