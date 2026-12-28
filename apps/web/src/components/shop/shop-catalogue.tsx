@@ -82,10 +82,10 @@ export function ShopCatalogue() {
               key={cat.id}
               type="button"
               onClick={() => setCategorySlug(cat.slug)}
-              className={`rounded-sm px-2.5 py-1.5 text-left text-sm transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-left text-sm transition-colors ${
                 categorySlug === cat.slug
-                  ? "bg-clay/10 font-medium text-clay"
-                  : "text-earth/80 hover:bg-limestone/60 hover:text-earth"
+                  ? "bg-[#FF6700] font-semibold text-white shadow-sm"
+                  : "text-earth/80 hover:bg-[#00F5D4]/15 hover:text-earth"
               }`}
             >
               {cat.name[locale]}
@@ -102,10 +102,10 @@ export function ShopCatalogue() {
               key={range.id}
               type="button"
               onClick={() => setPriceRangeId(range.id)}
-              className={`rounded-sm px-2.5 py-1.5 text-left text-sm transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-left text-sm transition-colors ${
                 priceRangeId === range.id
-                  ? "bg-clay/10 font-medium text-clay"
-                  : "text-earth/80 hover:bg-limestone/60 hover:text-earth"
+                  ? "bg-[#FF6700] font-semibold text-white shadow-sm"
+                  : "text-earth/80 hover:bg-[#00F5D4]/15 hover:text-earth"
               }`}
             >
               {range.label}
@@ -182,27 +182,43 @@ export function ShopCatalogue() {
           <span className="text-muted">Home / Shop</span>
         </nav>
 
-        <div className="border-b border-sand/60 pb-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-clay">
+        <div className="relative overflow-hidden rounded-lg border border-[#BF5FFF]/25 bg-gradient-to-br from-[#FFF3DE] via-[#FFFAF0] to-[#E6FFF9] p-6 shadow-[0_12px_36px_rgba(33,29,22,0.06)] sm:p-8">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#BFFF00] via-[#FF6700] via-[#FF1493] via-[#BF5FFF] to-[#00F5D4]" />
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-[#FF6700]">
             {copy.collectionEyebrow}
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium text-earth sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#1A1510] sm:text-5xl">
             {copy.viewAll}
           </h1>
-          <p className="mt-2 text-xs uppercase tracking-[0.16em] text-muted">{copy.devNotice}</p>
+          <p className="mt-2 max-w-xl text-sm text-[#5C4B3F]">
+            Handcrafted Tamil Nadu clay pottery made for everyday cooking, serving, and warm living.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
+            <span className="rounded-full bg-[#BFFF00] px-3 py-1 text-[#1A1510]">
+              100% Natural Clay
+            </span>
+            <span className="rounded-full bg-[#00F5D4] px-3 py-1 text-[#1A1510]">
+              No Chemical Colours
+            </span>
+            <span className="rounded-full bg-[#FF1493]/12 px-3 py-1 text-[#B0005E]">
+              Packed with Care
+            </span>
+          </div>
         </div>
 
         {/* Top search & sort toolbar */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#FF6700]" />
             <input
+              id="shop-search"
+              name="shop-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.searchPlaceholder}
               aria-label={copy.searchPlaceholder}
-              className="w-full rounded-sm border border-sand bg-porcelain py-2.5 pl-9 pr-9 text-sm text-earth placeholder:text-muted/80 focus:border-clay focus:outline-none"
+              className="w-full rounded-full border border-[#BF5FFF]/35 bg-porcelain py-2.5 pl-9 pr-9 text-sm text-earth placeholder:text-muted/80 focus:border-[#FF6700] focus:outline-none"
             />
             {query && (
               <button
