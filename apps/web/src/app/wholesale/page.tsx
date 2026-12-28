@@ -156,42 +156,54 @@ export default function WholesalePage() {
   };
 
   const inputCls =
-    "min-h-[44px] w-full border border-sand bg-ivory px-3.5 py-2.5 text-sm text-earth outline-none transition-colors focus:border-clay";
+    "min-h-[44px] w-full rounded-md border border-[#1A1510]/55 bg-ivory px-3.5 py-2.5 text-sm text-[#14100C] outline-none transition-colors focus:border-[#FF6700]";
 
   return (
     <main className="min-h-screen bg-ivory pb-24">
-      {/* Dark Espresso B2B Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#211D16] py-16 text-[#FAF7F2] sm:py-24">
-        <div className="h-[2px] w-full bg-gradient-to-r from-[#782D3C] via-[#E8B85C] to-[#526B39] absolute top-0 inset-x-0" />
-        <Container>
+      {/* Vibrant Obsidian-Plum-Teal B2B Hero */}
+      <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#0D4B44_0%,#2A1342_48%,#14100C_100%)] py-16 text-white sm:py-24">
+        <div className="absolute inset-x-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#BFFF00] via-[#FF6700] via-[#FF1493] via-[#BF5FFF] to-[#00F5D4]" />
+        {/* Soft ambient vibrant glow orbs */}
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#00F5D4]/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-[#FF1493]/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <Container className="relative z-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#E8B85C] hover:text-[#FFF8E7]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#00F5D4] hover:text-[#BFFF00]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Home
           </Link>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#E8B85C]">
+          <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.3em] text-[#BFFF00]">
             Wholesale &amp; Trade Partnerships
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight text-[#FFF8E7] sm:text-6xl">
-            Craftsmanship, <span className="italic text-[#E8B85C]">at scale.</span>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold leading-tight text-white sm:text-6xl">
+            Craftsmanship, <span className="italic text-[#BFFF00]">at scale.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#FAF7F2]/80 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#FFF3DE]/90 sm:text-base">
             Thoughtfully handcrafted Tamil Nadu clay pottery for hotels, restaurants, retailers,
             interior designers, and bespoke gifting. All wholesale orders are custom-quoted based on
             your volume and finish requirements.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#wholesale-catalogue">
-              <Button variant="primary" size="lg">
+              <button
+                type="button"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-md bg-[#FF6700] px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-[#FF1493]"
+              >
                 Browse Catalogue
-              </Button>
+              </button>
             </a>
             <a href="#quote-form">
               <button
                 type="button"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[#E8B85C] bg-transparent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF8E7] transition-colors hover:bg-[#E8B85C] hover:text-[#211D16]"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-md border-2 border-[#00F5D4] bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#00F5D4] transition-colors hover:bg-[#00F5D4] hover:text-[#14100C]"
               >
                 Request a Quote
               </button>
@@ -205,23 +217,26 @@ export default function WholesalePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-clay">
+              <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-[#FF6700]">
                 Trade Catalogue
               </p>
-              <h2 className="mt-1 font-serif text-3xl text-earth sm:text-4xl">
+              <h2 className="mt-1 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
                 Select Pieces for Your Quote
               </h2>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 text-sm text-[#1A1510]/70">
                 Prices are shared exclusively via custom quotation based on order quantity.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-2 rounded-sm border border-clay bg-porcelain px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-clay hover:bg-clay hover:text-porcelain"
+              className="inline-flex items-center gap-2 rounded-full bg-[#14100C] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-[#FF6700]"
             >
-              <ClipboardList className="h-4 w-4" />
-              Quote List ({quoteList.length})
+              <ClipboardList className="h-4 w-4 text-[#BFFF00]" />
+              <span>Quote List</span>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#BFFF00] px-1.5 text-[11px] font-extrabold text-[#14100C]">
+                {quoteList.length}
+              </span>
             </button>
           </div>
 
@@ -232,10 +247,10 @@ export default function WholesalePage() {
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`whitespace-nowrap rounded-sm border px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
+                className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
                   selectedCategory === cat.slug
-                    ? "border-clay bg-clay text-porcelain"
-                    : "border-sand bg-porcelain text-earth hover:border-clay"
+                    ? "border-[#FF6700] bg-[#FF6700] text-white shadow-sm"
+                    : "border-[#1A1510]/40 bg-porcelain text-[#14100C] hover:border-[#FF6700] hover:text-[#FF6700]"
                 }`}
               >
                 {cat.name.en}
@@ -249,9 +264,9 @@ export default function WholesalePage() {
               return (
                 <article
                   key={product.id}
-                  className="flex flex-col overflow-hidden rounded-sm border border-sand/70 bg-porcelain"
+                  className="flex flex-col overflow-hidden rounded-lg border border-[#1A1510]/30 bg-porcelain shadow-[0_4px_18px_rgba(33,29,22,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1510] hover:shadow-[0_14px_34px_rgba(33,29,22,0.14)]"
                 >
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-limestone/40">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#E6FFF9]">
                     <img
                       src={product.image}
                       alt={product.name.en}
@@ -259,23 +274,23 @@ export default function WholesalePage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-clay">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF6700]">
                       {product.material}
                     </p>
-                    <h3 className="mt-1 font-serif text-base font-medium leading-snug text-earth sm:text-lg">
+                    <h3 className="mt-1 font-serif text-base font-semibold leading-snug text-[#1A1510] sm:text-lg">
                       {product.name.en}
                     </h3>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-muted">
+                    <span className="mt-1.5 inline-block w-fit rounded-full bg-[#BF5FFF]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B1FB1]">
                       Quote on Request
-                    </p>
+                    </span>
                     <div className="mt-auto pt-3">
                       <button
                         type="button"
                         onClick={() => addToQuote(product.id, product.name.en, product.material)}
-                        className={`flex h-9 w-full items-center justify-center gap-1.5 rounded-sm px-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:h-10 sm:text-[11px] ${
+                        className={`flex h-9 w-full items-center justify-center gap-1.5 rounded-md px-2 text-[10px] font-extrabold uppercase tracking-[0.1em] transition-colors sm:h-10 sm:text-[11px] ${
                           inList
-                            ? "bg-[#526B39] text-porcelain hover:bg-[#3F552A]"
-                            : "bg-clay text-porcelain hover:bg-clay-hover"
+                            ? "bg-[#BFFF00] text-[#14100C] hover:bg-[#00F5D4]"
+                            : "bg-[#FF6700] text-white hover:bg-[#FF1493]"
                         }`}
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -291,21 +306,23 @@ export default function WholesalePage() {
       </section>
 
       {/* Wholesale Enquiry Form */}
-      <section id="quote-form" className="border-t border-sand/60 bg-porcelain py-14 sm:py-20">
+      <section id="quote-form" className="border-t border-[#1A1510]/20 bg-porcelain py-14 sm:py-20">
         <Container className="max-w-3xl">
           <div className="text-center">
-            <Building2 className="mx-auto h-6 w-6 text-clay" />
-            <h2 className="mt-3 font-serif text-3xl text-earth sm:text-4xl">
+            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#14100C] text-[#BFFF00] shadow-md">
+              <Building2 className="h-6 w-6" />
+            </span>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
               Request a Wholesale Quote
             </h2>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-sm text-[#1A1510]/70">
               Share your business details and quantities. Our studio will respond with custom trade
               pricing.
             </p>
           </div>
 
           {submitted && (
-            <div className="mt-6 flex items-center justify-center gap-2 rounded-sm border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
+            <div className="mt-6 flex items-center justify-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">
               <CheckCircle2 className="h-5 w-5" />
               Thank you! Your wholesale enquiry has been received. We will contact you shortly.
             </div>
@@ -313,18 +330,18 @@ export default function WholesalePage() {
 
           <form
             onSubmit={handleSubmit}
-            className="mt-8 space-y-5 rounded-sm border border-sand/70 bg-ivory p-6 sm:p-8"
+            className="mt-8 space-y-5 rounded-xl border border-[#1A1510]/30 bg-ivory p-6 shadow-[0_12px_34px_rgba(20,16,12,0.08)] sm:p-8"
           >
             {quoteList.length > 0 && (
-              <div className="rounded-sm border border-clay/30 bg-porcelain p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-clay">
+              <div className="rounded-lg border border-[#BF5FFF]/40 bg-[#BF5FFF]/10 p-4">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#6B1FB1]">
                   Attached Quote List ({totalUnits} total pcs)
                 </p>
-                <ul className="mt-2 space-y-1 text-sm text-earth">
+                <ul className="mt-2 space-y-1 text-sm text-[#14100C]">
                   {quoteList.map((i) => (
                     <li key={i.id} className="flex justify-between">
                       <span>{i.name}</span>
-                      <span className="font-semibold">{i.quantity} pcs</span>
+                      <span className="font-bold">{i.quantity} pcs</span>
                     </li>
                   ))}
                 </ul>
@@ -385,7 +402,7 @@ export default function WholesalePage() {
                   className={inputCls}
                 />
               </label>
-              <div className="block space-y-2 text-xs font-medium uppercase tracking-wider text-muted sm:col-span-2">
+              <div className="block space-y-2 text-xs font-bold uppercase tracking-wider text-[#1A1510]/80 sm:col-span-2">
                 <span>Business Type</span>
                 <div className="flex flex-wrap gap-2">
                   {BUSINESS_TYPES.map((bt) => {
@@ -395,10 +412,10 @@ export default function WholesalePage() {
                         key={bt.value}
                         type="button"
                         onClick={() => setForm({ ...form, business_type: bt.value })}
-                        className={`rounded-sm border px-3 py-2 text-xs font-medium normal-case tracking-normal transition-colors ${
+                        className={`rounded-full border px-3.5 py-2 text-xs font-bold normal-case tracking-normal transition-colors ${
                           active
-                            ? "border-clay bg-clay text-porcelain"
-                            : "border-sand bg-porcelain text-earth hover:border-clay"
+                            ? "border-[#FF6700] bg-[#FF6700] text-white shadow-sm"
+                            : "border-[#1A1510]/40 bg-porcelain text-[#14100C] hover:border-[#FF6700] hover:text-[#FF6700]"
                         }`}
                       >
                         {bt.label}
@@ -409,7 +426,7 @@ export default function WholesalePage() {
               </div>
             </div>
 
-            <label className="block space-y-1 text-xs font-medium uppercase tracking-wider text-muted">
+            <label className="block space-y-1 text-xs font-bold uppercase tracking-wider text-[#1A1510]/80">
               Notes / Custom Finish or Quantity Details
               <textarea
                 rows={3}
@@ -421,20 +438,25 @@ export default function WholesalePage() {
             </label>
 
             {errorMsg && (
-              <p className="rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              <p className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                 {errorMsg}
               </p>
             )}
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button type="submit" disabled={submitting} size="lg" className="flex-1">
+              <Button
+                type="submit"
+                disabled={submitting}
+                size="lg"
+                className="flex-1 rounded-md bg-[#FF6700] text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-[#FF1493]"
+              >
                 {submitting ? "Submitting…" : "Submit Quote Request"}
               </Button>
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#526B39] bg-porcelain px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#526B39] hover:bg-[#526B39] hover:text-porcelain"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border-2 border-[#00C4A7] bg-[#14100C] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#00F5D4] transition-colors hover:bg-[#00F5D4] hover:text-[#14100C]"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Enquiry
@@ -447,45 +469,48 @@ export default function WholesalePage() {
       {/* Quote List Slide-In Drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#211D16]/60 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[70] flex justify-end bg-[#14100C]/70 backdrop-blur-[2px]"
           onClick={() => setDrawerOpen(false)}
         >
           <aside
             className="flex h-full w-full max-w-md flex-col bg-ivory shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-sand px-6 py-4">
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#BFFF00] via-[#FF6700] via-[#FF1493] via-[#BF5FFF] to-[#00F5D4]" />
+            <div className="flex items-center justify-between bg-[#14100C] px-6 py-4 text-white">
               <div>
-                <h3 className="font-serif text-2xl text-earth">Quote List</h3>
-                <p className="text-xs text-muted">No pricing shown — custom trade quote</p>
+                <h3 className="font-serif text-2xl font-bold text-white">Quote List</h3>
+                <p className="text-xs text-[#FFF3DE]/70">No pricing shown — custom trade quote</p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-full p-2 text-earth hover:bg-limestone"
+                className="rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-[#FF1493]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-4">
               {quoteList.length === 0 ? (
-                <p className="py-12 text-center text-sm text-muted">
+                <p className="py-12 text-center text-sm text-[#1A1510]/70">
                   Your quote list is empty. Add products from the catalogue to request bulk pricing.
                 </p>
               ) : (
-                <ul className="divide-y divide-sand/60">
+                <ul className="divide-y divide-[#1A1510]/15">
                   {quoteList.map((item) => (
                     <li key={item.id} className="flex items-center justify-between gap-3 py-4">
                       <div>
-                        <p className="font-serif text-base font-medium text-earth">{item.name}</p>
-                        <p className="text-xs text-muted">{item.material}</p>
+                        <p className="font-serif text-base font-bold text-[#14100C]">{item.name}</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FF6700]">
+                          {item.material}
+                        </p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="flex items-center rounded-sm border border-sand bg-porcelain">
+                        <div className="flex items-center rounded-md border border-[#1A1510]/40 bg-porcelain">
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, item.quantity - 5)}
-                            className="p-1.5 text-earth hover:text-clay"
+                            className="p-1.5 text-[#14100C] hover:text-[#FF6700]"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
@@ -494,12 +519,12 @@ export default function WholesalePage() {
                             min={1}
                             value={item.quantity}
                             onChange={(e) => updateQty(item.id, Number(e.target.value) || 1)}
-                            className="w-14 bg-transparent text-center text-xs font-semibold text-earth outline-none"
+                            className="w-14 bg-transparent text-center text-xs font-bold text-[#14100C] outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, item.quantity + 5)}
-                            className="p-1.5 text-earth hover:text-clay"
+                            className="p-1.5 text-[#14100C] hover:text-[#FF6700]"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -517,9 +542,13 @@ export default function WholesalePage() {
                 </ul>
               )}
             </div>
-            <div className="border-t border-sand px-6 py-4">
+            <div className="border-t border-[#1A1510]/20 px-6 py-4">
               <a href="#quote-form" onClick={() => setDrawerOpen(false)} className="block w-full">
-                <Button variant="primary" size="lg" className="w-full">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="w-full rounded-md bg-[#FF6700] text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-[#FF1493]"
+                >
                   Proceed to Quote Form ({totalUnits} pcs)
                 </Button>
               </a>
