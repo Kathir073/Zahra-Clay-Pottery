@@ -58,8 +58,9 @@ export function SiteHeader() {
   // Floating frosted pill dock used consistently across ALL pages (desktop & mobile)
   const overHero = isHome && !scrolled;
 
-  const pillSurface =
-    "bg-[#14100C]/90 text-white shadow-[0_10px_30px_rgba(0,0,0,0.34)] backdrop-blur-md";
+  const pillSurface = overHero
+    ? "bg-black/15 text-white shadow-[0_8px_28px_rgba(0,0,0,0.16)] backdrop-blur-md"
+    : "bg-[#14100C]/60 text-white shadow-[0_8px_28px_rgba(0,0,0,0.22)] backdrop-blur-md";
 
   return (
     <>
