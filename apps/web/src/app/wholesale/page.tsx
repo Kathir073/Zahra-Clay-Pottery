@@ -160,64 +160,24 @@ export default function WholesalePage() {
 
   return (
     <main className="min-h-screen bg-ivory pb-24">
-      {/* Editorial Obsidian B2B Hero */}
-      <section className="relative overflow-hidden bg-[#14100C] py-16 text-[#F5EFE6] sm:py-24">
-        <div className="absolute inset-x-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[#B89A60]/70 to-transparent" />
-        <div
-          className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#B66D48]/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <Container className="relative z-10">
+      {/* Price-Free Wholesale Catalogue */}
+      <section id="wholesale-catalogue" className="pb-14 pt-8 sm:pb-20 sm:pt-12">
+        <Container>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#B89A60] hover:text-[#F5EFE6]"
+            className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#B66D48] hover:text-[#14100C]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Home
           </Link>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#B89A60]">
-            Wholesale &amp; Trade Partnerships
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold leading-tight text-[#F5EFE6] sm:text-6xl">
-            Craftsmanship, <span className="italic text-[#D2BCA3]">at scale.</span>
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D2BCA3]/90 sm:text-base">
-            Thoughtfully handcrafted Tamil Nadu clay pottery for hotels, restaurants, retailers,
-            interior designers, and bespoke gifting. All wholesale orders are custom-quoted based on
-            your volume and finish requirements.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#wholesale-catalogue">
-              <button
-                type="button"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-md bg-[#B66D48] px-7 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-sm transition-colors hover:bg-[#9E5B3A]"
-              >
-                Browse Catalogue
-              </button>
-            </a>
-            <a href="#quote-form">
-              <button
-                type="button"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-md border border-[#F5EFE6]/35 bg-transparent px-7 text-xs font-bold uppercase tracking-[0.18em] text-[#F5EFE6] transition-colors hover:border-[#F5EFE6] hover:bg-white/10"
-              >
-                Request a Quote
-              </button>
-            </a>
-          </div>
-        </Container>
-      </section>
-
-      {/* Price-Free Wholesale Catalogue */}
-      <section id="wholesale-catalogue" className="py-14 sm:py-20">
-        <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B66D48]">
                 Trade Catalogue
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
+              <h1 className="mt-1 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
                 Select Pieces for Your Quote
-              </h2>
+              </h1>
               <p className="mt-1 text-sm text-[#1A1510]/70">
                 Prices are shared exclusively via custom quotation based on order quantity.
               </p>
