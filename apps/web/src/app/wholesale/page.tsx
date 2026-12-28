@@ -159,7 +159,7 @@ export default function WholesalePage() {
     "h-10 w-full rounded-xl border border-[#14100C]/20 bg-white/85 px-3.5 text-sm font-medium text-[#14100C] placeholder:text-[#14100C]/40 outline-none backdrop-blur-sm transition-colors focus:border-[#14100C] focus:bg-white";
 
   return (
-    <main className="min-h-screen bg-ivory pb-24">
+    <main className="min-h-screen bg-ivory">
       {/* Price-Free Wholesale Catalogue */}
       <section id="wholesale-catalogue" className="pb-14 pt-8 sm:pb-20 sm:pt-12">
         <Container>
