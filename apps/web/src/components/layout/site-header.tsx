@@ -30,13 +30,26 @@ export function SiteHeader() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 60);
-      setCompact(y > 520);
+      if (isHome) {
+        const hero = document.querySelector<HTMLElement>(
+          'section[aria-label*="pottery formation"]'
+        );
+        const pastHero = hero ? hero.getBoundingClientRect().bottom <= 80 : y > 60;
+        setScrolled(pastHero);
+        setCompact(pastHero);
+      } else {
+        setScrolled(y > 60);
+        setCompact(y > 520);
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
 
   const useDarkTone = isHome && !scrolled;
 
