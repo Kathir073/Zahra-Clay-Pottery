@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SCROLL_DISTANCE = 400; // px over which the logo shrinks & docks into the header
+const DESKTOP_SCROLL_DISTANCE = 400; // px over which the desktop logo shrinks & docks
+const MOBILE_EXIT_DISTANCE = 150; // px over which the mobile hero logo lifts & dissolves cleanly
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -14,10 +15,11 @@ function easeOutCubic(t: number): number {
 
 /**
  * Scroll-linked ZAHRA logo transition:
- * - At scrollY = 0: full unified ZAHRA logo sits centered in the hero (header logo hidden).
- * - Scrolling 0 -> 400px: logo smoothly shrinks and glides along a subtle diagonal arc
- *   directly into #zahra-header-logo, then hands off seamlessly.
- * - Scrolling back up smoothly reverses back to the centered hero position.
+ * - Desktop (>= 640px): full unified logo smoothly shrinks and glides along a subtle diagonal
+ *   arc directly into #zahra-header-logo over 400px, then hands off seamlessly.
+ * - Mobile (< 640px): innovative zero-collision cinematic handoff — the large centered hero
+ *   logo gracefully rises, blooms slightly, and softly dissolves BEFORE Scene 01 enters,
+ *   while the frosted-ivory header logo pill springs cleanly down into the top navbar slot.
  */
 export function HeroLogoSequence() {
   const logoRef = useRef<HTMLDivElement>(null);
@@ -49,16 +51,48 @@ export function HeroLogoSequence() {
       const floating = logoRef.current;
       if (!floating) return;
 
+      const vw = window.innerWidth;
+      const isMobile = vw < 640;
       const scrollY = window.scrollY || 0;
-      const rawProgress = clamp01(scrollY / SCROLL_DISTANCE);
-      const p = easeOutCubic(rawProgress);
-
       const start = getStartRect();
+
       floating.style.width = `${start.width}px`;
       floating.style.left = `${start.left}px`;
       floating.style.top = `${start.top}px`;
 
-      // Measure actual rendered height of the floating logo (zero aspect-ratio guesswork)
+      if (isMobile) {
+        // Stage 1: Hero logo rises, gently blooms, and dissolves out of the way (0 -> 150px)
+        const exitRaw = clamp01(scrollY / MOBILE_EXIT_DISTANCE);
+        const exitEased = easeOutCubic(exitRaw);
+        const liftY = -28 * exitEased;
+        const heroScale = 1 + 0.08 * exitEased;
+        const heroBlur = 8 * exitEased;
+
+        floating.style.transform = `translate3d(0px, ${liftY}px, 0) scale(${heroScale})`;
+        floating.style.opacity = `${1 - exitEased}`;
+        floating.style.filter = heroBlur > 0.1 ? `blur(${heroBlur.toFixed(1)}px)` : "none";
+
+        // Stage 2: Header frosted logo pill drops in cleanly right into the top bar (80 -> 190px)
+        if (headerLogo) {
+          const enterRaw = clamp01((scrollY - 80) / 110);
+          const enterEased = easeOutCubic(enterRaw);
+          const dropY = -16 * (1 - enterEased);
+          const pillScale = 0.78 + 0.22 * enterEased;
+
+          headerLogo.style.opacity = `${enterEased}`;
+          headerLogo.style.transform = `translate3d(-50%, ${dropY}px, 0) scale(${pillScale})`;
+          headerLogo.style.pointerEvents = enterRaw > 0.5 ? "auto" : "none";
+        }
+
+        dockedRef.current = exitRaw >= 0.99;
+        return;
+      }
+
+      // Desktop: keep exact shrink-and-dock diagonal glide into header slot
+      floating.style.filter = "none";
+      const rawProgress = clamp01(scrollY / DESKTOP_SCROLL_DISTANCE);
+      const p = easeOutCubic(rawProgress);
+
       const actualHeight = floating.offsetHeight || start.height;
       const startCy = start.top + actualHeight / 2;
 
@@ -86,6 +120,7 @@ export function HeroLogoSequence() {
       floating.style.opacity = isNowDocked ? "0" : "1";
 
       if (headerLogo) {
+        headerLogo.style.transform = "";
         headerLogo.style.opacity = isNowDocked ? "1" : "0";
         headerLogo.style.pointerEvents = isNowDocked ? "auto" : "none";
       }
@@ -106,6 +141,7 @@ export function HeroLogoSequence() {
       window.removeEventListener("resize", schedule);
       const headerLogo = document.getElementById("zahra-header-logo");
       if (headerLogo) {
+        headerLogo.style.transform = "";
         headerLogo.style.opacity = "1";
         headerLogo.style.pointerEvents = "auto";
       }
