@@ -260,22 +260,26 @@ export default function WholesalePage() {
         </Container>
       </section>
 
-      {/* Bright Frosted-Glass Single-Viewport Wholesale Enquiry Form */}
+      {/* Vibrant Frosted-Glass Single-Viewport Wholesale Enquiry Form */}
       <section
         id="quote-form"
-        className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden border-t border-[#14100C]/10 bg-gradient-to-br from-[#FFFDF8] via-[#F8F1E5] to-[#EAF8F4] py-8 sm:py-10"
+        className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden border-t border-[#14100C]/10 bg-[linear-gradient(135deg,#D8FF8A_0%,#FFE3B3_42%,#A8FFF0_100%)] py-8 sm:py-10"
       >
-        {/* Subtle vibrant ambient mesh orbs for bright frosted glass depth */}
+        {/* Bold vibrant mesh orbs behind frosted glass card */}
         <div
-          className="pointer-events-none absolute -left-20 top-8 h-72 w-72 rounded-full bg-[#BFFF00]/25 blur-[90px]"
+          className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#BFFF00]/65 blur-[95px]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-20 bottom-6 h-80 w-80 rounded-full bg-[#00F5D4]/25 blur-[96px]"
+          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#00F5D4]/65 blur-[100px]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6700]/10 blur-[110px]"
+          className="pointer-events-none absolute left-1/3 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#FF6700]/30 blur-[110px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute right-1/4 top-8 h-64 w-64 rounded-full bg-[#FF1493]/20 blur-[100px]"
           aria-hidden="true"
         />
 
@@ -432,9 +436,9 @@ export default function WholesalePage() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#14100C]/20 bg-white/90 px-5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#14100C] shadow-sm transition-colors hover:border-[#14100C] hover:bg-white"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-[#1EBE5D]"
               >
-                <MessageCircle className="h-4 w-4 text-[#0A9E90]" />
+                <MessageCircle className="h-4 w-4 text-white" />
                 WhatsApp Enquiry
               </a>
             </div>
