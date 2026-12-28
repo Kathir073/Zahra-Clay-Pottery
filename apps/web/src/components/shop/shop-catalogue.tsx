@@ -194,7 +194,7 @@ export function ShopCatalogue() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.searchPlaceholder}
               aria-label={copy.searchPlaceholder}
-              className="w-full rounded-full border border-[#BF5FFF]/35 bg-porcelain py-2.5 pl-9 pr-9 text-sm text-earth placeholder:text-muted/80 focus:border-[#FF6700] focus:outline-none"
+              className="w-full rounded-full border border-[#1A1510]/55 bg-porcelain py-2.5 pl-9 pr-9 text-sm text-[#1A1510] placeholder:text-muted focus:border-[#FF6700] focus:outline-none"
             />
             {query && (
               <button
@@ -212,7 +212,7 @@ export function ShopCatalogue() {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="flex items-center gap-2 rounded-sm border border-sand bg-porcelain px-3.5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-earth lg:hidden"
+              className="flex items-center gap-2 rounded-sm border border-[#1A1510]/55 bg-porcelain px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1510] lg:hidden"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
@@ -222,7 +222,7 @@ export function ShopCatalogue() {
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
               aria-label="Sort products"
-              className="rounded-sm border border-sand bg-porcelain px-3.5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-earth focus:border-clay focus:outline-none"
+              className="rounded-sm border border-[#1A1510]/55 bg-porcelain px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1510] focus:border-[#FF6700] focus:outline-none"
             >
               <option value="recommended">{copy.sortRecommended}</option>
               <option value="newest">{copy.sortNewest}</option>

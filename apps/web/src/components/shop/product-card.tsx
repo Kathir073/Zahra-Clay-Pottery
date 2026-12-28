@@ -40,7 +40,7 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#BF5FFF]/25 bg-porcelain shadow-[0_4px_18px_rgba(33,29,22,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#00F5D4] hover:shadow-[0_16px_38px_rgba(33,29,22,0.12)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#1A1510]/30 bg-porcelain shadow-[0_4px_18px_rgba(33,29,22,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1510] hover:shadow-[0_16px_38px_rgba(33,29,22,0.14)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#E6FFF9]">
         <img
           src={product.image}
@@ -111,7 +111,7 @@ export function ProductCard({ product, locale, onQuickView }: ProductCardProps) 
             type="button"
             aria-label={copy.quickView}
             onClick={() => onQuickView(product)}
-            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-[#BF5FFF]/35 bg-ivory text-[#1A1510] transition-colors hover:border-[#00F5D4] hover:bg-[#00F5D4]/20 sm:h-10 sm:w-10"
+            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-[#1A1510]/50 bg-ivory text-[#1A1510] transition-colors hover:border-[#FF6700] hover:bg-[#FF6700]/10 sm:h-10 sm:w-10"
           >
             <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
