@@ -182,30 +182,6 @@ export function ShopCatalogue() {
           <span className="text-muted">Home / Shop</span>
         </nav>
 
-        <div className="relative overflow-hidden rounded-lg border border-[#BF5FFF]/25 bg-gradient-to-br from-[#FFF3DE] via-[#FFFAF0] to-[#E6FFF9] p-6 shadow-[0_12px_36px_rgba(33,29,22,0.06)] sm:p-8">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#BFFF00] via-[#FF6700] via-[#FF1493] via-[#BF5FFF] to-[#00F5D4]" />
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-[#FF6700]">
-            {copy.collectionEyebrow}
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold text-[#1A1510] sm:text-5xl">
-            {copy.viewAll}
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-[#5C4B3F]">
-            Handcrafted Tamil Nadu clay pottery made for everyday cooking, serving, and warm living.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
-            <span className="rounded-full bg-[#BFFF00] px-3 py-1 text-[#1A1510]">
-              100% Natural Clay
-            </span>
-            <span className="rounded-full bg-[#00F5D4] px-3 py-1 text-[#1A1510]">
-              No Chemical Colours
-            </span>
-            <span className="rounded-full bg-[#FF1493]/12 px-3 py-1 text-[#B0005E]">
-              Packed with Care
-            </span>
-          </div>
-        </div>
-
         {/* Top search & sort toolbar */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-md">
