@@ -55,12 +55,11 @@ export function SiteHeader() {
     };
   }, [isHome]);
 
-  // Floating pill glass aesthetic over vibrant hero; solid ivory bar on storefront pages
+  // Floating frosted pill dock used consistently across ALL pages (desktop & mobile)
   const overHero = isHome && !scrolled;
 
-  const pillSurface = overHero
-    ? "border border-white/20 bg-[#1A1510]/80 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.34)] backdrop-blur-md"
-    : "";
+  const pillSurface =
+    "border border-white/20 bg-[#1A1510]/80 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.30)] backdrop-blur-md";
 
   return (
     <>
@@ -83,9 +82,7 @@ export function SiteHeader() {
             type="button"
             aria-label="Open navigation menu"
             onClick={() => setDrawerOpen(true)}
-            className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors md:hidden ${
-              overHero ? pillSurface : "border border-transparent text-earth hover:bg-limestone/60"
-            }`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors md:hidden ${pillSurface}`}
           >
             <Menu className="h-5 w-5" strokeWidth={2} />
           </button>
@@ -111,23 +108,15 @@ export function SiteHeader() {
           {/* Desktop center: floating sculpted pill navigation dock */}
           <nav
             aria-label="Primary"
-            className={`hidden items-center gap-1 rounded-full transition-all duration-300 md:flex ${
-              overHero ? `${pillSurface} px-2.5 py-1.5` : "gap-6"
-            }`}
+            className={`hidden items-center gap-1 rounded-full px-2.5 py-1.5 transition-all duration-300 md:flex ${pillSurface}`}
           >
             {NAV_LINKS.map((link) => {
               const active = !link.isAnchor && pathname === link.href;
-              const cls = overHero
-                ? `rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-200 ${
-                    active
-                      ? "bg-[#BFFF00] text-[#1A1510] shadow-sm"
-                      : "text-[#FFF3DE]/90 hover:bg-white/12 hover:text-white"
-                  }`
-                : `relative text-xs font-semibold uppercase tracking-[0.18em] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-current after:transition-all after:duration-200 ${
-                    active
-                      ? "text-clay after:w-full"
-                      : "text-earth/85 hover:text-earth after:w-0 hover:after:w-full"
-                  }`;
+              const cls = `rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-200 ${
+                active
+                  ? "bg-[#BFFF00] text-[#1A1510] shadow-sm"
+                  : "text-[#FFF3DE]/90 hover:bg-white/15 hover:text-white"
+              }`;
 
               return link.isAnchor ? (
                 <a key={link.href} href={link.href} className={cls}>
@@ -143,9 +132,7 @@ export function SiteHeader() {
 
           {/* Right utility dock: frosted pill on hero, clean minimal icons on storefront */}
           <div
-            className={`flex items-center gap-1.5 rounded-full transition-all duration-300 sm:gap-4 ${
-              overHero ? `${pillSurface} px-3 py-1.5 sm:px-4` : ""
-            }`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-all duration-300 sm:gap-4 sm:px-4 ${pillSurface}`}
           >
             <button
               type="button"
