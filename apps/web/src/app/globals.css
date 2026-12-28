@@ -131,6 +131,50 @@
   animation: floatDrift 7.5s ease-in-out infinite;
 }
 
+@keyframes scrollBead {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-bead {
+  animation: scrollBead 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes chevronPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+.animate-chevron-1 {
+  animation: chevronPulse 1.5s ease-in-out infinite 0s;
+}
+.animate-chevron-2 {
+  animation: chevronPulse 1.5s ease-in-out infinite 0.2s;
+}
+.animate-chevron-3 {
+  animation: chevronPulse 1.5s ease-in-out infinite 0.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-stage {
     animation: none;
