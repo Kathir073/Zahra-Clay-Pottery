@@ -63,64 +63,77 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex bg-black/75 backdrop-blur-sm md:hidden"
+      className="fixed inset-0 z-[70] flex bg-[#14100C]/35 backdrop-blur-sm md:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-[86%] max-w-xs flex-col overflow-hidden border-r border-white/10 bg-[#14100C] text-[#F5EFE6] shadow-2xl"
+        className="relative m-3 flex h-[calc(100%-1.5rem)] w-[84%] max-w-[320px] flex-col overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-[#FFFDF8]/95 via-[#F8F1E5]/95 to-[#EAF8F4]/95 text-[#14100C] shadow-[0_24px_64px_rgba(20,16,12,0.24)] backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Subtle antique gold top rule */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B89A60]/70 to-transparent" />
+        {/* Subtle vibrant ambient mesh orbs behind frosted glass */}
+        <div
+          className="pointer-events-none absolute -right-14 -top-12 h-44 w-44 rounded-full bg-[#00F5D4]/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-16 bottom-24 h-44 w-44 rounded-full bg-[#BFFF00]/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-10 bottom-10 h-36 w-36 rounded-full bg-[#FF6700]/15 blur-3xl"
+          aria-hidden="true"
+        />
 
         {/* Drawer header */}
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-          <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-11 w-auto object-contain" />
+        <div className="relative z-10 flex h-16 items-center justify-between border-b border-[#14100C]/10 px-5">
+          <img src="/branding/zahra-logo.png" alt="ZAHRA" className="h-10 w-auto object-contain" />
           <button
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-[#B66D48] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14100C]/10 bg-white/80 text-[#14100C] shadow-sm transition-colors hover:bg-[#14100C] hover:text-white"
           >
-            <X className="h-4 w-4" strokeWidth={1.8} />
+            <X className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
-        {/* Refined navigation links */}
-        <nav className="flex-1 overflow-y-auto px-4 py-6">
-          <p className="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#B89A60]">
+        {/* Clean vibrant frosted navigation cards */}
+        <nav className="relative z-10 flex-1 overflow-y-auto px-4 py-5">
+          <p className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.28em] text-[#14100C]/55">
             Explore
           </p>
-          <ul className="space-y-1.5">
+          <ul className="space-y-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = !item.isAnchor && pathname === item.href;
               const content = (
                 <div
-                  className={`flex items-center justify-between rounded-lg border px-3.5 py-3 transition-all ${
+                  className={`flex items-center justify-between rounded-2xl border px-3.5 py-3 transition-all ${
                     active
-                      ? "border-[#F5EFE6] bg-[#F5EFE6] text-[#14100C] shadow-sm"
-                      : "border-white/[0.07] bg-white/[0.03] text-[#F5EFE6] hover:border-white/20 hover:bg-white/[0.07]"
+                      ? "border-[#A5DE00] bg-[#BFFF00] text-[#14100C] shadow-[0_10px_24px_rgba(165,222,0,0.38)]"
+                      : "border-[#14100C]/[0.07] bg-white/75 text-[#14100C] shadow-sm backdrop-blur-sm hover:border-[#14100C]/20 hover:bg-white"
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         active
-                          ? "border-[#14100C]/15 bg-[#14100C] text-[#F5EFE6]"
-                          : "border-white/10 bg-white/[0.05] text-[#D2BCA3]"
+                          ? "bg-[#14100C] text-[#BFFF00]"
+                          : "bg-[#14100C]/[0.06] text-[#14100C]"
                       }`}
                     >
-                      <Icon className="h-4 w-4" strokeWidth={1.8} />
+                      <Icon className="h-4 w-4" strokeWidth={2} />
                     </span>
                     <div>
-                      <p className="font-serif text-[17px] font-bold leading-none">{item.label}</p>
+                      <p className="font-serif text-[17px] font-bold leading-none text-[#14100C]">
+                        {item.label}
+                      </p>
                       <p
                         className={`mt-1 text-[11px] font-medium ${
-                          active ? "text-[#14100C]/70" : "text-[#D2BCA3]/70"
+                          active ? "text-[#14100C]/75" : "text-[#14100C]/55"
                         }`}
                       >
                         {item.subtitle}
@@ -128,7 +141,7 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 ${active ? "text-[#14100C]/70" : "text-white/40"}`}
+                    className={`h-4 w-4 ${active ? "text-[#14100C]" : "text-[#14100C]/35"}`}
                   />
                 </div>
               );
@@ -148,42 +161,38 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
             })}
           </ul>
 
-          {/* Clean quick shopping shortcuts */}
-          <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-5">
+          {/* Clean frosted quick shortcuts with subtle vibrant icons */}
+          <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#14100C]/10 pt-4">
             <Link
               href="/shop"
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] py-3.5 text-center text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-white/[0.08]"
+              className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#14100C]/[0.07] bg-white/80 py-3.5 text-center text-[#14100C] shadow-sm transition-all hover:border-[#FF1493]/40 hover:bg-white active:scale-95"
             >
-              <Heart className="h-4 w-4 text-[#D2BCA3]" strokeWidth={1.8} />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                Wishlist
-              </span>
+              <Heart className="h-4 w-4 text-[#FF1493]" strokeWidth={2.1} />
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em]">Wishlist</span>
             </Link>
             <Link
               href="/checkout"
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] py-3.5 text-center text-[#F5EFE6] transition-colors hover:border-[#B66D48] hover:bg-white/[0.08]"
+              className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#14100C]/[0.07] bg-white/80 py-3.5 text-center text-[#14100C] shadow-sm transition-all hover:border-[#FF6700]/40 hover:bg-white active:scale-95"
             >
-              <ShoppingBag className="h-4 w-4 text-[#D2BCA3]" strokeWidth={1.8} />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                Checkout
-              </span>
+              <ShoppingBag className="h-4 w-4 text-[#FF6700]" strokeWidth={2.1} />
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em]">Checkout</span>
             </Link>
           </div>
         </nav>
 
-        {/* Refined Account CTA & brand signature */}
-        <div className="border-t border-white/10 bg-black/25 p-4">
+        {/* Sleek floating pill Account CTA & signature */}
+        <div className="relative z-10 border-t border-[#14100C]/10 bg-white/45 p-4 backdrop-blur-md">
           <Link
             href="/login"
             onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B66D48] px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-sm transition-colors hover:bg-[#9E5B3A]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#14100C] px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-md transition-colors hover:bg-[#FF6700]"
           >
-            <User className="h-4 w-4" strokeWidth={1.8} />
+            <User className="h-4 w-4 text-[#BFFF00]" strokeWidth={2} />
             <span>Login / My Account</span>
           </Link>
-          <p className="mt-3 text-center font-serif text-xs italic text-[#D2BCA3]/75">
+          <p className="mt-2.5 text-center font-serif text-xs italic text-[#14100C]/60">
             Shaped by Earth. Crafted with Soul.
           </p>
         </div>
