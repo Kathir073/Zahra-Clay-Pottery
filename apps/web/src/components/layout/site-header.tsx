@@ -59,7 +59,7 @@ export function SiteHeader() {
   const overHero = isHome && !scrolled;
 
   const pillSurface = overHero
-    ? "border border-white/20 bg-[#1A1510]/68 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.30)] backdrop-blur-md"
+    ? "border border-white/20 bg-[#1A1510]/80 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.34)] backdrop-blur-md"
     : "";
 
   return (

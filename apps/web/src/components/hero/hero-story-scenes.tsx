@@ -59,71 +59,39 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-      {/* Innovative tactile scroll cue (visible at top of hero, fades out smoothly on scroll) */}
+      {/* Pure sculptural zero-text scroll indicator (high-contrast obsidian circle + pulsing ring) */}
       {progress < 0.08 && (
         <button
           type="button"
           onClick={() => window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" })}
-          aria-label="Scroll to start pottery animation"
-          className="pointer-events-auto absolute bottom-[88px] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/25 bg-[#1A1510]/68 px-5 py-2.5 text-[#FFF3DE] shadow-[0_14px_38px_rgba(0,0,0,0.34)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#BFFF00] sm:bottom-9"
+          aria-label="Scroll down"
+          className="pointer-events-auto absolute bottom-[88px] left-1/2 flex h-16 w-16 -translate-x-1/2 flex-col items-center justify-center gap-1 rounded-full border-2 border-[#BFFF00]/80 bg-[#1A1510]/80 shadow-[0_14px_38px_rgba(0,0,0,0.42)] backdrop-blur-md transition-transform duration-300 hover:scale-110 sm:bottom-8"
           style={{ opacity: Math.max(0, 1 - progress / 0.07) }}
         >
-          {/* Animated mouse capsule with falling Radium Lime bead */}
-          <span className="relative flex h-8 w-5 justify-center rounded-full border-2 border-[#BFFF00]/90 pt-1.5">
+          {/* Pulsing outer halo ring */}
+          <span
+            className="pointer-events-none absolute -inset-1.5 animate-ping rounded-full border border-[#BFFF00]/45"
+            aria-hidden="true"
+          />
+          {/* Minimal sleek mouse capsule with falling Radium Lime bead */}
+          <span className="relative flex h-7 w-4 justify-center rounded-full border-[1.75px] border-[#FFF3DE] pt-1">
             <span className="animate-scroll-bead h-1.5 w-1.5 rounded-full bg-[#BFFF00] shadow-[0_0_8px_#BFFF00]" />
           </span>
-
-          <span className="flex flex-col items-start text-left leading-none">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.26em] text-[#BFFF00]">
-              Shape the Clay
-            </span>
-            <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-[#FFF3DE]/80">
-              Scroll to experience
-            </span>
-          </span>
-
-          {/* Cascading animated downward chevrons */}
-          <span className="flex flex-col items-center -space-y-1.5" aria-hidden="true">
-            <svg
-              viewBox="0 0 16 10"
-              className="animate-chevron-1 h-2.5 w-3.5 text-[#BFFF00]"
-              fill="none"
-            >
-              <path
-                d="M2 2l6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <svg
-              viewBox="0 0 16 10"
-              className="animate-chevron-2 h-2.5 w-3.5 text-[#FFF3DE]"
-              fill="none"
-            >
-              <path
-                d="M2 2l6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <svg
-              viewBox="0 0 16 10"
-              className="animate-chevron-3 h-2.5 w-3.5 text-[#FF6700]"
-              fill="none"
-            >
-              <path
-                d="M2 2l6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          {/* Single crisp downward chevron */}
+          <svg
+            viewBox="0 0 16 10"
+            className="animate-chevron-2 h-2.5 w-3.5 text-[#BFFF00]"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 2l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
       )}
 
