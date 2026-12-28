@@ -59,17 +59,15 @@ export function SiteHeader() {
   const overHero = isHome && !scrolled;
 
   const pillSurface =
-    "border border-white/20 bg-[#1A1510]/80 text-[#FFF3DE] shadow-[0_10px_30px_rgba(0,0,0,0.30)] backdrop-blur-md";
+    "bg-[#14100C]/90 text-white shadow-[0_10px_30px_rgba(0,0,0,0.34)] backdrop-blur-md";
 
   return (
     <>
       {!isHome && <AnnouncementBar />}
 
       <header
-        className={`${isHome ? "fixed inset-x-0 top-0" : "sticky top-0"} z-40 transition-all duration-300 ${
-          overHero
-            ? "border-b border-transparent bg-transparent"
-            : "border-b border-sand/60 bg-ivory/95 text-earth backdrop-blur-md"
+        className={`${isHome ? "fixed inset-x-0 top-0" : "sticky top-0"} z-40 border-b-0 border-transparent transition-all duration-300 ${
+          overHero ? "bg-transparent" : "bg-ivory/95 text-earth backdrop-blur-md"
         }`}
       >
         <div
@@ -112,10 +110,10 @@ export function SiteHeader() {
           >
             {NAV_LINKS.map((link) => {
               const active = !link.isAnchor && pathname === link.href;
-              const cls = `rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-200 ${
+              const cls = `rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] transition-all duration-200 ${
                 active
-                  ? "bg-[#BFFF00] text-[#1A1510] shadow-sm"
-                  : "text-[#FFF3DE]/90 hover:bg-white/15 hover:text-white"
+                  ? "bg-[#BFFF00] text-[#14100C] shadow-sm"
+                  : "text-white hover:bg-white/15 hover:text-[#BFFF00]"
               }`;
 
               return link.isAnchor ? (
