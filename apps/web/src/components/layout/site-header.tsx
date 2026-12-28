@@ -59,8 +59,8 @@ export function SiteHeader() {
   const overHero = isHome && !scrolled;
 
   const pillSurface = overHero
-    ? "bg-black/15 text-white shadow-[0_8px_28px_rgba(0,0,0,0.16)] backdrop-blur-md"
-    : "bg-[#14100C]/60 text-white shadow-[0_8px_28px_rgba(0,0,0,0.22)] backdrop-blur-md";
+    ? "bg-[#14100C]/45 text-white shadow-[0_10px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl"
+    : "bg-[#14100C]/75 text-white shadow-[0_10px_30px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl";
 
   return (
     <>
@@ -113,8 +113,8 @@ export function SiteHeader() {
               const active = !link.isAnchor && pathname === link.href;
               const cls = `rounded-full px-4 py-2 font-serif text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-200 ${
                 active
-                  ? "bg-[#BFFF00] text-[#14100C] shadow-sm"
-                  : "text-white hover:bg-white/15 hover:text-[#BFFF00]"
+                  ? "bg-[#BFFF00] text-[#14100C] shadow-md"
+                  : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] hover:bg-white/15 hover:text-[#BFFF00]"
               }`;
 
               return link.isAnchor ? (
