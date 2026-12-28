@@ -197,30 +197,13 @@ function Icon3DUser() {
 const NAV_ITEMS: Array<{
   href: string;
   label: string;
-  subtitle: string;
   icon: ReactNode;
   isAnchor?: boolean;
 }> = [
-  { href: "/", label: "Home", subtitle: "Studio & story", icon: <Icon3DHome /> },
-  {
-    href: "/shop",
-    label: "Shop All Pottery",
-    subtitle: "Browse full collection",
-    icon: <Icon3DShop />,
-  },
-  {
-    href: "/wholesale",
-    label: "Wholesale",
-    subtitle: "Bulk & trade orders",
-    icon: <Icon3DWholesale />,
-  },
-  {
-    href: "#footer",
-    label: "Contact",
-    subtitle: "Reach our studio",
-    icon: <Icon3DContact />,
-    isAnchor: true,
-  },
+  { href: "/", label: "Home", icon: <Icon3DHome /> },
+  { href: "/shop", label: "Shop", icon: <Icon3DShop /> },
+  { href: "/wholesale", label: "Wholesale", icon: <Icon3DWholesale /> },
+  { href: "#footer", label: "Contact", icon: <Icon3DContact />, isAnchor: true },
 ];
 
 export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawerProps) {
@@ -300,18 +283,9 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center">
                       {item.icon}
                     </span>
-                    <div>
-                      <p className="font-sans text-[16px] font-extrabold leading-tight tracking-tight text-[#14100C]">
-                        {item.label}
-                      </p>
-                      <p
-                        className={`mt-0.5 font-sans text-xs font-semibold ${
-                          active ? "text-[#14100C]/85" : "text-[#14100C]/70"
-                        }`}
-                      >
-                        {item.subtitle}
-                      </p>
-                    </div>
+                    <p className="font-sans text-[17px] font-extrabold leading-none tracking-tight text-[#14100C]">
+                      {item.label}
+                    </p>
                   </div>
                   <ChevronRight
                     className={`h-5 w-5 ${active ? "text-[#14100C]" : "text-[#14100C]/55"}`}
