@@ -263,8 +263,13 @@ export default function WholesalePage() {
       {/* Vibrant Frosted-Glass Single-Viewport Wholesale Enquiry Form */}
       <section
         id="quote-form"
-        className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden border-t border-[#14100C]/10 bg-[linear-gradient(135deg,#D8FF8A_0%,#FFE3B3_42%,#A8FFF0_100%)] py-8 sm:py-10"
+        className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-[linear-gradient(135deg,#D8FF8A_0%,#FFE3B3_42%,#A8FFF0_100%)] py-12 sm:py-16"
       >
+        {/* Seamless blend from ivory catalogue above (no hard seam) */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-ivory via-ivory/65 to-transparent"
+          aria-hidden="true"
+        />
         {/* Bold vibrant mesh orbs behind frosted glass card */}
         <div
           className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#BFFF00]/65 blur-[95px]"
