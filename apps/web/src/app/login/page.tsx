@@ -11,7 +11,8 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { Eye, EyeOff, Lock, LogOut, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Lock } from "lucide-react";
+import { AccountHub } from "@/components/account/account-hub";
 import { getApiBaseUrl } from "@/lib/api";
 import { getFirebaseAuth, googleProvider, isFirebaseWebConfigured } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
@@ -159,71 +160,7 @@ export default function LoginPage() {
   };
 
   if (user) {
-    return (
-      <main className="relative flex min-h-[calc(100svh-4.5rem)] items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#D8FF8A_0%,#FFE3B3_45%,#A8FFF0_100%)] px-4 py-14 pb-28">
-        <div
-          className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#BFFF00]/60 blur-[95px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-[#00F5D4]/60 blur-[100px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6700]/20 blur-[110px]"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 w-full max-w-md rounded-3xl border border-white/85 bg-white/80 p-8 text-center shadow-[0_28px_72px_rgba(20,16,12,0.14)] backdrop-blur-2xl sm:p-10">
-          <img
-            src="/branding/zahra-logo.png"
-            alt="ZAHRA"
-            className="mx-auto h-14 w-auto object-contain"
-          />
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#BFFF00] px-3 py-1 font-sans text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#14100C] shadow-sm">
-            Signed In
-          </span>
-          <h1 className="mt-3 font-serif text-3xl font-bold text-[#14100C] sm:text-4xl">
-            Welcome Back
-          </h1>
-          <p className="mt-1.5 break-all font-sans text-sm font-semibold text-[#14100C]/65">
-            {user.email}
-          </p>
-
-          <div className="mt-7 flex flex-col gap-2.5">
-            {isVerifiedAdmin && (
-              <Link
-                href="/admin/dashboard"
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#14100C] px-6 font-sans text-xs font-extrabold uppercase tracking-[0.16em] text-white shadow-lg transition-all hover:bg-[#FF6700]"
-              >
-                <ShieldCheck className="h-4 w-4 text-[#BFFF00]" />
-                <span>Open Admin Dashboard</span>
-              </Link>
-            )}
-
-            <Link
-              href="/shop"
-              className={`flex h-12 w-full items-center justify-center rounded-full px-6 font-sans text-xs font-extrabold uppercase tracking-[0.16em] transition-all ${
-                isVerifiedAdmin
-                  ? "border border-[#14100C]/20 bg-white/90 text-[#14100C] shadow-sm hover:border-[#14100C] hover:bg-white"
-                  : "bg-[#14100C] text-white shadow-lg hover:bg-[#FF6700]"
-              }`}
-            >
-              Continue Shopping
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="mt-1 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#14100C]/70 transition-colors hover:bg-red-50 hover:text-red-600"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </div>
-      </main>
-    );
+    return <AccountHub user={user} isVerifiedAdmin={isVerifiedAdmin} onSignOut={handleSignOut} />;
   }
 
   const configured = isFirebaseWebConfigured();
