@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { sendPasswordResetEmail, type User } from "firebase/auth";
 import {
+  ArrowLeft,
   CheckCircle2,
   ChevronRight,
   Heart,
@@ -156,20 +157,12 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
   const inputCls =
     "h-10 w-full rounded-lg border border-[#1A1510]/30 bg-white px-3 text-sm font-medium text-[#1A1510] placeholder:text-[#6B655D] outline-none transition-colors focus:border-[#FF6700]";
 
-  const tabs: Array<{ id: AccountTab; label: string }> = [
-    { id: "overview", label: "Account" },
-    { id: "orders", label: "Orders" },
-    { id: "wishlist", label: "Saved" },
-    { id: "profile", label: "Address" },
-    { id: "settings", label: "Settings" },
-  ];
-
   return (
     <main className="min-h-[calc(100svh-4.5rem)] bg-[#F2EFE9] pb-24">
       {/* Crisp white header band with vibrant orange accent rule */}
       <div className="border-b border-[#1A1510]/15 bg-white">
         <div className="h-1 w-full bg-[#FF6700]" />
-        <div className="mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-7">
+        <div className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3.5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FF6700] text-lg font-extrabold text-white shadow-sm">
@@ -205,35 +198,21 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
               </button>
             </div>
           </div>
-
-          {/* All 5 tabs fit cleanly on mobile with bold vibrant underline */}
-          <nav
-            aria-label="Account sections"
-            className="mt-5 flex justify-between gap-2 sm:justify-start sm:gap-7"
-          >
-            {tabs.map((t) => {
-              const active = tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTab(t.id)}
-                  className={`shrink-0 border-b-[3px] pb-3 text-xs font-extrabold transition-colors sm:text-sm ${
-                    active
-                      ? "border-[#FF6700] text-[#FF6700]"
-                      : "border-transparent text-[#4A433A] hover:text-[#14100C]"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
-          </nav>
         </div>
       </div>
 
       {/* Main content container */}
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+        {tab !== "overview" && (
+          <button
+            type="button"
+            onClick={() => setTab("overview")}
+            className="mb-4 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#FF6700] transition-colors hover:text-[#14100C]"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={2.4} />
+            Back to Account
+          </button>
+        )}
         {/* Account Overview — clean unified list card */}
         {tab === "overview" && (
           <div className="space-y-5">
