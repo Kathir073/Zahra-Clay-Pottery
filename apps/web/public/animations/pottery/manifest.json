@@ -11,15 +11,15 @@
   "variants": {
     "desktop": {
       "path": "desktop",
-      "width": 1600,
-      "height": 900,
-      "totalBytes": 7480258
+      "width": 1920,
+      "height": 1080,
+      "totalBytes": 19888662
     },
     "mobile": {
       "path": "mobile",
-      "width": 960,
-      "height": 540,
-      "totalBytes": 3496518
+      "width": 1280,
+      "height": 720,
+      "totalBytes": 8409482
     }
   },
   "posters": {

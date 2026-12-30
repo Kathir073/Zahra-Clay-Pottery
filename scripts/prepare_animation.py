@@ -124,8 +124,8 @@ def main() -> None:
             del raw_frames[first_arch_count]
             duplicates_removed = 1
 
-    desktop_size = (1600, 900)
-    mobile_size = (960, 540)
+    desktop_size = (1920, 1080)
+    mobile_size = (1280, 720)
     desktop_bytes = 0
     mobile_bytes = 0
     bg_hex = "#211B17"
@@ -138,20 +138,20 @@ def main() -> None:
 
         filename = f"frame_{idx:04d}.webp"
 
-        d_img = img.resize(desktop_size, Image.Resampling.LANCZOS)
+        d_img = img if img.size == desktop_size else img.resize(desktop_size, Image.Resampling.LANCZOS)
         d_path = desktop_dir / filename
-        d_img.save(d_path, "WEBP", quality=80, method=4)
+        d_img.save(d_path, "WEBP", quality=92, method=4)
         desktop_bytes += d_path.stat().st_size
 
         m_img = img.resize(mobile_size, Image.Resampling.LANCZOS)
         m_path = mobile_dir / filename
-        m_img.save(m_path, "WEBP", quality=76, method=4)
+        m_img.save(m_path, "WEBP", quality=88, method=4)
         mobile_bytes += m_path.stat().st_size
 
         if idx == 1:
-            d_img.save(posters_dir / "first.webp", "WEBP", quality=82, method=4)
+            d_img.save(posters_dir / "first.webp", "WEBP", quality=95, method=4)
         if idx == total:
-            d_img.save(posters_dir / "final.webp", "WEBP", quality=82, method=4)
+            d_img.save(posters_dir / "final.webp", "WEBP", quality=95, method=4)
 
     manifest = {
         "id": "zahra-pottery-formation",
