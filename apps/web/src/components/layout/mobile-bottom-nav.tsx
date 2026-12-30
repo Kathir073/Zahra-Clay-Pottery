@@ -61,9 +61,11 @@ export function MobileBottomNavigation() {
         </Link>
 
         <Link
-          href="/shop"
+          href="/wishlist"
           aria-label={`Wishlist (${wishlistCount} items)`}
-          className="relative flex flex-col items-center gap-1 text-earth/75"
+          className={`relative flex flex-col items-center gap-1 ${
+            pathname === "/wishlist" ? "text-[#E6007A]" : "text-earth/75"
+          }`}
         >
           <span className="relative">
             <Heart className="h-4 w-4" strokeWidth={1.75} />

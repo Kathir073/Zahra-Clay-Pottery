@@ -153,7 +153,7 @@ export function SiteHeader() {
             </Link>
 
             <Link
-              href="/shop"
+              href="/wishlist"
               aria-label={`Wishlist (${wishlistCount} items)`}
               className="relative hidden flex-col items-center gap-0.5 text-[10px] font-semibold tracking-[0.04em] transition-opacity hover:opacity-80 sm:flex"
             >

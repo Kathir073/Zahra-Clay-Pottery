@@ -312,7 +312,7 @@ export function MobileNavigationDrawer({ open, onClose }: MobileNavigationDrawer
           {/* Quick shortcuts with 3D sculpted icons */}
           <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#14100C]/10 pt-4">
             <Link
-              href="/shop"
+              href="/wishlist"
               onClick={onClose}
               className="flex flex-col items-center gap-1 rounded-2xl border border-[#14100C]/10 bg-white/90 py-3.5 text-center text-[#14100C] shadow-sm transition-all hover:border-[#FF1493]/40 hover:bg-white active:scale-95"
             >
