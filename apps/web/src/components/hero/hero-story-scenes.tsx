@@ -59,19 +59,11 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-      {/* Pure sculptural zero-text scroll indicator (high-contrast obsidian circle + pulsing ring) */}
+      {/* Pure sculptural zero-text scroll indicator (visual cue only, non-interactive) */}
       {progress < 0.08 && (
-        <button
-          type="button"
-          onClick={() => {
-            const isMobile = window.innerWidth < 640;
-            const target = isMobile
-              ? Math.round(window.innerHeight * 0.2)
-              : Math.round(window.innerHeight * 0.36);
-            window.scrollTo({ top: target, behavior: "smooth" });
-          }}
-          aria-label="Scroll down"
-          className="pointer-events-auto absolute bottom-[88px] left-1/2 flex h-16 w-16 -translate-x-1/2 flex-col items-center justify-center gap-1 rounded-full border-2 border-[#BFFF00]/80 bg-[#1A1510]/80 shadow-[0_14px_38px_rgba(0,0,0,0.42)] backdrop-blur-md transition-transform duration-300 hover:scale-110 sm:bottom-8"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[88px] left-1/2 flex h-16 w-16 -translate-x-1/2 flex-col items-center justify-center gap-1 rounded-full border-2 border-[#BFFF00]/80 bg-[#1A1510]/80 shadow-[0_14px_38px_rgba(0,0,0,0.42)] backdrop-blur-md sm:bottom-8"
           style={{ opacity: Math.max(0, 1 - progress / 0.07) }}
         >
           {/* Pulsing outer halo ring */}
@@ -98,7 +90,7 @@ export function HeroStoryScenes({ progress }: HeroStoryScenesProps) {
               strokeLinejoin="round"
             />
           </svg>
-        </button>
+        </div>
       )}
 
       {/* SCENE 01 — Brand Introduction (Left) */}
