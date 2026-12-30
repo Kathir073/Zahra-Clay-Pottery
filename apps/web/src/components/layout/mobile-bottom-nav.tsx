@@ -10,7 +10,6 @@ import { useWishlistStore } from "@/stores/wishlist-store";
 export function MobileBottomNavigation() {
   const pathname = usePathname();
   const items = useCartStore((s) => s.items);
-  const openCart = useCartStore((s) => s.openCart);
   const wishlistCount = useWishlistStore((s) => s.productIds.length);
   const cartCount = getCartCount(items);
 
@@ -84,14 +83,16 @@ export function MobileBottomNavigation() {
           )}
         </Link>
 
-        <button
-          type="button"
-          onClick={openCart}
-          aria-label={`Open bag (${cartCount} items)`}
-          className={itemCls(false)}
+        <Link
+          href="/bag"
+          aria-label={`Bag (${cartCount} items)`}
+          className={itemCls(pathname === "/bag")}
         >
           <span className="relative">
-            <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.9} />
+            <ShoppingBag
+              className="h-[19px] w-[19px]"
+              strokeWidth={pathname === "/bag" ? 2.4 : 1.9}
+            />
             {cartCount > 0 && (
               <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[9px] font-extrabold text-white ring-2 ring-white">
                 {cartCount}
@@ -99,7 +100,10 @@ export function MobileBottomNavigation() {
             )}
           </span>
           <span className="font-sans text-[10px] font-bold">Bag</span>
-        </button>
+          {pathname === "/bag" && (
+            <span className="h-1 w-4 rounded-full bg-[#FF6700]" aria-hidden="true" />
+          )}
+        </Link>
 
         <Link href="/login" className={itemCls(pathname === "/login")}>
           <User className="h-[19px] w-[19px]" strokeWidth={pathname === "/login" ? 2.4 : 1.9} />

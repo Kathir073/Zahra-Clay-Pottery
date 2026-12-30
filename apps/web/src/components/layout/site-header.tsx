@@ -20,7 +20,6 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const items = useCartStore((s) => s.items);
-  const openCart = useCartStore((s) => s.openCart);
   const wishlistCount = useWishlistStore((s) => s.productIds.length);
   const cartCount = getCartCount(items);
 
@@ -168,10 +167,9 @@ export function SiteHeader() {
               <span>Wishlist</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={openCart}
-              aria-label={`Open cart (${cartCount} items)`}
+            <Link
+              href="/bag"
+              aria-label={`Bag (${cartCount} items)`}
               className="relative flex h-9 w-9 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold tracking-[0.04em] transition-opacity hover:opacity-80 sm:h-auto sm:w-auto"
             >
               <span className="relative">
@@ -183,7 +181,7 @@ export function SiteHeader() {
                 )}
               </span>
               <span className="hidden sm:block">Cart</span>
-            </button>
+            </Link>
           </div>
         </div>
       </header>
