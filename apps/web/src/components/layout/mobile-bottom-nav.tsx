@@ -35,26 +35,30 @@ export function MobileBottomNavigation() {
   if (!visible) return null;
 
   const itemCls = (active: boolean) =>
-    `relative flex flex-col items-center justify-center gap-0.5 rounded-full py-2 transition-all duration-300 ${
-      active
-        ? "-translate-y-1.5 scale-105 bg-[#BFFF00] text-[#14100C] shadow-[0_8px_22px_rgba(191,255,0,0.48),inset_0_1px_0_rgba(255,255,255,0.65)]"
-        : "text-white/85 hover:text-white active:scale-95"
+    `relative flex h-12 flex-col items-center justify-center gap-0.5 rounded-2xl transition-all duration-200 ${
+      active ? "bg-[#FFF2E8] text-[#FF6700]" : "text-[#5A5248] hover:text-[#14100C] active:scale-95"
     }`;
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.65rem+env(safe-area-inset-bottom))] md:hidden"
       aria-label="Mobile bottom navigation"
     >
-      <nav className="pointer-events-auto mx-auto grid h-16 max-w-md grid-cols-5 items-center gap-1 rounded-full bg-[#14100C]/90 px-2 shadow-[0_18px_42px_rgba(0,0,0,0.36),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl">
+      <nav className="pointer-events-auto mx-auto grid h-16 max-w-md grid-cols-5 items-center gap-1 rounded-[22px] border border-[#1A1510]/10 bg-white/90 px-2 shadow-[0_12px_34px_rgba(20,16,12,0.12)] backdrop-blur-2xl">
         <Link href="/" className={itemCls(pathname === "/")}>
-          <Home className="h-[18px] w-[18px]" strokeWidth={pathname === "/" ? 2.4 : 1.9} />
-          <span className="font-sans text-[10px] font-extrabold tracking-[0.04em]">Home</span>
+          <Home className="h-[19px] w-[19px]" strokeWidth={pathname === "/" ? 2.4 : 1.9} />
+          <span className="font-sans text-[10px] font-bold">Home</span>
+          {pathname === "/" && (
+            <span className="h-1 w-4 rounded-full bg-[#FF6700]" aria-hidden="true" />
+          )}
         </Link>
 
         <Link href="/shop" className={itemCls(pathname === "/shop")}>
-          <Store className="h-[18px] w-[18px]" strokeWidth={pathname === "/shop" ? 2.4 : 1.9} />
-          <span className="font-sans text-[10px] font-extrabold tracking-[0.04em]">Shop</span>
+          <Store className="h-[19px] w-[19px]" strokeWidth={pathname === "/shop" ? 2.4 : 1.9} />
+          <span className="font-sans text-[10px] font-bold">Shop</span>
+          {pathname === "/shop" && (
+            <span className="h-1 w-4 rounded-full bg-[#FF6700]" aria-hidden="true" />
+          )}
         </Link>
 
         <Link
@@ -64,17 +68,20 @@ export function MobileBottomNavigation() {
         >
           <span className="relative">
             <Heart
-              className="h-[18px] w-[18px]"
+              className="h-[19px] w-[19px]"
               strokeWidth={pathname === "/wishlist" ? 2.4 : 1.9}
-              fill={pathname === "/wishlist" ? "#14100C" : "none"}
+              fill={pathname === "/wishlist" ? "#FF6700" : "none"}
             />
             {wishlistCount > 0 && (
-              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF1493] px-1 text-[9px] font-extrabold text-white shadow-sm">
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E6007A] px-1 text-[9px] font-extrabold text-white ring-2 ring-white">
                 {wishlistCount}
               </span>
             )}
           </span>
-          <span className="font-sans text-[10px] font-extrabold tracking-[0.04em]">Saved</span>
+          <span className="font-sans text-[10px] font-bold">Saved</span>
+          {pathname === "/wishlist" && (
+            <span className="h-1 w-4 rounded-full bg-[#FF6700]" aria-hidden="true" />
+          )}
         </Link>
 
         <button
@@ -84,19 +91,22 @@ export function MobileBottomNavigation() {
           className={itemCls(false)}
         >
           <span className="relative">
-            <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.9} />
+            <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.9} />
             {cartCount > 0 && (
-              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[9px] font-extrabold text-white shadow-sm">
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[9px] font-extrabold text-white ring-2 ring-white">
                 {cartCount}
               </span>
             )}
           </span>
-          <span className="font-sans text-[10px] font-extrabold tracking-[0.04em]">Bag</span>
+          <span className="font-sans text-[10px] font-bold">Bag</span>
         </button>
 
         <Link href="/login" className={itemCls(pathname === "/login")}>
-          <User className="h-[18px] w-[18px]" strokeWidth={pathname === "/login" ? 2.4 : 1.9} />
-          <span className="font-sans text-[10px] font-extrabold tracking-[0.04em]">Account</span>
+          <User className="h-[19px] w-[19px]" strokeWidth={pathname === "/login" ? 2.4 : 1.9} />
+          <span className="font-sans text-[10px] font-bold">Account</span>
+          {pathname === "/login" && (
+            <span className="h-1 w-4 rounded-full bg-[#FF6700]" aria-hidden="true" />
+          )}
         </Link>
       </nav>
     </div>
