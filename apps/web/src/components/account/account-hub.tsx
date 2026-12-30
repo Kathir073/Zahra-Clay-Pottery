@@ -154,31 +154,34 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
   };
 
   const inputCls =
-    "h-10 w-full rounded-lg border border-[#D4CFC7] bg-white px-3 text-sm text-[#1A1510] placeholder:text-[#8E877D] outline-none transition-colors focus:border-[#1A1510]";
+    "h-10 w-full rounded-lg border border-[#1A1510]/30 bg-white px-3 text-sm font-medium text-[#1A1510] placeholder:text-[#6B655D] outline-none transition-colors focus:border-[#FF6700]";
 
   const tabs: Array<{ id: AccountTab; label: string }> = [
     { id: "overview", label: "Account" },
     { id: "orders", label: "Orders" },
-    { id: "wishlist", label: `Wishlist (${savedProducts.length})` },
-    { id: "profile", label: "Addresses" },
+    { id: "wishlist", label: "Saved" },
+    { id: "profile", label: "Address" },
     { id: "settings", label: "Settings" },
   ];
 
   return (
-    <main className="min-h-[calc(100svh-4.5rem)] bg-[#F6F5F2] pb-24">
-      {/* Clean white header band */}
-      <div className="border-b border-[#E5E2DC] bg-white">
-        <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
+    <main className="min-h-[calc(100svh-4.5rem)] bg-[#F2EFE9] pb-24">
+      {/* Crisp white header band with vibrant orange accent rule */}
+      <div className="border-b border-[#1A1510]/15 bg-white">
+        <div className="h-1 w-full bg-[#FF6700]" />
+        <div className="mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-7">
           <div className="flex items-center justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1A1510] text-lg font-semibold text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FF6700] text-lg font-extrabold text-white shadow-sm">
                 {initial}
               </div>
               <div className="min-w-0">
-                <h1 className="truncate font-sans text-lg font-semibold text-[#1A1510] sm:text-xl">
+                <h1 className="truncate font-sans text-lg font-extrabold text-[#14100C] sm:text-xl">
                   {profile.name || "My Account"}
                 </h1>
-                <p className="truncate text-xs text-[#6B655D] sm:text-sm">{user.email}</p>
+                <p className="truncate text-xs font-medium text-[#4A433A] sm:text-sm">
+                  {user.email}
+                </p>
               </div>
             </div>
 
@@ -186,16 +189,16 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
               {isVerifiedAdmin && (
                 <Link
                   href="/admin/dashboard"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1A1510] px-3.5 text-xs font-medium text-white hover:bg-[#332B23]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14100C] px-3.5 text-xs font-bold text-white hover:bg-[#FF6700]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#BFFF00]" />
                   <span className="hidden sm:inline">Admin</span>
                 </Link>
               )}
               <button
                 type="button"
                 onClick={onSignOut}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4CFC7] bg-white px-3 text-xs font-medium text-[#1A1510] transition-colors hover:bg-[#F6F5F2]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1A1510]/30 bg-white px-3 text-xs font-bold text-[#14100C] transition-colors hover:border-[#FF6700] hover:text-[#FF6700]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sign Out</span>
@@ -203,10 +206,10 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
             </div>
           </div>
 
-          {/* Crisp underline tabs (Myntra / Flipkart / Stripe pattern) */}
+          {/* All 5 tabs fit cleanly on mobile with bold vibrant underline */}
           <nav
             aria-label="Account sections"
-            className="mt-6 flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mt-5 flex justify-between gap-2 sm:justify-start sm:gap-7"
           >
             {tabs.map((t) => {
               const active = tab === t.id;
@@ -215,10 +218,10 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors ${
+                  className={`shrink-0 border-b-[3px] pb-3 text-xs font-extrabold transition-colors sm:text-sm ${
                     active
-                      ? "border-[#1A1510] text-[#1A1510]"
-                      : "border-transparent text-[#6B655D] hover:text-[#1A1510]"
+                      ? "border-[#FF6700] text-[#FF6700]"
+                      : "border-transparent text-[#4A433A] hover:text-[#14100C]"
                   }`}
                 >
                   {t.label}
@@ -234,114 +237,118 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
         {/* Account Overview — clean unified list card */}
         {tab === "overview" && (
           <div className="space-y-5">
-            {/* Compact stats row */}
-            <div className="grid grid-cols-3 divide-x divide-[#E5E2DC] rounded-xl border border-[#E5E2DC] bg-white">
+            {/* Compact bold stats row */}
+            <div className="grid grid-cols-3 divide-x divide-[#1A1510]/15 rounded-xl border border-[#1A1510]/20 bg-white shadow-sm">
               <button
                 type="button"
                 onClick={() => setTab("orders")}
-                className="px-3 py-4 text-center transition-colors hover:bg-[#FAF9F7]"
+                className="px-3 py-4 text-center transition-colors hover:bg-[#FFF6EF]"
               >
-                <p className="text-lg font-semibold tabular-nums text-[#1A1510]">0</p>
-                <p className="text-xs text-[#6B655D]">Orders</p>
+                <p className="text-xl font-extrabold tabular-nums text-[#FF6700]">0</p>
+                <p className="text-xs font-bold text-[#3D362E]">Orders</p>
               </button>
               <button
                 type="button"
                 onClick={() => setTab("wishlist")}
-                className="px-3 py-4 text-center transition-colors hover:bg-[#FAF9F7]"
+                className="px-3 py-4 text-center transition-colors hover:bg-[#FFF0F6]"
               >
-                <p className="text-lg font-semibold tabular-nums text-[#1A1510]">
+                <p className="text-xl font-extrabold tabular-nums text-[#E6007A]">
                   {savedProducts.length}
                 </p>
-                <p className="text-xs text-[#6B655D]">Wishlist</p>
+                <p className="text-xs font-bold text-[#3D362E]">Saved</p>
               </button>
               <button
                 type="button"
                 onClick={openCart}
-                className="px-3 py-4 text-center transition-colors hover:bg-[#FAF9F7]"
+                className="px-3 py-4 text-center transition-colors hover:bg-[#EEFCF9]"
               >
-                <p className="text-lg font-semibold tabular-nums text-[#1A1510]">{cartCount}</p>
-                <p className="text-xs text-[#6B655D]">In Bag</p>
+                <p className="text-xl font-extrabold tabular-nums text-[#0A9E90]">{cartCount}</p>
+                <p className="text-xs font-bold text-[#3D362E]">In Bag</p>
               </button>
             </div>
 
-            {/* Clean divided account menu */}
-            <div className="overflow-hidden rounded-xl border border-[#E5E2DC] bg-white divide-y divide-[#ECEAE4]">
+            {/* Clean divided account menu with crisp dark text & bright accents */}
+            <div className="divide-y divide-[#1A1510]/12 overflow-hidden rounded-xl border border-[#1A1510]/20 bg-white shadow-sm">
               <button
                 type="button"
                 onClick={() => setTab("orders")}
-                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAF9F7]"
+                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FFF6EF]"
               >
                 <div className="flex items-center gap-3.5">
-                  <Package className="h-5 w-5 text-[#1A1510]" strokeWidth={1.7} />
+                  <Package className="h-5 w-5 text-[#FF6700]" strokeWidth={2.2} />
                   <div>
-                    <p className="text-sm font-medium text-[#1A1510]">Your Orders</p>
-                    <p className="text-xs text-[#6B655D]">Track packages and view order history</p>
+                    <p className="text-sm font-bold text-[#14100C]">Your Orders</p>
+                    <p className="text-xs font-medium text-[#4A433A]">
+                      Track packages and view order history
+                    </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9B9489]" />
+                <ChevronRight className="h-4 w-4 text-[#FF6700]" strokeWidth={2.5} />
               </button>
 
               <button
                 type="button"
                 onClick={() => setTab("wishlist")}
-                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAF9F7]"
+                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FFF0F6]"
               >
                 <div className="flex items-center gap-3.5">
-                  <Heart className="h-5 w-5 text-[#1A1510]" strokeWidth={1.7} />
+                  <Heart className="h-5 w-5 text-[#E6007A]" strokeWidth={2.2} />
                   <div>
-                    <p className="text-sm font-medium text-[#1A1510]">Wishlist</p>
-                    <p className="text-xs text-[#6B655D]">
+                    <p className="text-sm font-bold text-[#14100C]">Wishlist</p>
+                    <p className="text-xs font-medium text-[#4A433A]">
                       {savedProducts.length > 0
                         ? `${savedProducts.length} saved item(s)`
                         : "Save pottery you love for later"}
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9B9489]" />
+                <ChevronRight className="h-4 w-4 text-[#E6007A]" strokeWidth={2.5} />
               </button>
 
               <button
                 type="button"
                 onClick={() => setTab("profile")}
-                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAF9F7]"
+                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#EEFCF9]"
               >
                 <div className="flex items-center gap-3.5">
-                  <MapPin className="h-5 w-5 text-[#1A1510]" strokeWidth={1.7} />
+                  <MapPin className="h-5 w-5 text-[#0A9E90]" strokeWidth={2.2} />
                   <div>
-                    <p className="text-sm font-medium text-[#1A1510]">
+                    <p className="text-sm font-bold text-[#14100C]">
                       Profile &amp; Saved Addresses
                     </p>
-                    <p className="text-xs text-[#6B655D]">
+                    <p className="text-xs font-medium text-[#4A433A]">
                       {hasSavedAddress
                         ? `${profile.city}, ${profile.state} – ${profile.pincode}`
                         : "Add your phone number and shipping address"}
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9B9489]" />
+                <ChevronRight className="h-4 w-4 text-[#0A9E90]" strokeWidth={2.5} />
               </button>
 
               <button
                 type="button"
                 onClick={() => setTab("settings")}
-                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#FAF9F7]"
+                className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#F6F1FE]"
               >
                 <div className="flex items-center gap-3.5">
-                  <Settings className="h-5 w-5 text-[#1A1510]" strokeWidth={1.7} />
+                  <Settings className="h-5 w-5 text-[#7A2EC4]" strokeWidth={2.2} />
                   <div>
-                    <p className="text-sm font-medium text-[#1A1510]">Settings &amp; Support</p>
-                    <p className="text-xs text-[#6B655D]">Password, WhatsApp help and wholesale</p>
+                    <p className="text-sm font-bold text-[#14100C]">Settings &amp; Support</p>
+                    <p className="text-xs font-medium text-[#4A433A]">
+                      Password, WhatsApp help and wholesale
+                    </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-[#9B9489]" />
+                <ChevronRight className="h-4 w-4 text-[#7A2EC4]" strokeWidth={2.5} />
               </button>
             </div>
 
-            {/* Subtle Shopping Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E2DC] bg-white px-5 py-4">
+            {/* Crisp vibrant shopping strip */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1A1510]/20 bg-white px-5 py-4 shadow-sm">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="h-5 w-5 text-[#1A1510]" strokeWidth={1.7} />
-                <p className="text-sm font-medium text-[#1A1510]">
+                <ShoppingBag className="h-5 w-5 text-[#FF6700]" strokeWidth={2.2} />
+                <p className="text-sm font-bold text-[#14100C]">
                   {cartCount > 0
                     ? `You have ${cartCount} item(s) waiting in your bag`
                     : "Explore handcrafted Tamil Nadu clay pottery"}
@@ -349,7 +356,7 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
               </div>
               <Link
                 href="/shop"
-                className="inline-flex h-9 items-center rounded-lg bg-[#1A1510] px-4 text-xs font-medium text-white transition-colors hover:bg-[#332B23]"
+                className="inline-flex h-10 items-center rounded-lg bg-[#FF6700] px-5 text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-[#E05500]"
               >
                 Shop Now
               </Link>
