@@ -298,9 +298,50 @@ export default function AdminDashboardPage() {
     [posItems]
   );
 
+  const generateSku = (category: string) => {
+    const prefix = (category || "ITEM")
+      .replace(/[^a-zA-Z]/g, "")
+      .slice(0, 4)
+      .toUpperCase()
+      .padEnd(4, "X");
+    const existing = new Set(products.map((p) => p.sku.toUpperCase()));
+    let candidate = "";
+    for (let i = 0; i < 10; i++) {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      candidate = `ZAH-${prefix}-${rand}`;
+      if (!existing.has(candidate)) break;
+    }
+    return candidate;
+  };
+
+  const handleImageFileChange = (file: File | null) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 900;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL("image/webp", 0.82);
+        setForm((prev) => ({ ...prev, image_url: compressed }));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
   const openCreateModal = () => {
     setEditingProduct(null);
-    setForm(EMPTY_FORM);
+    setForm({
+      ...EMPTY_FORM,
+      sku: generateSku(EMPTY_FORM.category),
+    });
     setProductModalOpen(true);
   };
 
@@ -922,14 +963,26 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
-                  SKU *
-                </label>
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
+                    SKU (Auto-generated) *
+                  </label>
+                  {!editingProduct && (
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, sku: generateSku(form.category) })}
+                      className="text-[10px] font-semibold uppercase tracking-wider text-clay hover:underline"
+                    >
+                      Regenerate
+                    </button>
+                  )}
+                </div>
                 <input
                   required
                   value={form.sku}
-                  onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                  className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
+                  onChange={(e) => setForm({ ...form, sku: e.target.value.toUpperCase() })}
+                  placeholder="e.g. ZAH-CLAY-4821"
+                  className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 font-mono text-sm text-earth"
                 />
               </div>
               <div>
@@ -938,7 +991,14 @@ export default function AdminDashboardPage() {
                 </label>
                 <select
                   value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
+                  onChange={(e) => {
+                    const nextCategory = e.target.value;
+                    setForm({
+                      ...form,
+                      category: nextCategory,
+                      sku: editingProduct ? form.sku : generateSku(nextCategory),
+                    });
+                  }}
                   className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
                 >
                   {CATEGORIES.filter((c) => c.slug !== "all").map((c) => (
@@ -1011,13 +1071,43 @@ export default function AdminDashboardPage() {
               </div>
               <div className="sm:col-span-2">
                 <label className="text-[11px] font-medium uppercase tracking-wider text-earth">
-                  Image URL
+                  Product Image (Browse or Paste URL)
                 </label>
-                <input
-                  value={form.image_url}
-                  onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-                  className="mt-1 w-full rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
-                />
+                <div className="mt-1 flex gap-2">
+                  <input
+                    value={form.image_url}
+                    onChange={(e) => setForm({ ...form, image_url: e.target.value })}
+                    placeholder="Paste image URL or click Browse…"
+                    className="min-w-0 flex-1 rounded-sm border border-sand bg-ivory/60 px-3 py-2 text-sm text-earth"
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm border border-clay bg-clay px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-earth">
+                    Browse
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0] ?? null;
+                        handleImageFileChange(file);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                </div>
+                {form.image_url && (
+                  <div className="mt-2.5 flex items-center gap-3">
+                    <img
+                      src={form.image_url}
+                      alt="Product preview"
+                      className="h-16 w-16 rounded-sm border border-sand object-cover"
+                    />
+                    <span className="text-xs text-muted">
+                      {form.image_url.startsWith("data:")
+                        ? "Image uploaded and compressed for fast loading."
+                        : "Preview from image URL."}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
             <div className="mt-6 flex justify-end gap-3">

@@ -27,7 +27,7 @@ class Product(db.Model):
     stock_qty = db.Column(db.Integer, nullable=False, default=0)
     low_stock_threshold = db.Column(db.Integer, nullable=False, default=5)
     image_url = db.Column(
-        db.String(500), nullable=True, default="/animations/pottery/posters/final.webp"
+        db.Text, nullable=True, default="/animations/pottery/posters/final.webp"
     )
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     is_featured = db.Column(db.Boolean, nullable=False, default=False)
