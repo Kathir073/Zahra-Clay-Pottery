@@ -2,20 +2,22 @@
 
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingBag, Trash2 } from "lucide-react";
-import { DEV_PRODUCTS, formatInr } from "@/lib/catalogue";
+import { useLiveProducts } from "@/hooks/use-live-products";
+import { formatInr } from "@/lib/catalogue";
 import { useCartStore } from "@/stores/cart-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 import { Container } from "@/components/ui/container";
 
 export default function WishlistPage() {
+  const { products: liveProducts } = useLiveProducts();
   const wishlistIds = useWishlistStore((s) => s.productIds);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
 
-  const savedProducts = DEV_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+  const savedProducts = liveProducts.filter((p) => wishlistIds.includes(p.id));
 
-  const addProductToBag = (product: (typeof DEV_PRODUCTS)[number]) => {
+  const addProductToBag = (product: (typeof liveProducts)[number]) => {
     const defaultVariant = product.variants[0];
     if (!product.inStock) return;
     addItem({

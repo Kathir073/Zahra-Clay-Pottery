@@ -3,7 +3,8 @@
 import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag, Sparkles } from "lucide-react";
-import { DEV_PRODUCTS, formatInr } from "@/lib/catalogue";
+import { useLiveProducts } from "@/hooks/use-live-products";
+import { formatInr } from "@/lib/catalogue";
 import { useCartStore } from "@/stores/cart-store";
 import { Container } from "@/components/ui/container";
 
@@ -16,7 +17,8 @@ import { Container } from "@/components/ui/container";
  * - Matching bright frosted-glass vibrant detail card wired directly to Cart
  */
 export function InteractiveCollectionStage() {
-  const items = DEV_PRODUCTS.slice(0, 4);
+  const { products: liveProducts } = useLiveProducts();
+  const items = liveProducts.slice(0, 4);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
@@ -25,7 +27,8 @@ export function InteractiveCollectionStage() {
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
 
-  const active = items[activeIndex] ?? items[0]!;
+  const active = items[activeIndex] ?? items[0];
+  if (!active) return null;
   const variant = active.variants[selectedVariantIdx] ?? active.variants[0];
   const discountPct =
     active.compareAtPriceInr && active.compareAtPriceInr > active.priceInr

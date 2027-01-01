@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import { DEV_PRODUCTS, filterAndSortProducts, formatInr } from "@/lib/catalogue";
+import { useLiveProducts } from "@/hooks/use-live-products";
+import { filterAndSortProducts, formatInr } from "@/lib/catalogue";
 import { SHOP_COPY } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
 
@@ -34,9 +35,10 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
     };
   }, [open, onClose]);
 
+  const { products: liveProducts } = useLiveProducts();
   const matches = useMemo(
-    () => filterAndSortProducts(DEV_PRODUCTS, "all", query, "recommended"),
-    [query]
+    () => filterAndSortProducts(liveProducts, "all", query, "recommended"),
+    [liveProducts, query]
   );
 
   if (!open) return null;

@@ -17,8 +17,9 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
+import { useLiveProducts } from "@/hooks/use-live-products";
 import { getApiBaseUrl } from "@/lib/api";
-import { CATEGORIES, DEV_PRODUCTS } from "@/lib/catalogue";
+import { CATEGORIES } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
@@ -79,10 +80,12 @@ export default function WholesalePage() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const { products: liveProducts } = useLiveProducts();
+
   const filteredProducts = useMemo(() => {
-    if (selectedCategory === "all") return DEV_PRODUCTS;
-    return DEV_PRODUCTS.filter((p) => p.categorySlug === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === "all") return liveProducts;
+    return liveProducts.filter((p) => p.categorySlug === selectedCategory);
+  }, [liveProducts, selectedCategory]);
 
   const totalUnits = quoteList.reduce((sum, item) => sum + item.quantity, 0);
 

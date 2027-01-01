@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { DEV_PRODUCTS, type Product } from "@/lib/catalogue";
+import { useLiveProducts } from "@/hooks/use-live-products";
+import { type Product } from "@/lib/catalogue";
 import { SHOP_COPY } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
 import { Container } from "@/components/ui/container";
@@ -16,7 +17,9 @@ export function FeaturedCollection() {
   const copy = SHOP_COPY[locale];
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
-  const featuredProducts = DEV_PRODUCTS.filter((p) => p.featured).slice(0, 4);
+  const { products: liveProducts } = useLiveProducts();
+  const featuredList = liveProducts.filter((p) => p.featured);
+  const featuredProducts = (featuredList.length > 0 ? featuredList : liveProducts).slice(0, 4);
 
   return (
     <>

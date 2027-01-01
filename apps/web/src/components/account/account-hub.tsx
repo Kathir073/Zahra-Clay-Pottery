@@ -20,8 +20,9 @@ import {
   User as UserIcon,
   Warehouse,
 } from "lucide-react";
+import { useLiveProducts } from "@/hooks/use-live-products";
 import { getApiBaseUrl } from "@/lib/api";
-import { DEV_PRODUCTS, formatInr } from "@/lib/catalogue";
+import { formatInr } from "@/lib/catalogue";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { getCartCount, useCartStore } from "@/stores/cart-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
@@ -69,6 +70,7 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
   const [profileErr, setProfileErr] = useState<string | null>(null);
   const [resetMsg, setResetMsg] = useState<string | null>(null);
 
+  const { products: liveProducts } = useLiveProducts();
   const wishlistIds = useWishlistStore((s) => s.productIds);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const cartItems = useCartStore((s) => s.items);
@@ -76,7 +78,7 @@ export function AccountHub({ user, isVerifiedAdmin, onSignOut }: AccountHubProps
   const openCart = useCartStore((s) => s.openCart);
   const cartCount = getCartCount(cartItems);
 
-  const savedProducts = DEV_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+  const savedProducts = liveProducts.filter((p) => wishlistIds.includes(p.id));
   const initial = (profile.name || user.email || "Z").trim().charAt(0).toUpperCase();
   const hasSavedAddress = Boolean(profile.address && profile.pincode && profile.phone);
 
