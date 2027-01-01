@@ -7,7 +7,9 @@ describe("HomePage", () => {
     render(<HomePage />);
 
     expect(screen.getByText("Objects with soul.")).toBeInTheDocument();
-    expect(screen.getByText("Craftsmanship, at scale.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Craftsmanship,\s*at scale\./i })
+    ).toBeInTheDocument();
     expect(screen.getByText("Handcrafted Pottery")).toBeInTheDocument();
   });
 });

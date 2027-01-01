@@ -26,9 +26,7 @@ class Product(db.Model):
     compare_at_price_inr = db.Column(db.Numeric(10, 2), nullable=True)
     stock_qty = db.Column(db.Integer, nullable=False, default=0)
     low_stock_threshold = db.Column(db.Integer, nullable=False, default=5)
-    image_url = db.Column(
-        db.Text, nullable=True, default="/animations/pottery/posters/final.webp"
-    )
+    image_url = db.Column(db.Text, nullable=True, default="/animations/pottery/posters/final.webp")
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     is_featured = db.Column(db.Boolean, nullable=False, default=False)
     is_new = db.Column(db.Boolean, nullable=False, default=True)
