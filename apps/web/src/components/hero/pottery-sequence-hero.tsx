@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { HeroLogoSequence } from "@/components/hero/hero-logo-sequence";
 import { HeroStoryScenes } from "@/components/hero/hero-story-scenes";
+import { MobileIntroPortal } from "@/components/hero/mobile-intro-portal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -346,6 +347,9 @@ export function PotterySequenceHero() {
 
         {/* 7-scene continuous scroll-synchronized brand storytelling */}
         <HeroStoryScenes progress={scrollProgress} />
+
+        {/* Mobile-only seamless 3D opening portal that dissolves right into the live clay wheel */}
+        <MobileIntroPortal progress={scrollProgress} />
       </div>
     </section>
   );

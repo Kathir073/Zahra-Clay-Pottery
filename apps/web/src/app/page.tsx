@@ -7,25 +7,15 @@ import { WholesaleBanner } from "@/components/shop/wholesale-banner";
 
 export default function HomePage() {
   return (
-    <main className="flex w-full flex-col">
-      <div className="order-2 md:order-1">
-        <PotteryHeroLoader />
-      </div>
-      <div className="order-1 md:order-2">
+    <main className="w-full">
+      <PotteryHeroLoader />
+      <div className="hidden md:block">
         <DepthShowcase />
       </div>
-      <div className="order-3">
-        <InteractiveCollectionStage />
-      </div>
-      <div className="order-4">
-        <FeaturedCollection />
-      </div>
-      <div className="order-5">
-        <WholesaleBanner />
-      </div>
-      <div className="order-6">
-        <BrandTrustSection />
-      </div>
+      <InteractiveCollectionStage />
+      <FeaturedCollection />
+      <WholesaleBanner />
+      <BrandTrustSection />
     </main>
   );
 }
