@@ -43,7 +43,7 @@ export function DepthShowcase() {
     <section
       ref={sectionRef}
       aria-label="ZAHRA editorial pottery showcase"
-      className="relative flex min-h-[70vh] w-full flex-col items-center justify-center overflow-x-clip bg-[radial-gradient(ellipse_at_50%_40%,#FFF3DE_0%,#FFE4B5_52%,#D9B8FF_100%)] px-5 py-16 sm:min-h-[88vh] sm:py-28"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip bg-[radial-gradient(ellipse_at_50%_40%,#FFF3DE_0%,#FFE4B5_52%,#D9B8FF_100%)] px-5 pb-16 pt-24 sm:min-h-[88vh] sm:py-28"
     >
       {/* Neon Turquoise sphere (left) */}
       <div

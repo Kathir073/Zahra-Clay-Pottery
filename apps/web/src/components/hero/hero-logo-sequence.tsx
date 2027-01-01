@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 const DESKTOP_SCROLL_DISTANCE = 400; // px over which the desktop logo shrinks & docks
-const MOBILE_EXIT_DISTANCE = 150; // px over which the mobile hero logo lifts & dissolves cleanly
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -64,34 +63,19 @@ export function HeroLogoSequence() {
       const ambient = ambientRef.current;
 
       if (isMobile) {
-        // Stage 1: Hero logo rises, gently blooms, and dissolves out of the way (0 -> 150px)
-        const exitRaw = clamp01(scrollY / MOBILE_EXIT_DISTANCE);
-        const exitEased = easeOutCubic(exitRaw);
-        const liftY = -28 * exitEased;
-        const heroScale = 1 + 0.08 * exitEased;
-        const heroBlur = 8 * exitEased;
-
-        floating.style.transform = `translate3d(0px, ${liftY}px, 0) scale(${heroScale})`;
-        floating.style.opacity = `${1 - exitEased}`;
-        floating.style.filter = heroBlur > 0.1 ? `blur(${heroBlur.toFixed(1)}px)` : "none";
-
+        // On mobile, DepthShowcase is now the first view — keep the header logo visible
+        // cleanly from the start and hide the floating desktop-style hero logo & ambience.
+        floating.style.opacity = "0";
+        floating.style.filter = "none";
         if (ambient) {
-          ambient.style.opacity = `${1 - exitEased}`;
+          ambient.style.opacity = "0";
         }
-
-        // Stage 2: Header frosted logo pill drops in cleanly right into the top bar (80 -> 190px)
         if (headerLogo) {
-          const enterRaw = clamp01((scrollY - 80) / 110);
-          const enterEased = easeOutCubic(enterRaw);
-          const dropY = -16 * (1 - enterEased);
-          const pillScale = 0.78 + 0.22 * enterEased;
-
-          headerLogo.style.opacity = `${enterEased}`;
-          headerLogo.style.transform = `translate3d(-50%, ${dropY}px, 0) scale(${pillScale})`;
-          headerLogo.style.pointerEvents = enterRaw > 0.5 ? "auto" : "none";
+          headerLogo.style.opacity = "1";
+          headerLogo.style.transform = "";
+          headerLogo.style.pointerEvents = "auto";
         }
-
-        dockedRef.current = exitRaw >= 0.99;
+        dockedRef.current = true;
         return;
       }
 
