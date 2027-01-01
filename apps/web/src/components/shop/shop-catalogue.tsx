@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Search, SlidersHorizontal, X } from "lucide-react";
+import { getApiBaseUrl } from "@/lib/api";
 import { CATEGORIES, DEV_PRODUCTS, type Product, type SortOption } from "@/lib/catalogue";
 import { SHOP_COPY } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -18,12 +19,56 @@ const PRICE_RANGES = [
   { id: "above-2500", label: "Above ₹2,500", min: 2501, max: Infinity },
 ] as const;
 
-const MATERIALS = Array.from(new Set(DEV_PRODUCTS.map((p) => p.material)));
+interface ApiProduct {
+  id: string | number;
+  sku: string;
+  slug?: string;
+  name_en: string;
+  name_ta?: string;
+  description_en?: string;
+  category: string;
+  material?: string;
+  dimensions?: string;
+  price_inr: number;
+  compare_at_price_inr?: number | null;
+  stock_qty: number;
+  image_url?: string;
+  is_new?: boolean;
+  is_featured?: boolean;
+}
+
+function mapApiProduct(p: ApiProduct): Product {
+  const idStr = String(p.id);
+  const price = Number(p.price_inr) || 0;
+  const compareAt =
+    p.compare_at_price_inr && Number(p.compare_at_price_inr) > price
+      ? Number(p.compare_at_price_inr)
+      : undefined;
+  const label = p.dimensions ? `${p.material || "Natural Clay"} / ${p.dimensions}` : "Standard";
+  return {
+    id: idStr,
+    sku: p.sku || `ZAH-${idStr}`,
+    slug: p.slug || idStr,
+    name: { en: p.name_en, ta: p.name_ta || p.name_en },
+    description: { en: p.description_en || "", ta: p.description_en || "" },
+    categorySlug: p.category || "decorative-vases",
+    material: p.material || "Natural Clay",
+    dimensions: p.dimensions || "Standard",
+    priceInr: price,
+    compareAtPriceInr: compareAt,
+    inStock: (Number(p.stock_qty) || 0) > 0,
+    isNew: Boolean(p.is_new),
+    featured: Boolean(p.is_featured),
+    image: p.image_url || "/animations/pottery/posters/final.webp",
+    variants: [{ id: `${idStr}-default`, label, priceInr: price, stock: Number(p.stock_qty) || 0 }],
+  };
+}
 
 export function ShopCatalogue() {
   const locale = useLocaleStore((s) => s.locale);
   const copy = SHOP_COPY[locale];
 
+  const [allProducts, setAllProducts] = useState<Product[]>(DEV_PRODUCTS);
   const [query, setQuery] = useState("");
   const [categorySlug, setCategorySlug] = useState("all");
   const [priceRangeId, setPriceRangeId] = useState("all");
@@ -32,6 +77,32 @@ export function ShopCatalogue() {
   const [sort, setSort] = useState<SortOption>("recommended");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadLiveProducts = async () => {
+      try {
+        const res = await fetch(`${getApiBaseUrl()}/api/v1/products`, { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        const live: ApiProduct[] = Array.isArray(json?.products) ? json.products : [];
+        if (active && live.length > 0) {
+          setAllProducts(live.map(mapApiProduct));
+        }
+      } catch {
+        // Keep preview catalogue if API is offline.
+      }
+    };
+    loadLiveProducts();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const MATERIALS = useMemo(
+    () => Array.from(new Set(allProducts.map((p) => p.material).filter(Boolean))),
+    [allProducts]
+  );
 
   const activeFilterCount =
     (categorySlug !== "all" ? 1 : 0) +
@@ -51,7 +122,7 @@ export function ShopCatalogue() {
     const q = query.trim().toLowerCase();
     const range = PRICE_RANGES.find((r) => r.id === priceRangeId) ?? PRICE_RANGES[0];
 
-    const filtered = DEV_PRODUCTS.filter((p) => {
+    const filtered = allProducts.filter((p) => {
       if (categorySlug !== "all" && p.categorySlug !== categorySlug) return false;
       if (p.priceInr < range.min || p.priceInr > range.max) return false;
       if (material !== "all" && p.material !== material) return false;
@@ -70,7 +141,7 @@ export function ShopCatalogue() {
     if (sort === "price-desc") sorted.sort((a, b) => b.priceInr - a.priceInr);
     if (sort === "newest") sorted.sort((a, b) => Number(b.isNew) - Number(a.isNew));
     return sorted;
-  }, [query, categorySlug, priceRangeId, material, inStockOnly, sort]);
+  }, [allProducts, query, categorySlug, priceRangeId, material, inStockOnly, sort]);
 
   const filterPanel = (
     <div className="space-y-7">
