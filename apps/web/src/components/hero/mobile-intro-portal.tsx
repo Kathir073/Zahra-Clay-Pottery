@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 interface MobileIntroPortalProps {
   /** Normalized hero scroll progress 0 -> 1 */
   progress: number;
@@ -44,9 +42,9 @@ export function MobileIntroPortal({ progress }: MobileIntroPortalProps) {
         willChange: "opacity",
       }}
     >
-      {/* Monumental ZAHRA wordmark behind circular vessel */}
+      {/* Monumental ZAHRA wordmark clearly visible above the circular vessel */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[29%] text-center font-serif text-[21vw] font-bold leading-none tracking-[0.06em] text-white/90 select-none will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[16%] select-none text-center font-serif text-[21vw] font-bold leading-none tracking-[0.06em] text-white drop-shadow-[0_6px_22px_rgba(92,58,36,0.18)] will-change-transform"
         style={{
           transform: `translate3d(0, ${wordY}px, 0) scale(${1 + t * 0.08})`,
           opacity: contentOpacity,
@@ -96,7 +94,7 @@ export function MobileIntroPortal({ progress }: MobileIntroPortalProps) {
         <div className="mt-3 h-4 w-40 rounded-[100%] bg-gradient-to-b from-[#38271F]/25 to-transparent blur-sm" />
       </div>
 
-      {/* Editorial tagline & quick CTA */}
+      {/* Editorial tagline */}
       <div
         className="relative z-10 mt-6 flex flex-col items-center text-center will-change-transform"
         style={{
@@ -110,12 +108,6 @@ export function MobileIntroPortal({ progress }: MobileIntroPortalProps) {
         <h2 className="mt-2 font-serif text-3xl font-medium text-[#211D16]">
           Crafted for <span className="italic text-[#794823]">Everyday</span> Luxury
         </h2>
-        <Link
-          href="/shop"
-          className="pointer-events-auto mt-5 inline-flex h-11 items-center justify-center rounded-sm bg-[#6E4021] px-7 font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#FAF7F2] shadow-md transition-colors hover:bg-[#523018]"
-        >
-          Explore Collection
-        </Link>
       </div>
     </div>
   );
